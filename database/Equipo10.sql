@@ -49,7 +49,7 @@ create table atleta (
     idPersona 	int not null unique,
     idAtleta 	int not null unique auto_increment,
     primary key (idPersona, idAtleta),
-    foreign key (idPersona) references persona(idPersona) on delete cascade,
+    foreign key (idPersona) references persona(idPersona) on delete cascade on update cascade,
     estatura 	decimal(3,2) not null,
     constraint chk_atleta_est check (estatura> 0 and estatura < 3),
     peso 		decimal(5,2) not null,
@@ -60,7 +60,7 @@ create table entrenador (
     idPersona	 int not null unique,
     idEntrenador int not null unique auto_increment,
     primary key (idPersona, idEntrenador),
-    foreign key (idPersona) references persona(idPersona) on delete cascade,
+    foreign key (idPersona) references persona(idPersona) on delete cascade on update cascade,
     nvlCertificacion varchar(15) not null,
     constraint chk_entrenador_cert check (nvlCertificacion in ('nacional', 'continental', 'internacional')),
     esEntrenadorJefe int null,
@@ -71,7 +71,7 @@ create table juez (
     idPersona 	int not null unique,
     idJuez 		int not null unique auto_increment,
     primary key (idPersona, idJuez),
-    foreign key (idPersona) references persona(idPersona) on delete cascade,
+    foreign key (idPersona) references persona(idPersona) on delete cascade on update cascade,
     aniosExperiencia int not null,
     constraint chk_juez_exp check (aniosExperiencia >= 0),
     certificacion varchar(60) not null,
@@ -82,7 +82,7 @@ create table juez (
 create table acreditacion (
     idAcreditacion 	int auto_increment primary key not null,
     idPersona 		int not null unique,
-    foreign key (idPersona) references persona(idPersona) on delete cascade,
+    foreign key (idPersona) references persona(idPersona) on delete cascade on update cascade,
     nivelAcceso 	varchar(20) not null,
     constraint chk_acred_nivel check (nivelAcceso in ('villa', 'sedes', 'todas las zonas')),
     fechaEmision 	date not null,
@@ -94,7 +94,7 @@ create table prueba (
     idDeporte 	int not null,
     numPrueba 	int not null unique auto_increment,
     primary key (idDeporte, numPrueba),
-    foreign key (idDeporte) references deporte(idDeporte) on delete cascade,
+    foreign key (idDeporte) references deporte(idDeporte) on delete cascade on update cascade,
     nombre 		varchar(80) not null,
     categoria 	varchar(10) not null,
     constraint chk_prueba_cat check (categoria in ('varonil', 'femenil', 'mixto')),
@@ -105,7 +105,7 @@ create table instalacion (
     idSede 			int not null,
     numInstalacion int not null unique auto_increment,
     primary key (idSede, numInstalacion),
-    foreign key (idSede) references sede(idSede) on delete cascade,
+    foreign key (idSede) references sede(idSede) on delete cascade on update cascade,
     nombre 			varchar(80) not null,
     tipo 			varchar(30) not null,
     capacidad 		int not null,
@@ -122,10 +122,10 @@ create table competencia (
     idCompetencia 	int auto_increment primary key not null,
     idDeporte 		int not null,
     numPrueba 		int not null,
-    foreign key (idDeporte, numPrueba) references prueba(idDeporte, numPrueba) on delete cascade,
+    foreign key (idDeporte, numPrueba) references prueba(idDeporte, numPrueba) on delete cascade on update cascade,
     idSede 			int not null,
     numInstalacion 	int not null,
-    foreign key (idSede, numInstalacion) references instalacion(idSede, numInstalacion) on delete cascade,
+    foreign key (idSede, numInstalacion) references instalacion(idSede, numInstalacion) on delete cascade on update cascade,
     idJuez 			int not null,
     foreign key (idJuez) references juez(idJuez),
     fase 			varchar(15) not null,
@@ -137,8 +137,8 @@ create table atleta_competencia (
     idAtleta 		int not null,
     idCompetencia 	int not null,
     primary key (idAtleta, idCompetencia),
-    foreign key (idAtleta) references atleta(idAtleta) on delete cascade,
-    foreign key (idCompetencia) references competencia(idCompetencia) on delete cascade,
+    foreign key (idAtleta) references atleta(idAtleta) on delete cascade on update cascade,
+    foreign key (idCompetencia) references competencia(idCompetencia) on delete cascade on update cascade,
     marca 			decimal(8,2) null,
     lugar 			int null,
     constraint chk_part_lugar check (lugar >= 1),
@@ -150,14 +150,14 @@ create table persona_telefono (
     idPersona 		int not null,
     telefono 		varchar(15) not null,
     primary key (idPersona, telefono),
-    foreign key (idPersona) references persona(idPersona) on delete cascade
+    foreign key (idPersona) references persona(idPersona) on delete cascade on update cascade
 );
 
 create table persona_idioma (
     idPersona 		int not null,
     idioma 			varchar(30) not null,
     primary key (idPersona, idioma),
-    foreign key (idPersona) references persona(idPersona) on delete cascade
+    foreign key (idPersona) references persona(idPersona) on delete cascade on update cascade
 );
 
 create table instalacion_servicio (
@@ -165,5 +165,5 @@ create table instalacion_servicio (
     numInstalacion 	int not null,
     servicio		 varchar(40) not null,
     primary key (idSede, numInstalacion, servicio),
-    foreign key (idSede, numInstalacion) references instalacion(idSede, numInstalacion) on delete cascade
+    foreign key (idSede, numInstalacion) references instalacion(idSede, numInstalacion) on delete cascade on update cascade
 );
