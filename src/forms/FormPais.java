@@ -8,14 +8,14 @@ package forms;
  *
  * @author Karol
  */
-public class FromPais extends javax.swing.JFrame {
+public class FormPais extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FromPais.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormPais.class.getName());
 
     /**
      * Creates new form FormMenu
      */
-    public FromPais() {
+    public FormPais() {
         initComponents();
     }
 
@@ -58,34 +58,28 @@ public class FromPais extends javax.swing.JFrame {
         jMenuBar1.setToolTipText("");
 
         jMenu1.setBackground(new java.awt.Color(53, 130, 242));
-        jMenu1.setForeground(new java.awt.Color(0, 0, 0));
         jMenu1.setText("Menú");
         jMenu1.setFont(new java.awt.Font("Comic Sans MS", 0, 16)); // NOI18N
         jMenuBar1.add(jMenu1);
 
         jMenu2.setBackground(new java.awt.Color(53, 130, 242));
-        jMenu2.setForeground(new java.awt.Color(0, 0, 0));
         jMenu2.setText("Acciones");
         jMenu2.setFont(new java.awt.Font("Comic Sans MS", 0, 16)); // NOI18N
 
         jMenuItem1.setBackground(new java.awt.Color(204, 204, 255));
-        jMenuItem1.setForeground(new java.awt.Color(0, 0, 0));
         jMenuItem1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/AgregarUsuario.png"))); // NOI18N
         jMenuItem1.setText("Crear");
         jMenu2.add(jMenuItem1);
 
         jMenuItem2.setBackground(new java.awt.Color(204, 204, 255));
-        jMenuItem2.setForeground(new java.awt.Color(0, 0, 0));
         jMenuItem2.setText("Actualizar");
         jMenu2.add(jMenuItem2);
 
         jMenuItem4.setBackground(new java.awt.Color(204, 204, 255));
-        jMenuItem4.setForeground(new java.awt.Color(0, 0, 0));
         jMenuItem4.setText("Visualizar");
         jMenu2.add(jMenuItem4);
 
         jMenuItem5.setBackground(new java.awt.Color(204, 204, 255));
-        jMenuItem5.setForeground(new java.awt.Color(0, 0, 0));
         jMenuItem5.setText("Eliminar");
         jMenu2.add(jMenuItem5);
 
@@ -131,7 +125,7 @@ public class FromPais extends javax.swing.JFrame {
 
         
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FromPais().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new FormPais().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
