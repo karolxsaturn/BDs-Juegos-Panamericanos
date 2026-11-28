@@ -9,7 +9,7 @@ package forms;
  * @author Karol
  */
 public class FormPais extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormPais.class.getName());
 
     /**
@@ -17,6 +17,7 @@ public class FormPais extends javax.swing.JFrame {
      */
     public FormPais() {
         initComponents();
+        
     }
 
     /**
@@ -31,6 +32,8 @@ public class FormPais extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
+        jMenuItem3 = new javax.swing.JMenuItem();
+        jMenuItem6 = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
         jMenuItem1 = new javax.swing.JMenuItem();
         jMenuItem2 = new javax.swing.JMenuItem();
@@ -41,7 +44,7 @@ public class FormPais extends javax.swing.JFrame {
         setBackground(new java.awt.Color(0, 204, 255));
         setIconImage(new javax.swing.ImageIcon(getClass().getResource("/Images/Logo2.png")).getImage());
 
-        jPanel1.setBackground(new java.awt.Color(102, 153, 255));
+        jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -54,33 +57,63 @@ public class FormPais extends javax.swing.JFrame {
             .addGap(0, 550, Short.MAX_VALUE)
         );
 
-        jMenuBar1.setBackground(new java.awt.Color(53, 130, 242));
+        jMenuBar1.setBackground(new java.awt.Color(181, 199, 223));
         jMenuBar1.setToolTipText("");
 
-        jMenu1.setBackground(new java.awt.Color(53, 130, 242));
+        jMenu1.setBackground(new java.awt.Color(181, 199, 223));
+        jMenu1.setForeground(new java.awt.Color(0, 0, 0));
         jMenu1.setText("Menú");
         jMenu1.setFont(new java.awt.Font("Comic Sans MS", 0, 16)); // NOI18N
+
+        jMenuItem3.setBackground(new java.awt.Color(204, 204, 255));
+        jMenuItem3.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jMenuItem3.setForeground(new java.awt.Color(0, 0, 0));
+        jMenuItem3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/menu.png"))); // NOI18N
+        jMenuItem3.setText("Regresar al menú");
+        jMenuItem3.addActionListener(this::jMenuItem3ActionPerformed);
+        jMenu1.add(jMenuItem3);
+
+        jMenuItem6.setBackground(new java.awt.Color(204, 204, 255));
+        jMenuItem6.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jMenuItem6.setForeground(new java.awt.Color(0, 0, 0));
+        jMenuItem6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/salir.png"))); // NOI18N
+        jMenuItem6.setText("Salir del programa");
+        jMenuItem6.addActionListener(this::jMenuItem6ActionPerformed);
+        jMenu1.add(jMenuItem6);
+
         jMenuBar1.add(jMenu1);
 
-        jMenu2.setBackground(new java.awt.Color(53, 130, 242));
+        jMenu2.setBackground(new java.awt.Color(181, 199, 223));
+        jMenu2.setForeground(new java.awt.Color(0, 0, 0));
         jMenu2.setText("Acciones");
         jMenu2.setFont(new java.awt.Font("Comic Sans MS", 0, 16)); // NOI18N
 
         jMenuItem1.setBackground(new java.awt.Color(204, 204, 255));
-        jMenuItem1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/AgregarUsuario.png"))); // NOI18N
+        jMenuItem1.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jMenuItem1.setForeground(new java.awt.Color(0, 0, 0));
+        jMenuItem1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/usuario.png"))); // NOI18N
         jMenuItem1.setText("Crear");
         jMenuItem1.addActionListener(this::jMenuItem1ActionPerformed);
         jMenu2.add(jMenuItem1);
 
         jMenuItem2.setBackground(new java.awt.Color(204, 204, 255));
+        jMenuItem2.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jMenuItem2.setForeground(new java.awt.Color(0, 0, 0));
+        jMenuItem2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/actualizar.png"))); // NOI18N
         jMenuItem2.setText("Actualizar");
         jMenu2.add(jMenuItem2);
 
         jMenuItem4.setBackground(new java.awt.Color(204, 204, 255));
+        jMenuItem4.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jMenuItem4.setForeground(new java.awt.Color(0, 0, 0));
+        jMenuItem4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/visualizar.png"))); // NOI18N
         jMenuItem4.setText("Visualizar");
         jMenu2.add(jMenuItem4);
 
         jMenuItem5.setBackground(new java.awt.Color(204, 204, 255));
+        jMenuItem5.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jMenuItem5.setForeground(new java.awt.Color(0, 0, 0));
+        jMenuItem5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/eliminar.png"))); // NOI18N
         jMenuItem5.setText("Eliminar");
         jMenu2.add(jMenuItem5);
 
@@ -107,6 +140,14 @@ public class FormPais extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jMenuItem1ActionPerformed
 
+    private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem3ActionPerformed
+
+    private void jMenuItem6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem6ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem6ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -117,18 +158,11 @@ public class FormPais extends javax.swing.JFrame {
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
          */
         try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
+            javax.swing.UIManager.setLookAndFeel(javax.swing.UIManager.getCrossPlatformLookAndFeelClassName());
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+        }//</editor-fold>
 
-        
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new FormPais().setVisible(true));
     }
@@ -139,8 +173,10 @@ public class FormPais extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
+    private javax.swing.JMenuItem jMenuItem3;
     private javax.swing.JMenuItem jMenuItem4;
     private javax.swing.JMenuItem jMenuItem5;
+    private javax.swing.JMenuItem jMenuItem6;
     private javax.swing.JPanel jPanel1;
     // End of variables declaration//GEN-END:variables
 }

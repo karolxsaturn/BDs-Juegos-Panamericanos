@@ -40,7 +40,7 @@ public class FormMenu extends javax.swing.JFrame {
         setBackground(new java.awt.Color(0, 204, 255));
         setIconImage(new javax.swing.ImageIcon(getClass().getResource("/Images/Logo2.png")).getImage());
 
-        jPanel1.setBackground(new java.awt.Color(204, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);

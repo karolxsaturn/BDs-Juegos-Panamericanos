@@ -43,6 +43,7 @@ public class Conexion {
         }    
     }
     
+    //metodo para desconectar
     public void desconectar() {
         try {
             if (conexion != null && !conexion.isClosed()) {
