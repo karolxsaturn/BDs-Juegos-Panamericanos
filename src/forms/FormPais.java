@@ -69,6 +69,7 @@ public class FormPais extends javax.swing.JFrame {
         jMenuItem1.setBackground(new java.awt.Color(204, 204, 255));
         jMenuItem1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/AgregarUsuario.png"))); // NOI18N
         jMenuItem1.setText("Crear");
+        jMenuItem1.addActionListener(this::jMenuItem1ActionPerformed);
         jMenu2.add(jMenuItem1);
 
         jMenuItem2.setBackground(new java.awt.Color(204, 204, 255));
@@ -101,6 +102,10 @@ public class FormPais extends javax.swing.JFrame {
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem1ActionPerformed
 
     /**
      * @param args the command line arguments
