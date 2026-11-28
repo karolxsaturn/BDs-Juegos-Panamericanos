@@ -6,8 +6,8 @@ package classes;
 
 /**
  *
- * @author Karol
+ * @author Andre
  */
-public class BorraEstaClase {
+public class Aleatorios {
     
 }
