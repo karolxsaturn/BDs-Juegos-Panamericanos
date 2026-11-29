@@ -179,9 +179,6 @@ public class FormDeporte extends javax.swing.JFrame {
                                             .addComponent(jCBIdDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                                         .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)))
                                 .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                                    .addGap(74, 74, 74)
-                                    .addComponent(jLabTituloDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGroup(jPanelDeporteLayout.createSequentialGroup()
                                     .addContainerGap()
                                     .addComponent(jTFNombreDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGroup(jPanelDeporteLayout.createSequentialGroup()
@@ -192,7 +189,8 @@ public class FormDeporte extends javax.swing.JFrame {
                                     .addComponent(jCBTipoDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGroup(jPanelDeporteLayout.createSequentialGroup()
                                     .addContainerGap()
-                                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(jLabTituloDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanelDeporteLayout.createSequentialGroup()
                         .addContainerGap()
@@ -332,6 +330,8 @@ public class FormDeporte extends javax.swing.JFrame {
 
     private void jMIRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIRegresarActionPerformed
         //cierra la ventana pero no el programa
+        FormMenu menu = new FormMenu();
+        menu.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jMIRegresarActionPerformed
 
