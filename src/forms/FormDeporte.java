@@ -53,6 +53,7 @@ public class FormDeporte extends javax.swing.JFrame {
             this.jCBIdDeporte.setVisible(false);
             habilitarCampos(true);
             limpiarCampos();
+            this.jButLimpiarDeporte.setVisible(true);
 
         } else if (modo.equals("ACTUALIZAR")) {
             this.jLabTituloDeporte.setText("Actualizar Deporte");
@@ -62,6 +63,7 @@ public class FormDeporte extends javax.swing.JFrame {
             jCBIdDeporte.setVisible(true);
             habilitarCampos(true);
             cargarDesdeFilaSeleccionada();
+            this.jButLimpiarDeporte.setVisible(true);
 
         } else if (modo.equals("ELIMINAR")) {
             this.jLabTituloDeporte.setText("Eliminar Deporte");
@@ -71,6 +73,7 @@ public class FormDeporte extends javax.swing.JFrame {
             this.jCBIdDeporte.setVisible(true);
             habilitarCampos(false);
             cargarDesdeFilaSeleccionada();
+            this.jButLimpiarDeporte.setVisible(false);
         }
     }
 
@@ -121,6 +124,7 @@ public class FormDeporte extends javax.swing.JFrame {
         jButAleatoriosDeporte = new javax.swing.JButton();
         jButAccionDeporte = new javax.swing.JButton();
         jButCancelarDeporte = new javax.swing.JButton();
+        jButLimpiarDeporte = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTabDeporte = new javax.swing.JTable();
         jMenuBar1 = new javax.swing.JMenuBar();
@@ -135,6 +139,9 @@ public class FormDeporte extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Panam Sports");
+        setBackground(new java.awt.Color(204, 204, 255));
+
+        jPanelDeporte.setBackground(new java.awt.Color(204, 204, 255));
 
         jLabTituloDeporte.setText("Nuevo Deporte");
 
@@ -160,48 +167,42 @@ public class FormDeporte extends javax.swing.JFrame {
         jButCancelarDeporte.setText("CANCELAR");
         jButCancelarDeporte.addActionListener(this::jButCancelarDeporteActionPerformed);
 
+        jButLimpiarDeporte.setText("LIMPIAR");
+        jButLimpiarDeporte.addActionListener(this::jButLimpiarDeporteActionPerformed);
+
         javax.swing.GroupLayout jPanelDeporteLayout = new javax.swing.GroupLayout(jPanelDeporte);
         jPanelDeporte.setLayout(jPanelDeporteLayout);
         jPanelDeporteLayout.setHorizontalGroup(
             jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                        .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jTFDescDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                                    .addContainerGap()
-                                    .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                                            .addComponent(jLabIdDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addGap(18, 18, 18)
-                                            .addComponent(jCBIdDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                                    .addContainerGap()
-                                    .addComponent(jTFNombreDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                                    .addContainerGap()
-                                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                                    .addContainerGap()
-                                    .addComponent(jCBTipoDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                                    .addContainerGap()
-                                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addComponent(jLabTituloDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jButAccionDeporte)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButCancelarDeporte)))
-                .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelDeporteLayout.createSequentialGroup()
                 .addGap(0, 39, Short.MAX_VALUE)
                 .addComponent(jButAleatoriosDeporte)
                 .addGap(29, 29, 29))
+            .addGroup(jPanelDeporteLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanelDeporteLayout.createSequentialGroup()
+                        .addComponent(jButAccionDeporte)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jButCancelarDeporte))
+                    .addGroup(jPanelDeporteLayout.createSequentialGroup()
+                        .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(jTFDescDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanelDeporteLayout.createSequentialGroup()
+                                        .addComponent(jLabIdDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(jCBIdDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jTFNombreDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jCBTipoDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(jLabTituloDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jButLimpiarDeporte))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
         );
         jPanelDeporteLayout.setVerticalGroup(
             jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -230,6 +231,8 @@ public class FormDeporte extends javax.swing.JFrame {
                 .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButAccionDeporte)
                     .addComponent(jButCancelarDeporte))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jButLimpiarDeporte)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -446,6 +449,10 @@ public class FormDeporte extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jCBIdDeporteActionPerformed
 
+    private void jButLimpiarDeporteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarDeporteActionPerformed
+        this.limpiarCampos();
+    }//GEN-LAST:event_jButLimpiarDeporteActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -475,6 +482,7 @@ public class FormDeporte extends javax.swing.JFrame {
     private javax.swing.JButton jButAccionDeporte;
     private javax.swing.JButton jButAleatoriosDeporte;
     private javax.swing.JButton jButCancelarDeporte;
+    private javax.swing.JButton jButLimpiarDeporte;
     private javax.swing.JComboBox<String> jCBIdDeporte;
     private javax.swing.JComboBox<String> jCBTipoDeporte;
     private javax.swing.JLabel jLabIdDeporte;
