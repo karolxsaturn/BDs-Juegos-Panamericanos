@@ -15,6 +15,7 @@ public class FormDeporte extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormDeporte.class.getName());
     Conexion oCnx = new Conexion();
+    Aleatorios rdm = new Aleatorios();
 
     private String modoActual = "";
 
@@ -23,10 +24,9 @@ public class FormDeporte extends javax.swing.JFrame {
      */
     public FormDeporte() {
         initComponents();
-        this.setLocationRelativeTo(null); 
-        this.setResizable(false);        
+        this.setLocationRelativeTo(null);
+        this.setResizable(false);
 
-    
     }
 
 //    private void actualizarTablaYCombo() {
