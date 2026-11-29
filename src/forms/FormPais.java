@@ -4,6 +4,9 @@
  */
 package forms;
 
+import classes.Conexion;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author Karol
@@ -15,9 +18,12 @@ public class FormPais extends javax.swing.JFrame {
     /**
      * Creates new form FormMenu
      */
+    //atributos
+    private Conexion cnx;
+    private String opc="";
     public FormPais() {
         initComponents();
-        
+        this.cnx = new Conexion();
     }
 
     /**
@@ -30,15 +36,28 @@ public class FormPais extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jTFNombrePais = new javax.swing.JTextField();
+        jLabel5 = new javax.swing.JLabel();
+        jTFAbreviatura = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
+        jCBSubregion = new javax.swing.JComboBox<>();
+        jButAleatorios = new javax.swing.JButton();
+        jButOpciones = new javax.swing.JButton();
+        jButLimpiar = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
-        jMenuItem3 = new javax.swing.JMenuItem();
-        jMenuItem6 = new javax.swing.JMenuItem();
+        jMenItRegresar = new javax.swing.JMenuItem();
+        jMenItSalir = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
-        jMenuItem1 = new javax.swing.JMenuItem();
-        jMenuItem2 = new javax.swing.JMenuItem();
-        jMenuItem4 = new javax.swing.JMenuItem();
-        jMenuItem5 = new javax.swing.JMenuItem();
+        jMenItCrear = new javax.swing.JMenuItem();
+        jMenItActualizar = new javax.swing.JMenuItem();
+        jMenItVisualizar = new javax.swing.JMenuItem();
+        jMenItEliminar = new javax.swing.JMenuItem();
 
         setTitle("Panam Sports");
         setBackground(new java.awt.Color(0, 204, 255));
@@ -46,15 +65,150 @@ public class FormPais extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
+        jTable1.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jTable1.setForeground(new java.awt.Color(0, 0, 0));
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Nombre Del Pais", "Abreviatura", "SubRegion"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jTable1.setShowGrid(true);
+        jScrollPane1.setViewportView(jTable1);
+        if (jTable1.getColumnModel().getColumnCount() > 0) {
+            jTable1.getColumnModel().getColumn(0).setMinWidth(100);
+            jTable1.getColumnModel().getColumn(0).setMaxWidth(100);
+            jTable1.getColumnModel().getColumn(1).setMinWidth(280);
+            jTable1.getColumnModel().getColumn(1).setMaxWidth(280);
+            jTable1.getColumnModel().getColumn(2).setMinWidth(180);
+            jTable1.getColumnModel().getColumn(2).setMaxWidth(180);
+            jTable1.getColumnModel().getColumn(3).setMinWidth(260);
+            jTable1.getColumnModel().getColumn(3).setMaxWidth(260);
+        }
+
+        jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel1.setText("País");
+
+        jLabel2.setFont(new java.awt.Font("Comic Sans MS", 0, 24)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel2.setText("Seleccione un apartado del menú Opciones para comenzar.");
+
+        jLabel3.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel3.setText("Nombre del Pais: ");
+
+        jTFNombrePais.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+
+        jLabel5.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel5.setText("Abreviatura del País:");
+
+        jTFAbreviatura.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+
+        jLabel6.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel6.setText("Subregión:");
+
+        jCBSubregion.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jCBSubregion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione una aquí", "Norteamérica", "Centroamérica", "Caribe", "Sudamérica" }));
+
+        jButAleatorios.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jButAleatorios.setText("Aleatorios");
+
+        jButOpciones.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jButOpciones.setText("Eliga una opción");
+        jButOpciones.addActionListener(this::jButOpcionesActionPerformed);
+
+        jButLimpiar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jButLimpiar.setText("Limpiar");
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 994, Short.MAX_VALUE)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addContainerGap()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(jLabel6)
+                                        .addGap(89, 89, 89)
+                                        .addComponent(jCBSubregion, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(jLabel3)
+                                            .addComponent(jLabel5))
+                                        .addGap(21, 21, 21)
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(jTFNombrePais)
+                                            .addComponent(jTFAbreviatura)))))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(14, 14, 14)
+                                .addComponent(jButLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 49, Short.MAX_VALUE)
+                                .addComponent(jButOpciones, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(11, 11, 11)))
+                        .addGap(18, 18, 18))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(122, 122, 122)
+                        .addComponent(jButAleatorios, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 835, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(251, 251, 251)
+                        .addComponent(jLabel2))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(539, 539, 539)
+                        .addComponent(jLabel1)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 550, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel2)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 452, Short.MAX_VALUE)
+                        .addContainerGap())
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(36, 36, 36)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel3)
+                            .addComponent(jTFNombrePais, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel5)
+                            .addComponent(jTFAbreviatura, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel6)
+                            .addComponent(jCBSubregion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(34, 34, 34)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jButLimpiar)
+                            .addComponent(jButOpciones))
+                        .addGap(18, 18, 18)
+                        .addComponent(jButAleatorios)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
 
         jMenuBar1.setBackground(new java.awt.Color(181, 199, 223));
@@ -63,59 +217,62 @@ public class FormPais extends javax.swing.JFrame {
         jMenu1.setBackground(new java.awt.Color(181, 199, 223));
         jMenu1.setForeground(new java.awt.Color(0, 0, 0));
         jMenu1.setText("Menú");
-        jMenu1.setFont(new java.awt.Font("Comic Sans MS", 0, 16)); // NOI18N
+        jMenu1.setFont(new java.awt.Font("Comic Sans MS", 0, 18)); // NOI18N
 
-        jMenuItem3.setBackground(new java.awt.Color(204, 204, 255));
-        jMenuItem3.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jMenuItem3.setForeground(new java.awt.Color(0, 0, 0));
-        jMenuItem3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/menu.png"))); // NOI18N
-        jMenuItem3.setText("Regresar al menú");
-        jMenuItem3.addActionListener(this::jMenuItem3ActionPerformed);
-        jMenu1.add(jMenuItem3);
+        jMenItRegresar.setBackground(new java.awt.Color(204, 204, 255));
+        jMenItRegresar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jMenItRegresar.setForeground(new java.awt.Color(0, 0, 0));
+        jMenItRegresar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/menu.png"))); // NOI18N
+        jMenItRegresar.setText("Regresar al menú");
+        jMenItRegresar.addActionListener(this::jMenItRegresarActionPerformed);
+        jMenu1.add(jMenItRegresar);
 
-        jMenuItem6.setBackground(new java.awt.Color(204, 204, 255));
-        jMenuItem6.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jMenuItem6.setForeground(new java.awt.Color(0, 0, 0));
-        jMenuItem6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/salir.png"))); // NOI18N
-        jMenuItem6.setText("Salir del programa");
-        jMenuItem6.addActionListener(this::jMenuItem6ActionPerformed);
-        jMenu1.add(jMenuItem6);
+        jMenItSalir.setBackground(new java.awt.Color(204, 204, 255));
+        jMenItSalir.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jMenItSalir.setForeground(new java.awt.Color(0, 0, 0));
+        jMenItSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/salir.png"))); // NOI18N
+        jMenItSalir.setText("Salir del programa");
+        jMenItSalir.addActionListener(this::jMenItSalirActionPerformed);
+        jMenu1.add(jMenItSalir);
 
         jMenuBar1.add(jMenu1);
 
         jMenu2.setBackground(new java.awt.Color(181, 199, 223));
         jMenu2.setForeground(new java.awt.Color(0, 0, 0));
-        jMenu2.setText("Acciones");
-        jMenu2.setFont(new java.awt.Font("Comic Sans MS", 0, 16)); // NOI18N
+        jMenu2.setText("Opciones");
+        jMenu2.setFont(new java.awt.Font("Comic Sans MS", 0, 18)); // NOI18N
 
-        jMenuItem1.setBackground(new java.awt.Color(204, 204, 255));
-        jMenuItem1.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jMenuItem1.setForeground(new java.awt.Color(0, 0, 0));
-        jMenuItem1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/usuario.png"))); // NOI18N
-        jMenuItem1.setText("Crear");
-        jMenuItem1.addActionListener(this::jMenuItem1ActionPerformed);
-        jMenu2.add(jMenuItem1);
+        jMenItCrear.setBackground(new java.awt.Color(204, 204, 255));
+        jMenItCrear.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jMenItCrear.setForeground(new java.awt.Color(0, 0, 0));
+        jMenItCrear.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/usuario.png"))); // NOI18N
+        jMenItCrear.setText("Crear");
+        jMenItCrear.addActionListener(this::jMenItCrearActionPerformed);
+        jMenu2.add(jMenItCrear);
 
-        jMenuItem2.setBackground(new java.awt.Color(204, 204, 255));
-        jMenuItem2.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jMenuItem2.setForeground(new java.awt.Color(0, 0, 0));
-        jMenuItem2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/actualizar.png"))); // NOI18N
-        jMenuItem2.setText("Actualizar");
-        jMenu2.add(jMenuItem2);
+        jMenItActualizar.setBackground(new java.awt.Color(204, 204, 255));
+        jMenItActualizar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jMenItActualizar.setForeground(new java.awt.Color(0, 0, 0));
+        jMenItActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/actualizar.png"))); // NOI18N
+        jMenItActualizar.setText("Actualizar");
+        jMenItActualizar.addActionListener(this::jMenItActualizarActionPerformed);
+        jMenu2.add(jMenItActualizar);
 
-        jMenuItem4.setBackground(new java.awt.Color(204, 204, 255));
-        jMenuItem4.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jMenuItem4.setForeground(new java.awt.Color(0, 0, 0));
-        jMenuItem4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/visualizar.png"))); // NOI18N
-        jMenuItem4.setText("Visualizar");
-        jMenu2.add(jMenuItem4);
+        jMenItVisualizar.setBackground(new java.awt.Color(204, 204, 255));
+        jMenItVisualizar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jMenItVisualizar.setForeground(new java.awt.Color(0, 0, 0));
+        jMenItVisualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/visualizar.png"))); // NOI18N
+        jMenItVisualizar.setText("Mostrar");
+        jMenItVisualizar.addActionListener(this::jMenItVisualizarActionPerformed);
+        jMenu2.add(jMenItVisualizar);
 
-        jMenuItem5.setBackground(new java.awt.Color(204, 204, 255));
-        jMenuItem5.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jMenuItem5.setForeground(new java.awt.Color(0, 0, 0));
-        jMenuItem5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/eliminar.png"))); // NOI18N
-        jMenuItem5.setText("Eliminar");
-        jMenu2.add(jMenuItem5);
+        jMenItEliminar.setBackground(new java.awt.Color(204, 204, 255));
+        jMenItEliminar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jMenItEliminar.setForeground(new java.awt.Color(0, 0, 0));
+        jMenItEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/eliminar.png"))); // NOI18N
+        jMenItEliminar.setText("Eliminar");
+        jMenItEliminar.addActionListener(this::jMenItEliminarActionPerformed);
+        jMenu2.add(jMenItEliminar);
 
         jMenuBar1.add(jMenu2);
 
@@ -136,17 +293,51 @@ public class FormPais extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jMenuItem1ActionPerformed
+    private void jMenItCrearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItCrearActionPerformed
+        opc="crear";
+        this.jButOpciones.setText("Crear");
+        this.jButOpciones.setVisible(true);
+    }//GEN-LAST:event_jMenItCrearActionPerformed
 
-    private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jMenuItem3ActionPerformed
+    private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_jMenItRegresarActionPerformed
 
-    private void jMenuItem6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem6ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jMenuItem6ActionPerformed
+    private void jMenItSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItSalirActionPerformed
+        if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de cerrar el programa?", "Salir", JOptionPane.YES_NO_OPTION)==0) {
+            System.exit(0);
+        }
+
+    }//GEN-LAST:event_jMenItSalirActionPerformed
+
+    private void jButOpcionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButOpcionesActionPerformed
+        switch(opc){
+            case "crear":
+                cnx.insertarPais(this.jTFNombrePais.getText(), this.jTFAbreviatura.getText(), this.jCBSubregion.getSelectedItem().toString());
+                break;
+        }
+    }//GEN-LAST:event_jButOpcionesActionPerformed
+
+    private void jMenItActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItActualizarActionPerformed
+        opc="actualizar";
+        this.jButOpciones.setText("Guardar Cambios");
+        this.jButOpciones.setVisible(true);
+        this.jButAleatorios.setVisible(false);
+    }//GEN-LAST:event_jMenItActualizarActionPerformed
+
+    private void jMenItVisualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItVisualizarActionPerformed
+        opc="mostrar";
+        this.jButOpciones.setText("Mostrar");
+        this.jButOpciones.setVisible(true);
+        this.jButAleatorios.setVisible(false);
+    }//GEN-LAST:event_jMenItVisualizarActionPerformed
+
+    private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
+        opc="eliminar";
+        this.jButOpciones.setText("Eliminar");
+        this.jButOpciones.setVisible(true);
+        this.jButAleatorios.setVisible(false);
+    }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -168,15 +359,28 @@ public class FormPais extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButAleatorios;
+    private javax.swing.JButton jButLimpiar;
+    private javax.swing.JButton jButOpciones;
+    private javax.swing.JComboBox<String> jCBSubregion;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JMenuItem jMenItActualizar;
+    private javax.swing.JMenuItem jMenItCrear;
+    private javax.swing.JMenuItem jMenItEliminar;
+    private javax.swing.JMenuItem jMenItRegresar;
+    private javax.swing.JMenuItem jMenItSalir;
+    private javax.swing.JMenuItem jMenItVisualizar;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenuBar jMenuBar1;
-    private javax.swing.JMenuItem jMenuItem1;
-    private javax.swing.JMenuItem jMenuItem2;
-    private javax.swing.JMenuItem jMenuItem3;
-    private javax.swing.JMenuItem jMenuItem4;
-    private javax.swing.JMenuItem jMenuItem5;
-    private javax.swing.JMenuItem jMenuItem6;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTextField jTFAbreviatura;
+    private javax.swing.JTextField jTFNombrePais;
+    private javax.swing.JTable jTable1;
     // End of variables declaration//GEN-END:variables
 }

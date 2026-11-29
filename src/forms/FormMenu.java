@@ -18,12 +18,11 @@ public class FormMenu extends javax.swing.JFrame {
     /**
      * Creates new form FormMenu
      */
-    //atributo
-    private Conexion cnx;
+    
 
     public FormMenu() {
         initComponents();
-        this.cnx = new Conexion();
+        
         }
 
     /**

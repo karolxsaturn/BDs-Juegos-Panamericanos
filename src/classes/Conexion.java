@@ -10,6 +10,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
@@ -34,7 +35,7 @@ public class Conexion {
 
             Class.forName("com.mysql.cj.jdbc.Driver");
             conexion = DriverManager.getConnection(url, usuario, password);
-            System.out.println("¡Conexion exitosa!");
+            //System.out.println("¡Conexion exitosa!");
 
         } catch (ClassNotFoundException ex) {
             System.out.println("No se encontro el controlador de MySQL: " + ex.getMessage());
@@ -48,10 +49,32 @@ public class Conexion {
         try {
             if (conexion != null && !conexion.isClosed()) {
                 conexion.close();
-                System.out.println("¡Desconexion exitosa!");
+               // System.out.println("¡Desconexion exitosa!");
             }
         } catch (SQLException ex) {
             System.out.println("Error al cerrar la conexión: " + ex.getMessage());
+        }
+    }
+    
+    //metodo para crear un país
+    public void insertarPais(String nombre, String abrev, String subRegion){
+        String sql="insert into pais(nombre, abrev,subRegion) values (?,?,?)";
+        
+        try{
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setString(1, nombre);
+            ps.setString(2, abrev);
+            ps.setString(3, subRegion);
+            ps.executeUpdate();
+            
+            JOptionPane.showMessageDialog(null, "País Registrado exitosamente.");
+            ps.close();
+            
+        } catch (SQLException ex){
+            JOptionPane.showMessageDialog(null, "Lo sentimos, ocurrio un error al registrar el País.");
+        } finally{
+            desconectar();
         }
     }
 }
