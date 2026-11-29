@@ -82,7 +82,6 @@ public class Conexion {
     //metodo para mostrar un país
     //public void mostrarPais(String  ){
     //}
-    
     //metodo para mostrar un deporte
     public void insertarDeporte(String nombre, String tipo, String descripcion) {
         String sql = "INSERT INTO deporte (nombre, tipo, descripcion) VALUES (?, ?, ?)";
