@@ -434,7 +434,13 @@ public class FormSede extends javax.swing.JFrame {
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
-        String
+        String datosSede[] =rnd.sedeAleatoria();
+        this.jTFNombreSede.setText(datosSede[0]);
+        this.jTFPresupuestoSede.setText(datosSede[1]);
+        this.jTFPrimNomb.setText(datosSede[2]);
+        this.jTFSegNomb.setText(datosSede[3]);
+        this.jTFPrimApe.setText(datosSede[4]);
+        this.jTFSegApe.setText(datosSede[5]);
     }//GEN-LAST:event_jButAleatoriosActionPerformed
 
     /**

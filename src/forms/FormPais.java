@@ -33,7 +33,7 @@ public class FormPais extends javax.swing.JFrame {
     private Aleatorios rnd;
 
     //modelo de la tabla
-    DefaultTableModel modelo = (DefaultTableModel) this.jTablePais.getModel();
+    //DefaultTableModel modelo = (DefaultTableModel) this.jTablePais.getModel();
     
     public FormPais() {
         initComponents();

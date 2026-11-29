@@ -310,9 +310,9 @@ public class Aleatorios {
     //genera los datos para la tabla 'sede'
     public String[] sedeAleatoria() {
         String nombSede = "Sede " + elegir(ciudades) + " " + entero(10, 999);
-        String[] resp = nombreCompleto(rdm.nextBoolean());
         String presupuesto = (entero(5, 800) * 1000000) + ".00";
-        return new String[]{nombSede, resp[0], resp[1], resp[2], resp[3], presupuesto};
+        String[] resp = nombreCompleto(rdm.nextBoolean());
+        return new String[]{nombSede,presupuesto,resp[0], resp[1], resp[2], resp[3]};
     }
 
     //genera los datos base de la tabla 'persona'

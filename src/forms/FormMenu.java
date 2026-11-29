@@ -162,7 +162,7 @@ public class FormMenu extends javax.swing.JFrame {
             }
             // si algo llega a fallar salta la excepcion
         }catch(Exception ex){
-            JOptionPane.showMessageDialog(rootPane, "Algo salio mal, vuelva a intentarlo más tarde");
+            JOptionPane.showMessageDialog(rootPane, "Algo salio mal, vuelva a intentarlo más tarde"+ex.getMessage());
         }
     }//GEN-LAST:event_jButAbrirActionPerformed
 
