@@ -9,7 +9,7 @@ package forms;
  * @author Andre
  */
 public class FormDeporte extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormDeporte.class.getName());
 
     /**
@@ -17,6 +17,8 @@ public class FormDeporte extends javax.swing.JFrame {
      */
     public FormDeporte() {
         initComponents();
+        this.setLocationRelativeTo(null); // Centra la ventana en la pantalla
+        this.setResizable(false);         // Evita que la maximicen y se desacomode
     }
 
     /**
@@ -34,11 +36,11 @@ public class FormDeporte extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGap(0, 900, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGap(0, 600, Short.MAX_VALUE)
         );
 
         pack();
