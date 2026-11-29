@@ -23,18 +23,10 @@ public class FormDeporte extends javax.swing.JFrame {
      */
     public FormDeporte() {
         initComponents();
-        this.setLocationRelativeTo(null); // Centra la ventana en la pantalla
-        this.setResizable(false);         // Evita que la maximicen y se desacomode
+        this.setLocationRelativeTo(null); 
+        this.setResizable(false);        
 
-        // Llenar combo de Tipo con los valores del CHECK usando for tradicional
-        jCBTipoDeporte.removeAllItems();
-        for (int i = 0; i < Aleatorios.tiposDeporte.length; i++) {
-            jCBTipoDeporte.addItem(Aleatorios.tiposDeporte[i]);
-        }
-
-        // Estado inicial: panel oculto y tabla llena
-        jPanelDeporte.setVisible(false);
-//        actualizarTablaYCombo();
+    
     }
 
 //    private void actualizarTablaYCombo() {
