@@ -4,6 +4,7 @@
  */
 package forms;
 
+import classes.Aleatorios;
 import classes.Conexion;
 import javax.swing.JOptionPane;
 
@@ -18,12 +19,22 @@ public class FormPais extends javax.swing.JFrame {
     /**
      * Creates new form FormMenu
      */
-    //atributos
+    // un objeto de la clase conexion para mandar llamar a los metodos
     private Conexion cnx;
-    private String opc="";
+    
+    /*se creó una variable que se llama opc, que guarda lo que seleccionó el usuario
+    para poder usar un case dentro del evento del bonton, donde se mandará llamar a los
+    metodos de la clase conexion que se encargarán de hacer las consultas a la Bd's, así no hay
+    tantos botones, solo 1 que cambia*/
+    private String opc = "";
+    
+    //objeto de la clase aleatorios
+    private Aleatorios rnd;
+
     public FormPais() {
         initComponents();
         this.cnx = new Conexion();
+        this.rnd = new Aleatorios();
     }
 
     /**
@@ -56,7 +67,7 @@ public class FormPais extends javax.swing.JFrame {
         jMenu2 = new javax.swing.JMenu();
         jMenItCrear = new javax.swing.JMenuItem();
         jMenItActualizar = new javax.swing.JMenuItem();
-        jMenItVisualizar = new javax.swing.JMenuItem();
+        jMenItMostrar = new javax.swing.JMenuItem();
         jMenItEliminar = new javax.swing.JMenuItem();
 
         setTitle("Panam Sports");
@@ -125,6 +136,7 @@ public class FormPais extends javax.swing.JFrame {
 
         jButAleatorios.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
         jButAleatorios.setText("Aleatorios");
+        jButAleatorios.addActionListener(this::jButAleatoriosActionPerformed);
 
         jButOpciones.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
         jButOpciones.setText("Eliga una opción");
@@ -132,6 +144,7 @@ public class FormPais extends javax.swing.JFrame {
 
         jButLimpiar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
         jButLimpiar.setText("Limpiar");
+        jButLimpiar.addActionListener(this::jButLimpiarActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -261,13 +274,13 @@ public class FormPais extends javax.swing.JFrame {
         jMenItActualizar.addActionListener(this::jMenItActualizarActionPerformed);
         jMenu2.add(jMenItActualizar);
 
-        jMenItVisualizar.setBackground(new java.awt.Color(204, 204, 255));
-        jMenItVisualizar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jMenItVisualizar.setForeground(new java.awt.Color(0, 0, 0));
-        jMenItVisualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/visualizar.png"))); // NOI18N
-        jMenItVisualizar.setText("Mostrar");
-        jMenItVisualizar.addActionListener(this::jMenItVisualizarActionPerformed);
-        jMenu2.add(jMenItVisualizar);
+        jMenItMostrar.setBackground(new java.awt.Color(204, 204, 255));
+        jMenItMostrar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jMenItMostrar.setForeground(new java.awt.Color(0, 0, 0));
+        jMenItMostrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/visualizar.png"))); // NOI18N
+        jMenItMostrar.setText("Mostrar");
+        jMenItMostrar.addActionListener(this::jMenItMostrarActionPerformed);
+        jMenu2.add(jMenItMostrar);
 
         jMenItEliminar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItEliminar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
@@ -297,50 +310,77 @@ public class FormPais extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jMenItCrearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItCrearActionPerformed
-        opc="crear";
+        //si el usuario selecciona la opcion "Crear" del menú se le asigna ese valor a opc
+        //y cambia el texto del boton
+        opc = "crear";
         this.jButOpciones.setText("Crear");
-        this.jButOpciones.setVisible(true);
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
     private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
+        //cierra la ventana pero no el programa
         this.dispose();
     }//GEN-LAST:event_jMenItRegresarActionPerformed
 
     private void jMenItSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItSalirActionPerformed
-        if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de cerrar el programa?", "Salir", JOptionPane.YES_NO_OPTION)==0) {
+        //pregunta si quiere cerrar el programa con el JOption pane de yes no option
+        if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de cerrar el programa?", "Salir", JOptionPane.YES_NO_OPTION) == 0) {
             System.exit(0);
         }
-
     }//GEN-LAST:event_jMenItSalirActionPerformed
 
     private void jButOpcionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButOpcionesActionPerformed
-        switch(opc){
+        //aqui se evalua el valor de la variable opc, para mandar llamar el metodo correspondiente
+        switch (opc) {
             case "crear":
                 cnx.insertarPais(this.jTFNombrePais.getText(), this.jTFAbreviatura.getText(), this.jCBSubregion.getSelectedItem().toString());
                 break;
+            case "actualizar":
+                break;
+            case "mostrar":
+                break;
+            case "eliminar":
+                break;
+            default:
+                JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
+                return;
         }
     }//GEN-LAST:event_jButOpcionesActionPerformed
 
     private void jMenItActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItActualizarActionPerformed
-        opc="actualizar";
+        //si el usuario selecciona la opcion "Actualizar" del menú se le asigna ese valor a opc
+        //y cambia el texto del boton, ademas de que oculta el boton aleatorios porque ya no se necesita
+        opc = "actualizar";
         this.jButOpciones.setText("Guardar Cambios");
-        this.jButOpciones.setVisible(true);
         this.jButAleatorios.setVisible(false);
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
-    private void jMenItVisualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItVisualizarActionPerformed
-        opc="mostrar";
+    private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
+         //si el usuario selecciona la opcion "Mostrar" del menú se le asigna ese valor a opc
+        //y cambia el texto del boton, ademas de que oculta el boton aleatorios porque ya no se necesita
+        opc = "mostrar";
         this.jButOpciones.setText("Mostrar");
-        this.jButOpciones.setVisible(true);
         this.jButAleatorios.setVisible(false);
-    }//GEN-LAST:event_jMenItVisualizarActionPerformed
+    }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
-        opc="eliminar";
+         //si el usuario selecciona la opcion "Eliminar" del menú se le asigna ese valor a opc
+        //y cambia el texto del boton, ademas de que oculta el boton aleatorios porque ya no se necesita
+        opc = "eliminar";
         this.jButOpciones.setText("Eliminar");
-        this.jButOpciones.setVisible(true);
         this.jButAleatorios.setVisible(false);
     }//GEN-LAST:event_jMenItEliminarActionPerformed
+
+    private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
+        //limpia los componentes donde el usuario ingresa los datos
+        this.jTFNombrePais.setText("");
+        this.jTFAbreviatura.setText("");
+        this.jCBSubregion.setSelectedIndex(0);
+    }//GEN-LAST:event_jButLimpiarActionPerformed
+
+    private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
+        //coloca datos aleatorios mediante los metodos de la calse aleatrorios
+        //this.jTFNombrePais.setText(rnd.);
+    }//GEN-LAST:event_jButAleatoriosActionPerformed
 
     /**
      * @param args the command line arguments
@@ -374,9 +414,9 @@ public class FormPais extends javax.swing.JFrame {
     private javax.swing.JMenuItem jMenItActualizar;
     private javax.swing.JMenuItem jMenItCrear;
     private javax.swing.JMenuItem jMenItEliminar;
+    private javax.swing.JMenuItem jMenItMostrar;
     private javax.swing.JMenuItem jMenItRegresar;
     private javax.swing.JMenuItem jMenItSalir;
-    private javax.swing.JMenuItem jMenItVisualizar;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenuBar jMenuBar1;
@@ -387,4 +427,3 @@ public class FormPais extends javax.swing.JFrame {
     private javax.swing.JTable jTable1;
     // End of variables declaration//GEN-END:variables
 }
-

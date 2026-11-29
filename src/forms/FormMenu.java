@@ -144,17 +144,20 @@ public class FormMenu extends javax.swing.JFrame {
                 case "País":
                     FormPais frmPis = new FormPais();
                     frmPis.setVisible(true);
+                    this.jCBMenu.setSelectedIndex(0);
                     break;
                 case "Deporte":
                     FormDeporte frmDep = new FormDeporte();
                     frmDep.setVisible(true);
+                    this.jCBMenu.setSelectedIndex(0);
                     break;
                 case "":
                     break;
                 default:
-                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion antes de continuar." );
+                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar." );
                     return;
             }
+            // si algo llega a fallar salta la excepcion
         }catch(Exception ex){
             JOptionPane.showMessageDialog(rootPane, "Algo salio mal, vuelva a intentarlo más tarde");
         }
