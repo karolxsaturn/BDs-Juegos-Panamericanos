@@ -61,7 +61,7 @@ public class FormMenu extends javax.swing.JFrame {
         jLabel3.setText("¿Qué desea registrar hoy? Elíjalo y presione Abrir");
 
         jCBMenu.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jCBMenu.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "País" }));
+        jCBMenu.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "País", "Deporte", "Sede", "Prueba", "Instalacion", "Competencia" }));
 
         jButAbrir.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
         jButAbrir.setForeground(new java.awt.Color(0, 0, 0));
@@ -135,17 +135,25 @@ public class FormMenu extends javax.swing.JFrame {
 
     private void jButAbrirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAbrirActionPerformed
         try{
+            //toma el dato que seleccionó el ususario en el combo box
             String opc = (String)this.jCBMenu.getSelectedItem();
             
-            if (opc==null||opc.equalsIgnoreCase("Seleccione aquí")) {
-                JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion antes de continuar." );
-                return;
-            }
-            
+            //evalua cual fue la opcion del usuario para abrir su respectivo formulario
+            //si no seleccionó nada y lo dejo en la opcion de ejemplo, le pide que seleccione una
             switch (opc){
                 case "País":
                     FormPais frmPis = new FormPais();
                     frmPis.setVisible(true);
+                    break;
+                case "Deporte":
+                    FormDeporte frmDep = new FormDeporte();
+                    frmDep.setVisible(true);
+                    break;
+                case "":
+                    break;
+                default:
+                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion antes de continuar." );
+                    return;
             }
         }catch(Exception ex){
             JOptionPane.showMessageDialog(rootPane, "Algo salio mal, vuelva a intentarlo más tarde");

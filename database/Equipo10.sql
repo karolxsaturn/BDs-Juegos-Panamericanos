@@ -167,3 +167,7 @@ create table instalacion_servicio (
     primary key (idSede, numInstalacion, servicio),
     foreign key (idSede, numInstalacion) references instalacion(idSede, numInstalacion) on delete cascade on update cascade
 );
+
+-- select * from pais;
+-- delete from pais where idPais = 1;
+-- alter table pais auto_increment = 1;

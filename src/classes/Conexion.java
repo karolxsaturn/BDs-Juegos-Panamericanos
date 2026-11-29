@@ -77,4 +77,9 @@ public class Conexion {
             desconectar();
         }
     }
+    
+    //metodo para mostrar un país
+    //public void mostrarPais(String  ){
+        
+    //}
 }
