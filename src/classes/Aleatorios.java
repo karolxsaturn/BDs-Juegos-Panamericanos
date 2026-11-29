@@ -12,23 +12,22 @@ import javax.swing.JComboBox;
  * @author Andre
  */
 public class Aleatorios {
-    
-    private static final Random RND = new Random();
 
-    private static final int ANIO_ACTUAL = 2026;
-    private static final int ANIO_JUEGOS = 2027;
-    
+    private static final Random rdm = new Random();
 
-    public static final String[] SUBREGIONES = {"Norteamérica", "Centroamérica", "Caribe", "Sudamérica"};
-    public static final String[] TIPOS_DEPORTE = {"Individual", "Equipo"};
-    public static final String[] SEXOS = {"M", "F"};
-    public static final String[] NIVELES_CERT = {"nacional", "continental", "internacional"};
-    public static final String[] NIVELES_ACCESO = {"villa", "sedes", "todas las zonas"};
-    public static final String[] CATEGORIAS = {"varonil", "femenil", "mixto"};
-    public static final String[] FASES = {"eliminatoria", "semifinal", "final"};
-    public static final String[] MEDALLAS = {"oro", "plata", "bronce"};
+    private static final int añoActual = 2026;
+    private static final int añoJuegos = 2027;
 
-    private static final String[][] PAISES = {
+    public static final String[] subregiones = {"Norteamérica", "Centroamérica", "Caribe", "Sudamérica"};
+    public static final String[] tiposDeporte = {"Individual", "Equipo"};
+    public static final String[] sexos = {"M", "F"};
+    public static final String[] nivelesCert = {"nacional", "continental", "internacional"};
+    public static final String[] nivelesAcceso = {"villa", "sedes", "todas las zonas"};
+    public static final String[] categorias = {"varonil", "femenil", "mixto"};
+    public static final String[] fases = {"eliminatoria", "semifinal", "final"};
+    public static final String[] medallas = {"oro", "plata", "bronce"};
+
+    private static final String[][] paises = {
         {"Antigua y Barbuda", "ATG", "Caribe", "antiguano"},
         {"Argentina", "ARG", "Sudamérica", "argentino"},
         {"Aruba", "ABW", "Caribe", "arubeño"},
@@ -68,7 +67,7 @@ public class Aleatorios {
         {"Venezuela", "VEN", "Sudamérica", "venezolano"}
     };
 
-    private static final String[][] DEPORTES = {
+    private static final String[][] deportes = {
         {"Atletismo", "Individual", "Pruebas de pista y campo: carreras, saltos y lanzamientos."},
         {"Natación", "Individual", "Pruebas de velocidad y resistencia en alberca en distintos estilos."},
         {"Gimnasia artística", "Individual", "Rutinas de piso, barras, anillos y caballo con arco evaluadas por jueces."},
@@ -92,7 +91,7 @@ public class Aleatorios {
         {"Softbol", "Equipo", "Variante del béisbol con pelota más grande y lanzamiento por abajo."}
     };
 
-    private static final String[][] PRUEBAS = {
+    private static final String[][] pruebas = {
         {"100 metros planos", "segundos"},
         {"400 metros con vallas", "segundos"},
         {"200 metros libres", "segundos"},
@@ -108,53 +107,52 @@ public class Aleatorios {
         {"Partido por equipos", "puntos"}
     };
 
-    private static final String[] NOMBRES_M = {"Juan", "Carlos", "Luis", "Miguel", "José", "Andrés", "Diego",
+    private static final String[] nombresM = {"Juan", "Carlos", "Luis", "Miguel", "José", "Andrés", "Diego",
         "Javier", "Fernando", "Ricardo", "Pedro", "Alejandro", "Daniel", "Sergio", "Mateo", "Gabriel",
         "Rafael", "Santiago", "Emilio", "Hugo"};
-    private static final String[] NOMBRES_F = {"María", "Ana", "Laura", "Sofía", "Carmen", "Lucía", "Valeria",
+    private static final String[] nombresF = {"María", "Ana", "Laura", "Sofía", "Carmen", "Lucía", "Valeria",
         "Camila", "Daniela", "Paula", "Isabel", "Fernanda", "Gabriela", "Andrea", "Mariana", "Natalia",
         "Renata", "Elena", "Karla", "Alejandra"};
-    private static final String[] APELLIDOS = {"García", "Martínez", "López", "Hernández", "González", "Rodríguez",
+    private static final String[] apellidos = {"García", "Martínez", "López", "Hernández", "González", "Rodríguez",
         "Pérez", "Sánchez", "Ramírez", "Torres", "Flores", "Rivera", "Gómez", "Díaz", "Cruz", "Morales",
         "Reyes", "Gutiérrez", "Ortiz", "Mendoza", "Castillo", "Vargas", "Ramos", "Herrera", "Medina",
         "Aguilar", "Silva", "Rojas", "Navarro", "Salazar"};
 
-    private static final String[] CIUDADES = {"Lima", "Santiago", "Guadalajara", "Toronto", "Winnipeg", "Río de Janeiro",
+    private static final String[] ciudades = {"Lima", "Santiago", "Guadalajara", "Toronto", "Winnipeg", "Río de Janeiro",
         "Santo Domingo", "Cali", "Barranquilla", "Mayagüez", "Monterrey", "Torreón", "San Juan", "Panamá",
         "Quito", "Asunción", "Buenos Aires", "La Habana", "Kingston", "San José"};
 
-    private static final String[] TIPOS_INSTALACION = {"Estadio", "Gimnasio", "Alberca olímpica", "Velódromo",
+    private static final String[] tiposInstalacion = {"Estadio", "Gimnasio", "Alberca olímpica", "Velódromo",
         "Arena", "Pista de atletismo", "Centro acuático", "Campo de tiro", "Polideportivo", "Cancha techada"};
-    private static final String[] APODOS_INSTALACION = {"Olímpico", "Panamericano", "Central", "Metropolitano",
+    private static final String[] apodosInstalacion = {"Olímpico", "Panamericano", "Central", "Metropolitano",
         "del Bicentenario", "de la Amistad", "Nacional", "Sol y Luna", "Monumental", "de la Juventud"};
-    private static final String[] PREFIJOS_CALLE = {"Av.", "Calle", "Blvd."};
-    private static final String[] NOMBRES_CALLE = {"Hidalgo", "Juárez", "Reforma", "Independencia", "Morelos",
+    private static final String[] prefijosCalle = {"Av.", "Calle", "Blvd."};
+    private static final String[] nombresCalle = {"Hidalgo", "Juárez", "Reforma", "Independencia", "Morelos",
         "Libertad", "Bolívar", "San Martín", "Revolución", "Del Sol"};
-    private static final String[] COLONIAS = {"Centro", "Lomas del Sol", "Jardines", "Las Flores", "Valle Verde",
+    private static final String[] colonias = {"Centro", "Lomas del Sol", "Jardines", "Las Flores", "Valle Verde",
         "Industrial", "San Rafael", "Residencial Norte", "Los Pinos", "Nueva Esperanza"};
 
-    private static final String[] CERTIFICACIONES_JUEZ = {"Juez Nacional", "Juez Continental", "Juez Internacional",
+    private static final String[] certificacionesJuez = {"Juez Nacional", "Juez Continental", "Juez Internacional",
         "Juez Olímpico", "Árbitro Certificado Nivel 1", "Árbitro Certificado Nivel 2", "Árbitro Certificado Nivel 3"};
 
-    private static final String[] IDIOMAS = {"Español", "Inglés", "Portugués", "Francés", "Criollo haitiano",
+    private static final String[] idiomas = {"Español", "Inglés", "Portugués", "Francés", "Criollo haitiano",
         "Neerlandés", "Italiano", "Alemán"};
-    private static final String[] SERVICIOS = {"Vestidores", "Estacionamiento", "Enfermería", "Cafetería", "Wi-Fi",
+    private static final String[] servicios = {"Vestidores", "Estacionamiento", "Enfermería", "Cafetería", "Wi-Fi",
         "Sala de prensa", "Gradas techadas", "Control antidopaje", "Zona de calentamiento", "Tienda oficial",
         "Acceso para discapacitados", "Seguridad 24 horas"};
-    private static final String[] LADAS = {"871", "818", "81", "55", "33", "442", "656", "614"};
-    
+    private static final String[] ladas = {"871", "818", "81", "55", "33", "442", "656", "614"};
+
     //METODOS AUXILIARES
-    
     //genera un numero entero aleatorio dentro de un rango cerrado [min, max]
     public static int entero(int min, int max) {
-        return min + RND.nextInt(max - min + 1);
+        return min + rdm.nextInt(max - min + 1);
     }
-    
+
     //selecciona un elemento al azar de cualquier arreglo de Strings.
     private static String elegir(String[] opciones) {
-        return opciones[RND.nextInt(opciones.length)];
+        return opciones[rdm.nextInt(opciones.length)];
     }
-    
+
     //formatea números menores a 10 agregandoles un cero a la izquierda
     private static String dosDigitos(int n) {
         if (n < 10) {
@@ -162,12 +160,12 @@ public class Aleatorios {
         }
         return "" + n;
     }
-    
+
     //convierte un entero de centesimas a un decimal con 2 decimales
     private static String conDecimales(int centesimas) {
         return (centesimas / 100) + "." + dosDigitos(centesimas % 100);
     }
-    
+
     //busqueda para verificar si una cadena 'valor' ya existe en un arreglo.
     private static boolean estaEn(String[] arreglo, String valor) {
         if (arreglo == null) {
@@ -180,12 +178,12 @@ public class Aleatorios {
         }
         return false;
     }
-    
+
     //
     public static void seleccionarAleatorio(JComboBox<String> combo) {
         seleccionarAleatorio(combo, 0);
     }
-    
+
     //selecciona un indice aleatorio de un JComboBox a partir de 'primerIndice'.
     public static void seleccionarAleatorio(JComboBox<String> combo, int primerIndice) {
         int n = combo.getItemCount();
@@ -193,81 +191,80 @@ public class Aleatorios {
             combo.setSelectedIndex(entero(primerIndice, n - 1));
         }
     }
-    
+
     //metodo puente para que los formularios puedan elegir de los arreglos constantes
     public static String elegirOpcion(String[] opciones) {
         return elegir(opciones);
     }
-    
+
     //construye una fecha valida en formato SQL 
     private static String fechaEnAnio(int anio) {
         int mes = entero(1, 12);
         int dia = entero(1, 28);
         return anio + "-" + dosDigitos(mes) + "-" + dosDigitos(dia);
     }
-    
+
     //genera una fecha de nacimiento coherente con un rango de edad
     public static String fechaNacimiento(int edadMin, int edadMax) {
-        int anio = ANIO_ACTUAL - entero(edadMin, edadMax);
+        int anio = añoActual - entero(edadMin, edadMax);
         return fechaEnAnio(anio);
     }
-    
+
     //genera un nombre completo respetando el genero y campos opcionales
     private static String[] nombreCompleto(boolean mujer) {
         String[] nombres;
         if (mujer) {
-            nombres = NOMBRES_F;
+            nombres = nombresF;
         } else {
-            nombres = NOMBRES_M;
+            nombres = nombresM;
         }
         String primNom = elegir(nombres);
         String segNom = "";
         if (entero(1, 100) <= 40) {
             segNom = elegir(nombres);
         }
-        String primApe = elegir(APELLIDOS);
+        String primApe = elegir(apellidos);
         String segApe = "";
         if (entero(1, 100) <= 85) {
-            segApe = elegir(APELLIDOS);
+            segApe = elegir(apellidos);
         }
         return new String[]{primNom, segNom, primApe, segApe};
     }
-    
+
     //TABLAS
-    
     //selecciona un país del catálogo que aun no este registrado BD
     public static String[] paisAleatorio(String[] nombresExistentes) {
         int disponibles = 0;
-        for (int i = 0; i < PAISES.length; i++) {
-            if (!estaEn(nombresExistentes, PAISES[i][0])) {
+        for (int i = 0; i < paises.length; i++) {
+            if (!estaEn(nombresExistentes, paises[i][0])) {
                 disponibles++;
             }
         }
         if (disponibles == 0) {
             return null;
         }
-        int elegido = RND.nextInt(disponibles);
-        for (int i = 0; i < PAISES.length; i++) {
-            if (!estaEn(nombresExistentes, PAISES[i][0])) {
+        int elegido = rdm.nextInt(disponibles);
+        for (int i = 0; i < paises.length; i++) {
+            if (!estaEn(nombresExistentes, paises[i][0])) {
                 if (elegido == 0) {
-                    return new String[]{PAISES[i][0], PAISES[i][1], PAISES[i][2]};
+                    return new String[]{paises[i][0], paises[i][1], paises[i][2]};
                 }
                 elegido--;
             }
         }
         return null;
     }
-    
+
     //para cuando aun no hay paises registrados o no se requiere filtrar
     public static String[] paisAleatorio() {
         return paisAleatorio(null);
     }
-    
+
     //obtiene el gentilicio concordando el genero con el sexo de la persona
     public static String nacionalidad(String nombrePais, String sexo) {
-        for (int i = 0; i < PAISES.length; i++) {
-            if (PAISES[i][0].equals(nombrePais)) {
-                String g = PAISES[i][3];
+        for (int i = 0; i < paises.length; i++) {
+            if (paises[i][0].equals(nombrePais)) {
+                String g = paises[i][3];
                 char ultima = g.charAt(g.length() - 1);
                 if (sexo.equals("F") && ultima == 'o') {
                     String sinUltima = "";
@@ -281,23 +278,23 @@ public class Aleatorios {
         }
         return nombrePais;
     }
-    
+
     //selecciona un deporte no registrado aun en la base de datos
     public static String[] deporteAleatorio(String[] nombresExistentes) {
         int disponibles = 0;
-        for (int i = 0; i < DEPORTES.length; i++) {
-            if (!estaEn(nombresExistentes, DEPORTES[i][0])) {
+        for (int i = 0; i < deportes.length; i++) {
+            if (!estaEn(nombresExistentes, deportes[i][0])) {
                 disponibles++;
             }
         }
         if (disponibles == 0) {
             return null;
         }
-        int elegido = RND.nextInt(disponibles);
-        for (int i = 0; i < DEPORTES.length; i++) {
-            if (!estaEn(nombresExistentes, DEPORTES[i][0])) {
+        int elegido = rdm.nextInt(disponibles);
+        for (int i = 0; i < deportes.length; i++) {
+            if (!estaEn(nombresExistentes, deportes[i][0])) {
                 if (elegido == 0) {
-                    return new String[]{DEPORTES[i][0], DEPORTES[i][1], DEPORTES[i][2]};
+                    return new String[]{deportes[i][0], deportes[i][1], deportes[i][2]};
                 }
                 elegido--;
             }
@@ -309,18 +306,18 @@ public class Aleatorios {
     public static String[] deporteAleatorio() {
         return deporteAleatorio(null);
     }
-    
+
     //genera los datos para la tabla 'sede'
     public static String[] sedeAleatoria() {
-        String nombSede = "Sede " + elegir(CIUDADES) + " " + entero(10, 999);
-        String[] resp = nombreCompleto(RND.nextBoolean());
+        String nombSede = "Sede " + elegir(ciudades) + " " + entero(10, 999);
+        String[] resp = nombreCompleto(rdm.nextBoolean());
         String presupuesto = (entero(5, 800) * 1000000) + ".00";
         return new String[]{nombSede, resp[0], resp[1], resp[2], resp[3], presupuesto};
     }
-    
+
     //genera los datos base de la tabla 'persona'
     public static String[] personaAleatoria() {
-        boolean mujer = RND.nextBoolean();
+        boolean mujer = rdm.nextBoolean();
         String[] n = nombreCompleto(mujer);
         String sexo = "M";
         if (mujer) {
@@ -328,97 +325,96 @@ public class Aleatorios {
         }
         return new String[]{n[0], n[1], n[2], n[3], fechaNacimiento(18, 60), sexo};
     }
-    
+
     //genera los atributos especificos de la tabla 'atleta'
     public static String[] atletaAleatorio() {
         int estaturaCm = entero(150, 210);
         int pesoKg = entero(50, 110);
         return new String[]{conDecimales(estaturaCm), pesoKg + ".00"};
     }
-    
+
     //devuelve un nivel de certificación valido para la tabla 'entrenador'
     public static String nivelCertificacion() {
-        return elegir(NIVELES_CERT);
+        return elegir(nivelesCert);
     }
-    
+
     //genera años de experiencia y titulo para la tabla 'juez'
     public static String[] juezAleatorio() {
-        return new String[]{"" + entero(1, 35), elegir(CERTIFICACIONES_JUEZ)};
+        return new String[]{"" + entero(1, 35), elegir(certificacionesJuez)};
     }
-    
+
     //ACREDITACION relación 1:1 con PERSONA
     //genera nivel de acceso, fecha de emision y fecha de vencimiento
     public static String[] acreditacionAleatoria() {
         int mes = entero(1, 10);
         int dia = entero(1, 28);
-        String emision = ANIO_JUEGOS + "-" + dosDigitos(mes) + "-" + dosDigitos(dia);
-        String vencimiento = ANIO_JUEGOS + "-" + dosDigitos(mes + entero(1, 2)) + "-" + dosDigitos(dia);
-        return new String[]{elegir(NIVELES_ACCESO), emision, vencimiento};
+        String emision = añoJuegos + "-" + dosDigitos(mes) + "-" + dosDigitos(dia);
+        String vencimiento = añoJuegos + "-" + dosDigitos(mes + entero(1, 2)) + "-" + dosDigitos(dia);
+        return new String[]{elegir(nivelesAcceso), emision, vencimiento};
     }
-    
+
     //PRUEBA entidad debil dependiente de DEPORTE
     //selecciona una prueba de la matriz PRUEBAS y le asigna una categoria valida
     public static String[] pruebaAleatoria() {
-        String[] p = PRUEBAS[RND.nextInt(PRUEBAS.length)];
-        return new String[]{p[0], elegir(CATEGORIAS), p[1]};
+        String[] p = pruebas[rdm.nextInt(pruebas.length)];
+        return new String[]{p[0], elegir(categorias), p[1]};
     }
-    
+
     //INSTALACION entidad debil dependiente de SEDE
     //genera los 8 atributos propios de 'instalacion'
     public static String[] instalacionAleatoria() {
-        String tipo = elegir(TIPOS_INSTALACION);
-        String nombre = tipo + " " + elegir(APODOS_INSTALACION);
+        String tipo = elegir(tiposInstalacion);
+        String nombre = tipo + " " + elegir(apodosInstalacion);
         String capacidad = "" + (entero(2, 600) * 100);
-        String cd = elegir(CIUDADES);
-        String calle = elegir(PREFIJOS_CALLE) + " " + elegir(NOMBRES_CALLE);
+        String cd = elegir(ciudades);
+        String calle = elegir(prefijosCalle) + " " + elegir(nombresCalle);
         String cp = "" + entero(1000, 99999);
         while (cp.length() < 5) {
             cp = "0" + cp;
         }
-        String col = elegir(COLONIAS);
+        String col = elegir(colonias);
         String num = "" + entero(1, 9999);
         return new String[]{nombre, tipo, capacidad, cd, calle, cp, col, num};
     }
-    
+
     //devuelve un servicio valido para la tabla multivaluada 'instalacion_servicio'
     public static String servicio() {
-        return elegir(SERVICIOS);
+        return elegir(servicios);
     }
-    
+
     //COMPETENCIA
     //genera la fase y una fecha en el año de los juegos
     public static String[] competenciaAleatoria() {
-        return new String[]{elegir(FASES), fechaEnAnio(ANIO_JUEGOS)};
+        return new String[]{elegir(fases), fechaEnAnio(añoJuegos)};
     }
-    
+
     //ATLETA_COMPETENCIA tabla intermedia M:N con atributos propios
     //genera el resultado deportivo
     public static String[] resultadoAleatorio() {
         int lugar = entero(1, 8);
         String medalla = "";
         if (lugar <= 3) {
-            medalla = MEDALLAS[lugar - 1];
+            medalla = medallas[lugar - 1];
         }
         String marca = conDecimales(entero(500, 30000));
         return new String[]{marca, "" + lugar, medalla};
     }
-    
+
     //multivaluados de PERSONA
-    
     //enera un número telefónico de exactamente 10 dígitos
     public static String telefono() {
-        String tel = elegir(LADAS);
+        String tel = elegir(ladas);
         while (tel.length() < 10) {
-            tel = tel + RND.nextInt(10);
+            tel = tel + rdm.nextInt(10);
         }
         return tel;
     }
-    
+
     //devuelve un idioma para la tabla multivaluada 'persona_idioma'
     public static String idioma() {
-        return elegir(IDIOMAS);
+        return elegir(idiomas);
     }
-    
+
     //prueba rápida sin base de datos BORRARLA AL FINAL
     private static void mostrar(String titulo, String[] datos) {
         String linea = titulo + ": ";
@@ -432,7 +428,7 @@ public class Aleatorios {
     }
 
     public static void main(String[] args) {
-        
+
         //PRUEBA QUE NO DEPENDE DEL MENU BORRRAR AL FINAL
         mostrar("Pais", paisAleatorio());
         mostrar("Deporte", deporteAleatorio());
@@ -451,7 +447,7 @@ public class Aleatorios {
         mostrar("Resultado", resultadoAleatorio());
         System.out.println("Telefono: " + telefono());
         System.out.println("Idioma: " + idioma());
-        
+
         //Prueba de exclusión: con estos países ya registrados nunca debe salir ninguno de los dos
         String[] usados = {"México", "Canadá"};
         boolean repetido = false;
