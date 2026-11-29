@@ -17,6 +17,7 @@ public class Aleatorios {
 
     private static final int ANIO_ACTUAL = 2026;
     private static final int ANIO_JUEGOS = 2027;
+    
 
     public static final String[] SUBREGIONES = {"Norteamérica", "Centroamérica", "Caribe", "Sudamérica"};
     public static final String[] TIPOS_DEPORTE = {"Individual", "Equipo"};
@@ -141,26 +142,33 @@ public class Aleatorios {
         "Sala de prensa", "Gradas techadas", "Control antidopaje", "Zona de calentamiento", "Tienda oficial",
         "Acceso para discapacitados", "Seguridad 24 horas"};
     private static final String[] LADAS = {"871", "818", "81", "55", "33", "442", "656", "614"};
-
+    
+    //METODOS AUXILIARES
+    
+    //genera un numero entero aleatorio dentro de un rango cerrado [min, max]
     public static int entero(int min, int max) {
         return min + RND.nextInt(max - min + 1);
     }
-
+    
+    //selecciona un elemento al azar de cualquier arreglo de Strings.
     private static String elegir(String[] opciones) {
         return opciones[RND.nextInt(opciones.length)];
     }
-
+    
+    //formatea números menores a 10 agregandoles un cero a la izquierda
     private static String dosDigitos(int n) {
         if (n < 10) {
             return "0" + n;
         }
         return "" + n;
     }
-
+    
+    //convierte un entero de centesimas a un decimal con 2 decimales
     private static String conDecimales(int centesimas) {
         return (centesimas / 100) + "." + dosDigitos(centesimas % 100);
     }
-
+    
+    //busqueda para verificar si una cadena 'valor' ya existe en un arreglo.
     private static boolean estaEn(String[] arreglo, String valor) {
         if (arreglo == null) {
             return false;
@@ -172,33 +180,39 @@ public class Aleatorios {
         }
         return false;
     }
-
+    
+    //
     public static void seleccionarAleatorio(JComboBox<String> combo) {
         seleccionarAleatorio(combo, 0);
     }
-
+    
+    //selecciona un indice aleatorio de un JComboBox a partir de 'primerIndice'.
     public static void seleccionarAleatorio(JComboBox<String> combo, int primerIndice) {
         int n = combo.getItemCount();
         if (n > primerIndice) {
             combo.setSelectedIndex(entero(primerIndice, n - 1));
         }
     }
-
+    
+    //metodo puente para que los formularios puedan elegir de los arreglos constantes
     public static String elegirOpcion(String[] opciones) {
         return elegir(opciones);
     }
-
+    
+    //construye una fecha valida en formato SQL 
     private static String fechaEnAnio(int anio) {
         int mes = entero(1, 12);
         int dia = entero(1, 28);
         return anio + "-" + dosDigitos(mes) + "-" + dosDigitos(dia);
     }
-
+    
+    //genera una fecha de nacimiento coherente con un rango de edad
     public static String fechaNacimiento(int edadMin, int edadMax) {
         int anio = ANIO_ACTUAL - entero(edadMin, edadMax);
         return fechaEnAnio(anio);
     }
-
+    
+    //genera un nombre completo respetando el genero y campos opcionales
     private static String[] nombreCompleto(boolean mujer) {
         String[] nombres;
         if (mujer) {
@@ -218,7 +232,10 @@ public class Aleatorios {
         }
         return new String[]{primNom, segNom, primApe, segApe};
     }
-
+    
+    //TABLAS
+    
+    //selecciona un país del catálogo que aun no este registrado BD
     public static String[] paisAleatorio(String[] nombresExistentes) {
         int disponibles = 0;
         for (int i = 0; i < PAISES.length; i++) {
@@ -240,11 +257,13 @@ public class Aleatorios {
         }
         return null;
     }
-
+    
+    //para cuando aun no hay paises registrados o no se requiere filtrar
     public static String[] paisAleatorio() {
         return paisAleatorio(null);
     }
-
+    
+    //obtiene el gentilicio concordando el genero con el sexo de la persona
     public static String nacionalidad(String nombrePais, String sexo) {
         for (int i = 0; i < PAISES.length; i++) {
             if (PAISES[i][0].equals(nombrePais)) {
@@ -262,7 +281,8 @@ public class Aleatorios {
         }
         return nombrePais;
     }
-
+    
+    //selecciona un deporte no registrado aun en la base de datos
     public static String[] deporteAleatorio(String[] nombresExistentes) {
         int disponibles = 0;
         for (int i = 0; i < DEPORTES.length; i++) {
@@ -285,17 +305,20 @@ public class Aleatorios {
         return null;
     }
 
+    //para cuando aun no hay deportes registrados o no se requiere filtrar
     public static String[] deporteAleatorio() {
         return deporteAleatorio(null);
     }
-
+    
+    //genera los datos para la tabla 'sede'
     public static String[] sedeAleatoria() {
         String nombSede = "Sede " + elegir(CIUDADES) + " " + entero(10, 999);
         String[] resp = nombreCompleto(RND.nextBoolean());
         String presupuesto = (entero(5, 800) * 1000000) + ".00";
         return new String[]{nombSede, resp[0], resp[1], resp[2], resp[3], presupuesto};
     }
-
+    
+    //genera los datos base de la tabla 'persona'
     public static String[] personaAleatoria() {
         boolean mujer = RND.nextBoolean();
         String[] n = nombreCompleto(mujer);
@@ -305,21 +328,26 @@ public class Aleatorios {
         }
         return new String[]{n[0], n[1], n[2], n[3], fechaNacimiento(18, 60), sexo};
     }
-
+    
+    //genera los atributos especificos de la tabla 'atleta'
     public static String[] atletaAleatorio() {
         int estaturaCm = entero(150, 210);
         int pesoKg = entero(50, 110);
         return new String[]{conDecimales(estaturaCm), pesoKg + ".00"};
     }
-
+    
+    //devuelve un nivel de certificación valido para la tabla 'entrenador'
     public static String nivelCertificacion() {
         return elegir(NIVELES_CERT);
     }
-
+    
+    //genera años de experiencia y titulo para la tabla 'juez'
     public static String[] juezAleatorio() {
         return new String[]{"" + entero(1, 35), elegir(CERTIFICACIONES_JUEZ)};
     }
-
+    
+    //ACREDITACION relación 1:1 con PERSONA
+    //genera nivel de acceso, fecha de emision y fecha de vencimiento
     public static String[] acreditacionAleatoria() {
         int mes = entero(1, 10);
         int dia = entero(1, 28);
@@ -327,12 +355,16 @@ public class Aleatorios {
         String vencimiento = ANIO_JUEGOS + "-" + dosDigitos(mes + entero(1, 2)) + "-" + dosDigitos(dia);
         return new String[]{elegir(NIVELES_ACCESO), emision, vencimiento};
     }
-
+    
+    //PRUEBA entidad debil dependiente de DEPORTE
+    //selecciona una prueba de la matriz PRUEBAS y le asigna una categoria valida
     public static String[] pruebaAleatoria() {
         String[] p = PRUEBAS[RND.nextInt(PRUEBAS.length)];
         return new String[]{p[0], elegir(CATEGORIAS), p[1]};
     }
-
+    
+    //INSTALACION entidad debil dependiente de SEDE
+    //genera los 8 atributos propios de 'instalacion'
     public static String[] instalacionAleatoria() {
         String tipo = elegir(TIPOS_INSTALACION);
         String nombre = tipo + " " + elegir(APODOS_INSTALACION);
@@ -347,15 +379,20 @@ public class Aleatorios {
         String num = "" + entero(1, 9999);
         return new String[]{nombre, tipo, capacidad, cd, calle, cp, col, num};
     }
-
+    
+    //devuelve un servicio valido para la tabla multivaluada 'instalacion_servicio'
     public static String servicio() {
         return elegir(SERVICIOS);
     }
-
+    
+    //COMPETENCIA
+    //genera la fase y una fecha en el año de los juegos
     public static String[] competenciaAleatoria() {
         return new String[]{elegir(FASES), fechaEnAnio(ANIO_JUEGOS)};
     }
-
+    
+    //ATLETA_COMPETENCIA tabla intermedia M:N con atributos propios
+    //genera el resultado deportivo
     public static String[] resultadoAleatorio() {
         int lugar = entero(1, 8);
         String medalla = "";
@@ -365,7 +402,10 @@ public class Aleatorios {
         String marca = conDecimales(entero(500, 30000));
         return new String[]{marca, "" + lugar, medalla};
     }
-
+    
+    //multivaluados de PERSONA
+    
+    //enera un número telefónico de exactamente 10 dígitos
     public static String telefono() {
         String tel = elegir(LADAS);
         while (tel.length() < 10) {
@@ -373,11 +413,13 @@ public class Aleatorios {
         }
         return tel;
     }
-
+    
+    //devuelve un idioma para la tabla multivaluada 'persona_idioma'
     public static String idioma() {
         return elegir(IDIOMAS);
     }
-
+    
+    //prueba rápida sin base de datos BORRARLA AL FINAL
     private static void mostrar(String titulo, String[] datos) {
         String linea = titulo + ": ";
         for (int i = 0; i < datos.length; i++) {
@@ -407,6 +449,8 @@ public class Aleatorios {
         mostrar("Resultado", resultadoAleatorio());
         System.out.println("Telefono: " + telefono());
         System.out.println("Idioma: " + idioma());
+        
+        //Prueba de exclusión: con estos países ya registrados nunca debe salir ninguno de los dos
         String[] usados = {"México", "Canadá"};
         boolean repetido = false;
         for (int i = 0; i < 2000; i++) {
