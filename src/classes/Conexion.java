@@ -31,7 +31,7 @@ public class Conexion {
     public void conectar() {
         try {
             String url = "jdbc:mysql://localhost:3306/juegosPanamericanos?useSSL=false&serverTimezone=UTC";
-            String usuario = "root";
+            String usuario = "panamericanos";
             String password = "By29st2?_56";
 
             Class.forName("com.mysql.cj.jdbc.Driver");
