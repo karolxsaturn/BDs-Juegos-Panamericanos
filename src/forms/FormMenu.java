@@ -61,7 +61,8 @@ public class FormMenu extends javax.swing.JFrame {
         jLabel3.setText("¿Qué desea registrar hoy? Elíjalo y presione Abrir");
 
         jCBMenu.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jCBMenu.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "País", "Deporte", "Sede", "Prueba", "Instalacion", "Competencia" }));
+        jCBMenu.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "País", "Deporte", "Sede", "Persona", "Atleta", "Entrenador", "Juez", "Acreditacion", "Prueba", "Instalacion", "Competencia", "Atletas y Competencias" }));
+        jCBMenu.addActionListener(this::jCBMenuActionPerformed);
 
         jButAbrir.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
         jButAbrir.setForeground(new java.awt.Color(0, 0, 0));
@@ -77,15 +78,11 @@ public class FormMenu extends javax.swing.JFrame {
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jButSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(282, 282, 282))
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(216, 216, 216)
-                .addComponent(jCBMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(53, 53, 53)
-                .addComponent(jButAbrir, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(203, 203, 203)
+                .addComponent(jCBMenu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jButAbrir, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(80, Short.MAX_VALUE)
@@ -98,7 +95,10 @@ public class FormMenu extends javax.swing.JFrame {
                         .addGap(264, 264, 264))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel3)
-                        .addGap(168, 168, 168))))
+                        .addGap(168, 168, 168))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(jButSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(296, 296, 296))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -113,9 +113,9 @@ public class FormMenu extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButAbrir)
                     .addComponent(jCBMenu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 24, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
                 .addComponent(jButSalir)
-                .addGap(20, 20, 20))
+                .addContainerGap(26, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -151,7 +151,10 @@ public class FormMenu extends javax.swing.JFrame {
                     frmDep.setVisible(true);
                     this.jCBMenu.setSelectedIndex(0);
                     break;
-                case "":
+                case "Sede":
+                    FormSede frmSed = new FormSede();
+                    frmSed.setVisible(true);
+                    this.jCBMenu.setSelectedIndex(0);
                     break;
                 default:
                     JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar." );
@@ -166,6 +169,10 @@ public class FormMenu extends javax.swing.JFrame {
     private void jButSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButSalirActionPerformed
         System.exit(0);
     }//GEN-LAST:event_jButSalirActionPerformed
+
+    private void jCBMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBMenuActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jCBMenuActionPerformed
 
     /**
      * @param args the command line arguments
