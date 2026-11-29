@@ -432,6 +432,8 @@ public class Aleatorios {
     }
 
     public static void main(String[] args) {
+        
+        //PRUEBA QUE NO DEPENDE DEL MENU BORRRAR AL FINAL
         mostrar("Pais", paisAleatorio());
         mostrar("Deporte", deporteAleatorio());
         mostrar("Sede", sedeAleatoria());
