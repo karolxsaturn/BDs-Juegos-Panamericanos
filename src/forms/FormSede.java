@@ -434,8 +434,7 @@ public class FormSede extends javax.swing.JFrame {
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
-        //coloca datos aleatorios mediante los metodos de la calse aleatrorios
-        //this.jTFNombrePais.setText(rnd.);
+        String
     }//GEN-LAST:event_jButAleatoriosActionPerformed
 
     /**

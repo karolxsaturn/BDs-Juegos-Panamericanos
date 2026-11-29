@@ -7,6 +7,7 @@ package forms;
 import classes.Aleatorios;
 import classes.Conexion;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -31,6 +32,9 @@ public class FormPais extends javax.swing.JFrame {
     //objeto de la clase aleatorios
     private Aleatorios rnd;
 
+    //modelo de la tabla
+    DefaultTableModel modelo = (DefaultTableModel) this.jTablePais.getModel();
+    
     public FormPais() {
         initComponents();
         this.cnx = new Conexion();
@@ -48,7 +52,7 @@ public class FormPais extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        jTablePais = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
@@ -76,9 +80,9 @@ public class FormPais extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
-        jTable1.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jTable1.setForeground(new java.awt.Color(0, 0, 0));
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        jTablePais.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jTablePais.setForeground(new java.awt.Color(0, 0, 0));
+        jTablePais.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -94,17 +98,17 @@ public class FormPais extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jTable1.setShowGrid(true);
-        jScrollPane1.setViewportView(jTable1);
-        if (jTable1.getColumnModel().getColumnCount() > 0) {
-            jTable1.getColumnModel().getColumn(0).setMinWidth(100);
-            jTable1.getColumnModel().getColumn(0).setMaxWidth(100);
-            jTable1.getColumnModel().getColumn(1).setMinWidth(280);
-            jTable1.getColumnModel().getColumn(1).setMaxWidth(280);
-            jTable1.getColumnModel().getColumn(2).setMinWidth(180);
-            jTable1.getColumnModel().getColumn(2).setMaxWidth(180);
-            jTable1.getColumnModel().getColumn(3).setMinWidth(260);
-            jTable1.getColumnModel().getColumn(3).setMaxWidth(260);
+        jTablePais.setShowGrid(true);
+        jScrollPane1.setViewportView(jTablePais);
+        if (jTablePais.getColumnModel().getColumnCount() > 0) {
+            jTablePais.getColumnModel().getColumn(0).setMinWidth(100);
+            jTablePais.getColumnModel().getColumn(0).setMaxWidth(100);
+            jTablePais.getColumnModel().getColumn(1).setMinWidth(280);
+            jTablePais.getColumnModel().getColumn(1).setMaxWidth(280);
+            jTablePais.getColumnModel().getColumn(2).setMinWidth(180);
+            jTablePais.getColumnModel().getColumn(2).setMaxWidth(180);
+            jTablePais.getColumnModel().getColumn(3).setMinWidth(260);
+            jTablePais.getColumnModel().getColumn(3).setMaxWidth(260);
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
@@ -332,7 +336,7 @@ public class FormPais extends javax.swing.JFrame {
         //aqui se evalua el valor de la variable opc, para mandar llamar el metodo correspondiente
         switch (opc) {
             case "crear":
-                cnx.insertarPais(this.jTFNombrePais.getText(), this.jTFAbreviatura.getText(), this.jCBSubregion.getSelectedItem().toString());
+                cnx.insertarPais(this.jTFNombrePais.getText(), this.jTFAbreviatura.getText(), this.jCBSubregion.getSelectedItem()+"");
                 break;
             case "actualizar":
                 break;
@@ -378,8 +382,21 @@ public class FormPais extends javax.swing.JFrame {
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
-        //coloca datos aleatorios mediante los metodos de la calse aleatrorios
-        //this.jTFNombrePais.setText(rnd.);
+        /*creamos un arreglo de datos aleatorios con el objeto rnd, para que los datos tengan coherencia
+        * y no haya errores como Estados Unidos, MEX, Sudamerica, como los atributos son unicos, los verificamos
+        para que no haya paises repetidos
+        
+        int f = this.jTablePais.getRowCount();
+        String[] registrados = new String [f];
+        
+        for (int i = 0; i < f; i++) {
+            registrados[i]=this.jTablePais.getValueAt(i, 1)+"";
+        }
+        */
+        String[] datosPais=rnd.paisAleatorio();
+        this.jTFNombrePais.setText(datosPais[0]);
+        this.jTFAbreviatura.setText(datosPais[1]);
+        this.jCBSubregion.setSelectedItem(datosPais[2]);
     }//GEN-LAST:event_jButAleatoriosActionPerformed
 
     /**
@@ -424,6 +441,6 @@ public class FormPais extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTFAbreviatura;
     private javax.swing.JTextField jTFNombrePais;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable jTablePais;
     // End of variables declaration//GEN-END:variables
 }
