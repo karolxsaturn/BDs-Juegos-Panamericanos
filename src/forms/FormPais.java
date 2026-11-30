@@ -42,6 +42,7 @@ public class FormPais extends javax.swing.JFrame {
         this.jLabel4.setVisible(false);
         this.jCBIdPais.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
+        this.jButOpciones.setVisible(false);
     }
 
     /**
@@ -345,6 +346,8 @@ public class FormPais extends javax.swing.JFrame {
         //si el usuario selecciona la opcion "Crear" del menú se le asigna ese valor a opc
         //y cambia el texto del boton
         opc = "crear";
+        this.jButOpciones.setVisible(true);
+        this.jButAleatorios.setVisible(true);
         this.jButOpciones.setText("Crear");
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
@@ -382,6 +385,7 @@ public class FormPais extends javax.swing.JFrame {
         //si el usuario selecciona la opcion "Actualizar" del menú se le asigna ese valor a opc
         //y cambia el texto del boton, ademas de que oculta el boton aleatorios porque ya no se necesita
         opc = "actualizar";
+        this.jButOpciones.setVisible(true);
         this.jButOpciones.setText("Guardar Cambios");
         this.jCBIdPais.setEnabled(true);
         this.jButAleatorios.setVisible(false);
@@ -393,6 +397,7 @@ public class FormPais extends javax.swing.JFrame {
          //si el usuario selecciona la opcion "Mostrar" del menú se le asigna ese valor a opc
         //y cambia el texto del boton, ademas de que oculta el boton aleatorios porque ya no se necesita
         opc = "mostrar";
+        this.jButOpciones.setVisible(true);
         this.jButOpciones.setText("Mostrar Todos");
         this.jButMostrarPorId.setVisible(true);
         this.jButAleatorios.setVisible(false);
@@ -407,6 +412,7 @@ public class FormPais extends javax.swing.JFrame {
          //si el usuario selecciona la opcion "Eliminar" del menú se le asigna ese valor a opc
         //y cambia el texto del boton, ademas de que oculta el boton aleatorios porque ya no se necesita
         opc = "eliminar";
+        this.jButOpciones.setVisible(true);
         this.jButOpciones.setText("Eliminar");
         this.jCBIdPais.setEnabled(true);
         this.jButAleatorios.setVisible(false);
