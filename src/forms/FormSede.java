@@ -114,65 +114,65 @@ public class FormSede extends javax.swing.JFrame {
             jTable1.getColumnModel().getColumn(3).setMaxWidth(260);
         }
 
-        jLabel1.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 36)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("Sede");
 
-        jLabel2.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 24)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Comic Sans MS", 0, 24)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Seleccione un apartado del menú Opciones para comenzar.");
 
-        jLabel3.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(0, 0, 0));
         jLabel3.setText("Nombre de la Sede: ");
 
-        jTFNombreSede.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jTFNombreSede.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
-        jLabel5.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(0, 0, 0));
         jLabel5.setText("Primer Nombre:");
 
-        jTFPrimNomb.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jTFPrimNomb.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
-        jLabel6.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(0, 0, 0));
         jLabel6.setText("Segundo Nombre:");
 
-        jButAleatorios.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jButAleatorios.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jButAleatorios.setText("Aleatorios");
         jButAleatorios.addActionListener(this::jButAleatoriosActionPerformed);
 
-        jButOpciones.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jButOpciones.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jButOpciones.setText("Eliga una opción");
         jButOpciones.addActionListener(this::jButOpcionesActionPerformed);
 
-        jButLimpiar.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jButLimpiar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jButLimpiar.setText("Limpiar");
         jButLimpiar.addActionListener(this::jButLimpiarActionPerformed);
 
-        jLabel4.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(0, 0, 0));
         jLabel4.setText("Datos del Responsable de la Sede.");
 
-        jLabel7.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(0, 0, 0));
         jLabel7.setText("Presupuesto:");
 
-        jTFPresupuestoSede.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jTFPresupuestoSede.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
-        jTFSegNomb.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jTFSegNomb.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
-        jLabel8.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jLabel8.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(0, 0, 0));
         jLabel8.setText("Primer Apellido:");
 
-        jTFPrimApe.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jTFPrimApe.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
-        jLabel9.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jLabel9.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(0, 0, 0));
         jLabel9.setText("Segundo Apellido:");
 
-        jTFSegApe.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jTFSegApe.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -243,7 +243,7 @@ public class FormSede extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 471, Short.MAX_VALUE)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 452, Short.MAX_VALUE)
                         .addContainerGap())
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(36, 36, 36)
@@ -287,10 +287,10 @@ public class FormSede extends javax.swing.JFrame {
         jMenu1.setBackground(new java.awt.Color(181, 199, 223));
         jMenu1.setForeground(new java.awt.Color(0, 0, 0));
         jMenu1.setText("Menú");
-        jMenu1.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 18)); // NOI18N
+        jMenu1.setFont(new java.awt.Font("Comic Sans MS", 0, 18)); // NOI18N
 
         jMenItRegresar.setBackground(new java.awt.Color(204, 204, 255));
-        jMenItRegresar.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jMenItRegresar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jMenItRegresar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItRegresar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/menu.png"))); // NOI18N
         jMenItRegresar.setText("Regresar al menú");
@@ -298,7 +298,7 @@ public class FormSede extends javax.swing.JFrame {
         jMenu1.add(jMenItRegresar);
 
         jMenItSalir.setBackground(new java.awt.Color(204, 204, 255));
-        jMenItSalir.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jMenItSalir.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jMenItSalir.setForeground(new java.awt.Color(0, 0, 0));
         jMenItSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/salir.png"))); // NOI18N
         jMenItSalir.setText("Salir del programa");
@@ -310,10 +310,10 @@ public class FormSede extends javax.swing.JFrame {
         jMenu2.setBackground(new java.awt.Color(181, 199, 223));
         jMenu2.setForeground(new java.awt.Color(0, 0, 0));
         jMenu2.setText("Opciones");
-        jMenu2.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 18)); // NOI18N
+        jMenu2.setFont(new java.awt.Font("Comic Sans MS", 0, 18)); // NOI18N
 
         jMenItCrear.setBackground(new java.awt.Color(204, 204, 255));
-        jMenItCrear.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jMenItCrear.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jMenItCrear.setForeground(new java.awt.Color(0, 0, 0));
         jMenItCrear.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/usuario.png"))); // NOI18N
         jMenItCrear.setText("Crear");
@@ -321,7 +321,7 @@ public class FormSede extends javax.swing.JFrame {
         jMenu2.add(jMenItCrear);
 
         jMenItActualizar.setBackground(new java.awt.Color(204, 204, 255));
-        jMenItActualizar.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jMenItActualizar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jMenItActualizar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/actualizar.png"))); // NOI18N
         jMenItActualizar.setText("Actualizar");
@@ -329,7 +329,7 @@ public class FormSede extends javax.swing.JFrame {
         jMenu2.add(jMenItActualizar);
 
         jMenItMostrar.setBackground(new java.awt.Color(204, 204, 255));
-        jMenItMostrar.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jMenItMostrar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jMenItMostrar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItMostrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/visualizar.png"))); // NOI18N
         jMenItMostrar.setText("Mostrar");
@@ -337,7 +337,7 @@ public class FormSede extends javax.swing.JFrame {
         jMenu2.add(jMenItMostrar);
 
         jMenItEliminar.setBackground(new java.awt.Color(204, 204, 255));
-        jMenItEliminar.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 14)); // NOI18N
+        jMenItEliminar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jMenItEliminar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/eliminar.png"))); // NOI18N
         jMenItEliminar.setText("Eliminar");
