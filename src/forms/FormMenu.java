@@ -60,16 +60,16 @@ public class FormMenu extends javax.swing.JFrame {
         jLabel3.setForeground(new java.awt.Color(0, 0, 0));
         jLabel3.setText("¿Qué desea registrar hoy? Elíjalo y presione Abrir");
 
-        jCBMenu.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jCBMenu.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jCBMenu.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "País", "Deporte", "Sede", "Persona", "Atleta", "Entrenador", "Juez", "Acreditacion", "Prueba", "Instalacion", "Competencia", "Atletas y Competencias" }));
         jCBMenu.addActionListener(this::jCBMenuActionPerformed);
 
-        jButAbrir.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jButAbrir.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jButAbrir.setForeground(new java.awt.Color(0, 0, 0));
         jButAbrir.setText("Abrir");
         jButAbrir.addActionListener(this::jButAbrirActionPerformed);
 
-        jButSalir.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jButSalir.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jButSalir.setForeground(new java.awt.Color(0, 0, 0));
         jButSalir.setText("Salir");
         jButSalir.addActionListener(this::jButSalirActionPerformed);
@@ -115,7 +115,7 @@ public class FormMenu extends javax.swing.JFrame {
                     .addComponent(jCBMenu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jButSalir)
-                .addContainerGap(26, Short.MAX_VALUE))
+                .addContainerGap(24, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -167,7 +167,10 @@ public class FormMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_jButAbrirActionPerformed
 
     private void jButSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButSalirActionPerformed
-        System.exit(0);
+        //pregunta si quiere cerrar el programa con el JOption pane de yes no option
+        if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de cerrar el programa?", "Salir", JOptionPane.YES_NO_OPTION) == 0) {
+            System.exit(0);
+        }
     }//GEN-LAST:event_jButSalirActionPerformed
 
     private void jCBMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBMenuActionPerformed

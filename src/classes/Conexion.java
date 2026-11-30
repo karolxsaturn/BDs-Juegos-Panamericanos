@@ -69,7 +69,7 @@ public class Conexion {
             ps.setString(3, subRegion);
             ps.executeUpdate();
 
-            JOptionPane.showMessageDialog(null, "País Registrado exitosamente.");
+            JOptionPane.showMessageDialog(null, "País registrado exitosamente.");
             ps.close();
 
         } catch (SQLException ex) {
@@ -179,6 +179,7 @@ public class Conexion {
         desconectar();
     }
 }
+    //pasar el id de los paises al combobox
     public void cargarIdsPaises(JComboBox<String> combo) {
     String sql = "select idPais, nombre from pais order by idPais";
     try {
@@ -222,7 +223,7 @@ public class Conexion {
     }
     return datos;
 }
-
+    
     //metodo para mostrar un deporte
     public void insertarDeporte(String nombre, String tipo, String descripcion) {
         String sql = "INSERT INTO deporte (nombre, tipo, descripcion) VALUES (?, ?, ?)";
@@ -242,6 +243,7 @@ public class Conexion {
         }
     }
 
+    //metodo para actualizar un deporte
     public void modificarDeporte(int idDeporte, String nombre, String tipo, String descripcion) {
         String sql = "UPDATE deporte SET nombre=?, tipo=?, descripcion=? WHERE idDeporte=?";
         try {
@@ -260,7 +262,8 @@ public class Conexion {
             desconectar();
         }
     }
-
+    
+    //metodo para eliminar el deporte
     public void eliminarDeporte(int idDeporte) {
         String sql = "DELETE FROM deporte WHERE idDeporte=?";
         try {
@@ -277,6 +280,7 @@ public class Conexion {
         }
     }
 
+    //metodo para mostrar todos los deportes
     public void mostrarDeportes(JTable tabla) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
@@ -303,6 +307,7 @@ public class Conexion {
         }
     }
 
+    //llenar el comobobox de deporte
     public void llenarComboDeportes(JComboBox<String> combo) {
         combo.removeAllItems();
         combo.addItem("-- Seleccione --");
@@ -312,12 +317,59 @@ public class Conexion {
             Statement st = conexion.createStatement();
             ResultSet rs = st.executeQuery(sql);
             while (rs.next()) {
-                combo.addItem(rs.getInt("idDeporte") + " - " + rs.getString("nombre"));
+                combo.addItem(rs.getInt("idDeporte") + "");
             }
             rs.close();
             st.close();
         } catch (SQLException e) {
             System.out.println("Error al llenar combo: " + e.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+    
+    //metodo para crear una sede
+    public void insertarSede(String nombSede, double presupuesto, String primNom, String segNom, String primApe, String segApe){
+        String sql = "insert into sede(nombSede, presupuesto, primNom, segNom, primApe, segApe) values (?,?,?,?,?,?)";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setString(1, nombSede);
+            ps.setDouble(2, presupuesto);
+            ps.setString(3, primNom);
+            ps.setString(4, segNom);
+            ps.setString(5, primApe);
+            ps.setString(6, segApe);
+            ps.executeUpdate();
+
+            JOptionPane.showMessageDialog(null, "Sede registrada exitosamente.");
+            ps.close();
+
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Lo sentimos, ocurrio un error al registrar el País.");
+        } finally {
+            desconectar();
+        }
+    }
+    //metodo para mostrar todos los paises
+    public void mostrarSede(JTable tabla) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "select idSede, nombSede, concat(primNom, segNom, primApe, segApe) from sede order by idSede";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                modelo.addRow(new Object[]{rs.getInt("idSede"), rs.getString("nombSede"),
+                    rs.getString("concat(primNom, segNom, primApe, segApe)")});
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al mostrar los países: " + ex.getMessage());
         } finally {
             desconectar();
         }

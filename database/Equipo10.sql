@@ -23,12 +23,12 @@ create table deporte(
 create table sede (
     idSede 		int auto_increment primary key not null unique,
     nombSede 	varchar(80) not null unique,
+    presupuesto double not null,
+    constraint chk_sede_psto check(presupuesto >= 0),
     primNom 	varchar(30) not null,
     segNom 		varchar(30) null,
     primApe 	varchar(30) not null,
-    segApe 		varchar(30) null,
-    presupuesto double not null,
-    constraint chk_sede_psto check(presupuesto >= 0)
+    segApe 		varchar(30) null
 );
 
 create table persona (
@@ -168,6 +168,7 @@ create table instalacion_servicio (
     foreign key (idSede, numInstalacion) references instalacion(idSede, numInstalacion) on delete cascade on update cascade
 );
 
--- select * from pais;
--- delete from pais where idPais =1;
--- alter table pais auto_increment = 1;
+
+-- select * from sede;
+-- delete from sede where idSede =1;
+-- alter table sede auto_increment = 1;
