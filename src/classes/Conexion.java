@@ -198,6 +198,30 @@ public class Conexion {
         desconectar();
     }
 }
+    
+    //obtiene los datos de un país por su id
+    public String[] obtenerPais(int idPais) {
+    String sql = "select nombre, abrev, subRegion from pais where idPais = ?";
+    String[] datos = null;
+
+    try {
+        conectar();
+        PreparedStatement ps = conexion.prepareStatement(sql);
+        ps.setInt(1, idPais);
+        ResultSet rs = ps.executeQuery();
+
+        if (rs.next()) {
+            datos = new String[]{rs.getString("nombre"), rs.getString("abrev"), rs.getString("subRegion")};
+        }
+        rs.close();
+        ps.close();
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(null, "Error al obtener el país: " + ex.getMessage());
+    } finally {
+        desconectar();
+    }
+    return datos;
+}
 
     //metodo para mostrar un deporte
     public void insertarDeporte(String nombre, String tipo, String descripcion) {

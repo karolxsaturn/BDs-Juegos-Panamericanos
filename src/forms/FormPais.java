@@ -159,6 +159,7 @@ public class FormPais extends javax.swing.JFrame {
 
         jCBIdPais.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
         jCBIdPais.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
+        jCBIdPais.addActionListener(this::jCBIdPaisActionPerformed);
 
         jButMostrarPorId.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
         jButMostrarPorId.setText("Mostrar por ID");
@@ -364,23 +365,43 @@ public class FormPais extends javax.swing.JFrame {
 
     private void jButOpcionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButOpcionesActionPerformed
         //aqui se evalua el valor de la variable opc, para mandar llamar el metodo correspondiente
+      try{  
         switch (opc) {
             case "crear":
                 cnx.insertarPais(this.jTFNombrePais.getText(), this.jTFAbreviatura.getText(), this.jCBSubregion.getSelectedItem() + "");
+                cnx.cargarIdsPaises(jCBIdPais);
                 break;
             case "actualizar":
+                if (this.idSeleccionado()==-1) {
+                    JOptionPane.showMessageDialog(this, "Seleccione un país.");
+                    return;
+                }
                 cnx.actualizarPais(Integer.parseInt(this.jCBIdPais.getSelectedItem() + ""), this.jTFNombrePais.getText(), this.jTFAbreviatura.getText(), this.jCBSubregion.getSelectedItem() + "");
+                cnx.cargarIdsPaises(jCBIdPais);
                 break;
             case "mostrar":
                 cnx.mostrarPaises(jTablePais);
+                cnx.cargarIdsPaises(jCBIdPais);
                 break;
             case "eliminar":
-                cnx.eliminarPais(Integer.parseInt(this.jCBIdPais.getSelectedItem() + ""));
+                int f = this.jTablePais.getSelectedRow();
+                if (f ==-1) {
+                    JOptionPane.showMessageDialog(this, "Seleccione un país de la tabla.");
+                }
+                int id = Integer.parseInt(this.jTablePais.getValueAt(f, 0)+"");
+                if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de cerrar el programa?", "Salir", JOptionPane.YES_NO_OPTION) == 0) {
+                    cnx.eliminarPais(id);
+                    cnx.mostrarPaises(jTablePais);
+                }
+                cnx.cargarIdsPaises(jCBIdPais);
                 break;
             default:
                 JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
                 return;
         }
+      }catch(Exception ex){
+          JOptionPane.showMessageDialog(rootPane, "Lo sentimos hubo un error inesperado");
+      }  
     }//GEN-LAST:event_jButOpcionesActionPerformed
 
     private void jMenItActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItActualizarActionPerformed
@@ -447,10 +468,46 @@ public class FormPais extends javax.swing.JFrame {
     }//GEN-LAST:event_jButAleatoriosActionPerformed
 
     private void jButMostrarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButMostrarPorIdActionPerformed
+        int id = this.idSeleccionado();
+        if (id==-1) {
+            JOptionPane.showMessageDialog(rootPane, "Para continuar seleccione un país.");
+            return;
+        }
         this.jCBIdPais.setEnabled(true);
         cnx.mostrarPaisPorId(jTablePais, Integer.parseInt(this.jCBIdPais.getSelectedItem() + ""));
     }//GEN-LAST:event_jButMostrarPorIdActionPerformed
 
+    private void jCBIdPaisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdPaisActionPerformed
+        //se hace un evento del combo para que al seleccionar un id se coloque en los campos de texto
+        if (!opc.equals("actualizar")&&!opc.equals("eliminar")) {
+            return;
+        }
+        
+        //limpia los campos de texto 
+        int id = idSeleccionado();
+        if (id==-1) {
+            this.jButLimpiar.doClick();
+            return;
+        }
+        
+        //llena los campos de texto
+        String[] p = cnx.obtenerPais(id);
+        if (p != null) {
+        this.jTFNombrePais.setText(p[0]);
+        this.jTFAbreviatura.setText(p[1]);
+        this.jCBSubregion.setSelectedItem(p[2]);
+    }
+        
+    }//GEN-LAST:event_jCBIdPaisActionPerformed
+    // obtiene el id del pais desde el combo box para poder hacer validaciones
+    // para saber si seleccionó algo y si no salta un mensaje de que seleccione un pais
+    private int idSeleccionado() {
+    if (jCBIdPais.getSelectedIndex() <= 0) {
+        return -1;
+    }
+    return Integer.parseInt(jCBIdPais.getSelectedItem()+"");
+}
+    
     /**
      * @param args the command line arguments
      */
