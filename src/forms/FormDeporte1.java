@@ -11,7 +11,7 @@ import javax.swing.table.DefaultTableModel;
 
 /**
  *
- * @author Karol
+ * @author Andre
  */
 public class FormDeporte1 extends javax.swing.JFrame {
 
@@ -22,27 +22,38 @@ public class FormDeporte1 extends javax.swing.JFrame {
      */
     // un objeto de la clase conexion para mandar llamar a los metodos
     private Conexion cnx;
-    
+
     /*se creó una variable que se llama opc, que guarda lo que seleccionó el usuario
     para poder usar un case dentro del evento del boton, donde se mandará llamar a los
     metodos de la clase conexion que se encargarán de hacer las consultas a la Bd's, así no hay
     tantos botones, solo 1 que cambia*/
     private String opc = "";
-    
+
     //objeto de la clase aleatorios
     private Aleatorios rnd;
 
     //modelo de la tabla
     //DefaultTableModel modelo = (DefaultTableModel) this.jTablePais.getModel();
-    
     public FormDeporte1() {
         initComponents();
+
+        this.setLocationRelativeTo(null);
+        this.setResizable(false);
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
+
+        //llena el combo de tipo con los valores permitidos ("Individual", "Equipo")
+        this.jCBTipoDeporte.removeAllItems();
+        for (int i = 0; i < rnd.tiposDeporte.length; i++) {
+            this.jCBTipoDeporte.addItem(rnd.tiposDeporte[i]);
+        }
+
+        //ocultar controles de ID y botones de accion hasta elegir opcion
         this.jLabIDeporte.setVisible(false);
         this.jCBIdDeporte.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
+        this.jButAleatorios.setVisible(false);
     }
 
     /**
@@ -56,7 +67,7 @@ public class FormDeporte1 extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTablePais = new javax.swing.JTable();
+        jTabDeporte = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabNombreDeporte = new javax.swing.JLabel();
@@ -87,8 +98,8 @@ public class FormDeporte1 extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
-        jTablePais.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jTablePais.setModel(new javax.swing.table.DefaultTableModel(
+        jTabDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jTabDeporte.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -104,17 +115,17 @@ public class FormDeporte1 extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jTablePais.setShowGrid(true);
-        jScrollPane1.setViewportView(jTablePais);
-        if (jTablePais.getColumnModel().getColumnCount() > 0) {
-            jTablePais.getColumnModel().getColumn(0).setMinWidth(100);
-            jTablePais.getColumnModel().getColumn(0).setMaxWidth(100);
-            jTablePais.getColumnModel().getColumn(1).setMinWidth(280);
-            jTablePais.getColumnModel().getColumn(1).setMaxWidth(280);
-            jTablePais.getColumnModel().getColumn(2).setMinWidth(180);
-            jTablePais.getColumnModel().getColumn(2).setMaxWidth(180);
-            jTablePais.getColumnModel().getColumn(3).setMinWidth(260);
-            jTablePais.getColumnModel().getColumn(3).setMaxWidth(260);
+        jTabDeporte.setShowGrid(true);
+        jScrollPane1.setViewportView(jTabDeporte);
+        if (jTabDeporte.getColumnModel().getColumnCount() > 0) {
+            jTabDeporte.getColumnModel().getColumn(0).setMinWidth(100);
+            jTabDeporte.getColumnModel().getColumn(0).setMaxWidth(100);
+            jTabDeporte.getColumnModel().getColumn(1).setMinWidth(280);
+            jTabDeporte.getColumnModel().getColumn(1).setMaxWidth(280);
+            jTabDeporte.getColumnModel().getColumn(2).setMinWidth(180);
+            jTabDeporte.getColumnModel().getColumn(2).setMaxWidth(180);
+            jTabDeporte.getColumnModel().getColumn(3).setMinWidth(260);
+            jTabDeporte.getColumnModel().getColumn(3).setMaxWidth(260);
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
@@ -156,6 +167,7 @@ public class FormDeporte1 extends javax.swing.JFrame {
 
         jCBIdDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
         jCBIdDeporte.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
+        jCBIdDeporte.addActionListener(this::jCBIdDeporteActionPerformed);
 
         jButMostrarPorId.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
         jButMostrarPorId.setText("Mostrar por ID");
@@ -331,8 +343,12 @@ public class FormDeporte1 extends javax.swing.JFrame {
         //y cambia el texto del boton
         opc = "crear";
         this.jButOpciones.setVisible(true);
-        this.jButAleatorios.setVisible(true);
         this.jButOpciones.setText("Crear");
+        this.jButAleatorios.setVisible(true);
+        this.jButMostrarPorId.setVisible(false);
+        this.jLabIDeporte.setVisible(false);
+        this.jCBIdDeporte.setVisible(false);
+
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
     private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
@@ -349,20 +365,40 @@ public class FormDeporte1 extends javax.swing.JFrame {
 
     private void jButOpcionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButOpcionesActionPerformed
         //aqui se evalua el valor de la variable opc, para mandar llamar el metodo correspondiente
+
+        int idx = this.jCBIdDeporte.getSelectedIndex();
+
         switch (opc) {
             case "crear":
-                cnx.insertarPais(this.jTFNombreDeporte.getText(), this.jTFDescripcionDeporte.getText(), this.jCBTipoDeporte.getSelectedItem()+"");
+                cnx.insertarDeporte(this.jTFNombreDeporte.getText(), this.jCBTipoDeporte.getSelectedItem() + "", this.jTFDescripcionDeporte.getText());
                 break;
+
             case "actualizar":
+                if (idx > 0) {
+                    int idAct = Integer.parseInt(this.jTabDeporte.getValueAt(idx - 1, 0) + "");
+                    cnx.modificarDeporte(idAct, this.jTFNombreDeporte.getText(), this.jCBTipoDeporte.getSelectedItem() + "", this.jTFDescripcionDeporte.getText());
+                }
                 break;
+
             case "mostrar":
+                cnx.mostrarDeportes(this.jTabDeporte);
                 break;
+
             case "eliminar":
+                if (idx > 0) {
+                    int idElim = Integer.parseInt(this.jTabDeporte.getValueAt(idx - 1, 0) + "");
+                    cnx.eliminarDeporte(idElim);
+                }
                 break;
+
             default:
-                JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
+                JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar");
                 return;
         }
+
+        this.cnx.mostrarDeportes(this.jTabDeporte);
+        this.cnx.llenarComboDeportes(this.jCBIdDeporte);
+
     }//GEN-LAST:event_jButOpcionesActionPerformed
 
     private void jMenItActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItActualizarActionPerformed
@@ -371,14 +407,16 @@ public class FormDeporte1 extends javax.swing.JFrame {
         opc = "actualizar";
         this.jButOpciones.setVisible(true);
         this.jButOpciones.setText("Guardar Cambios");
-        this.jCBIdDeporte.setEnabled(true);
-        this.jButAleatorios.setVisible(false);
+        this.jButAleatorios.setVisible(true);
+        this.jButMostrarPorId.setVisible(false);
         this.jLabIDeporte.setVisible(true);
         this.jCBIdDeporte.setVisible(true);
+        this.jCBIdDeporte.setEnabled(true);
+
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
-         //si el usuario selecciona la opcion "Mostrar" del menú se le asigna ese valor a opc
+        //si el usuario selecciona la opcion "Mostrar" del menú se le asigna ese valor a opc
         //y cambia el texto del boton, ademas de que oculta el boton aleatorios porque ya no se necesita
         opc = "mostrar";
         this.jButOpciones.setVisible(true);
@@ -387,25 +425,22 @@ public class FormDeporte1 extends javax.swing.JFrame {
         this.jButAleatorios.setVisible(false);
         this.jLabIDeporte.setVisible(true);
         this.jCBIdDeporte.setVisible(true);
-        this.jTFNombreDeporte.setEditable(false);
-        this.jTFDescripcionDeporte.setEditable(false);
-        this.jCBTipoDeporte.setEnabled(false);
+        this.jCBIdDeporte.setEnabled(true);
+
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
-         //si el usuario selecciona la opcion "Eliminar" del menú se le asigna ese valor a opc
+        //si el usuario selecciona la opcion "Eliminar" del menú se le asigna ese valor a opc
         //y cambia el texto del boton, ademas de que oculta el boton aleatorios porque ya no se necesita
         opc = "eliminar";
         this.jButOpciones.setVisible(true);
         this.jButOpciones.setText("Eliminar");
-        this.jCBIdDeporte.setEnabled(true);
         this.jButAleatorios.setVisible(false);
+        this.jButMostrarPorId.setVisible(false);
         this.jLabIDeporte.setVisible(true);
         this.jCBIdDeporte.setVisible(true);
-        this.jTFNombreDeporte.setEditable(false);
-        this.jTFDescripcionDeporte.setEditable(false);
-        this.jCBTipoDeporte.setEnabled(false);
-        this.jButMostrarPorId.setVisible(false);
+        this.jCBIdDeporte.setEnabled(true);
+
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
@@ -419,42 +454,62 @@ public class FormDeporte1 extends javax.swing.JFrame {
         /*creamos un arreglo de datos aleatorios con el objeto rnd, para que los datos tengan coherencia
         * y no haya errores como Estados Unidos, MEX, Sudamerica, como los atributos son unicos, los verificamos
         para que no haya paises repetidos
-        
-        int f = this.jTablePais.getRowCount();
-        String[] registrados = new String [f];
-        
+         */
+
+        int f = this.jTabDeporte.getRowCount();
+        String[] registrados = new String[f];
         for (int i = 0; i < f; i++) {
-            registrados[i]=this.jTablePais.getValueAt(i, 1)+"";
+            registrados[i] = this.jTabDeporte.getValueAt(i, 1) + "";
         }
-        */
-        String[] datosPais=rnd.paisAleatorio();
-        this.jTFNombreDeporte.setText(datosPais[0]);
-        this.jTFDescripcionDeporte.setText(datosPais[1]);
-        this.jCBTipoDeporte.setSelectedItem(datosPais[2]);
+
+        String[] datosDeporte = rnd.deporteAleatorio(registrados);
+        if (datosDeporte != null) {
+            this.jTFNombreDeporte.setText(datosDeporte[0]);
+            this.jCBTipoDeporte.setSelectedItem(datosDeporte[1]);
+            this.jTFDescripcionDeporte.setText(datosDeporte[2]);
+        }
+
     }//GEN-LAST:event_jButAleatoriosActionPerformed
 
     private void jButMostrarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButMostrarPorIdActionPerformed
-        this.jCBIdDeporte.setEnabled(true);
+
+        int idx = this.jCBIdDeporte.getSelectedIndex();
+        if (idx > 0) {
+            this.cnx.mostrarDeportes(this.jTabDeporte);
+            int id = Integer.parseInt(this.jTabDeporte.getValueAt(idx - 1, 0) + "");
+//            this.cnx.mostrarDeporteUnico(this.jTabDeporte, id);
+        }
+
     }//GEN-LAST:event_jButMostrarPorIdActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            javax.swing.UIManager.setLookAndFeel(javax.swing.UIManager.getCrossPlatformLookAndFeelClassName());
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }//</editor-fold>
+    private void jCBIdDeporteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdDeporteActionPerformed
+        int idx = this.jCBIdDeporte.getSelectedIndex();
+        if (idx > 0 && (idx - 1) < this.jTabDeporte.getRowCount()) {
+            this.jTFNombreDeporte.setText(this.jTabDeporte.getValueAt(idx - 1, 1) + "");
+            this.jCBTipoDeporte.setSelectedItem(this.jTabDeporte.getValueAt(idx - 1, 2) + "");
+            this.jTFDescripcionDeporte.setText(this.jTabDeporte.getValueAt(idx - 1, 3) + "");
+        }
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FormDeporte1().setVisible(true));
-    }
+    }//GEN-LAST:event_jCBIdDeporteActionPerformed
+
+        /**
+         * @param args the command line arguments
+         */
+        public static void main(String args[]) {
+            /* Set the Nimbus look and feel */
+            //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+            /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+             */
+            try {
+                javax.swing.UIManager.setLookAndFeel(javax.swing.UIManager.getCrossPlatformLookAndFeelClassName());
+            } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+                logger.log(java.util.logging.Level.SEVERE, null, ex);
+            }//</editor-fold>
+
+            /* Create and display the form */
+            java.awt.EventQueue.invokeLater(() -> new FormDeporte1().setVisible(true));
+        }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButAleatorios;
@@ -482,6 +537,6 @@ public class FormDeporte1 extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTFDescripcionDeporte;
     private javax.swing.JTextField jTFNombreDeporte;
-    private javax.swing.JTable jTablePais;
+    private javax.swing.JTable jTabDeporte;
     // End of variables declaration//GEN-END:variables
 }
