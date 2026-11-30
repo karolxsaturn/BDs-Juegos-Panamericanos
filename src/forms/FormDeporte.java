@@ -48,7 +48,7 @@ public class FormDeporte extends javax.swing.JFrame {
 
         if (modo.equals("CREAR")) {
             this.jLabTituloDeporte.setText("Nuevo Deporte");
-            this.jButAccionDeporte.setText("CREAR");
+            this.jButAccionDeporte.setText("Crear");
             this.jButAleatoriosDeporte.setVisible(true);
             this.jLabIdDeporte.setVisible(false);
             this.jCBIdDeporte.setVisible(false);
@@ -58,7 +58,7 @@ public class FormDeporte extends javax.swing.JFrame {
 
         } else if (modo.equals("ACTUALIZAR")) {
             this.jLabTituloDeporte.setText("Actualizar Deporte");
-            this.jButAccionDeporte.setText("ACTUALIZAR");
+            this.jButAccionDeporte.setText("Actualizar");
             this.jButAleatoriosDeporte.setVisible(true);
             this.jLabIdDeporte.setVisible(true);
             jCBIdDeporte.setVisible(true);
@@ -68,7 +68,7 @@ public class FormDeporte extends javax.swing.JFrame {
 
         } else if (modo.equals("ELIMINAR")) {
             this.jLabTituloDeporte.setText("Eliminar Deporte");
-            this.jButAccionDeporte.setText("ELIMINAR");
+            this.jButAccionDeporte.setText("Eliminar");
             this.jButAleatoriosDeporte.setVisible(false);
             this.jLabIdDeporte.setVisible(true);
             this.jCBIdDeporte.setVisible(true);
