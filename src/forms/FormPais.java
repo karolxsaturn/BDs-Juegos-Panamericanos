@@ -7,7 +7,6 @@ package forms;
 import classes.Aleatorios;
 import classes.Conexion;
 import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -22,19 +21,16 @@ public class FormPais extends javax.swing.JFrame {
      */
     // un objeto de la clase conexion para mandar llamar a los metodos
     private Conexion cnx;
-    
+
     /*se creó una variable que se llama opc, que guarda lo que seleccionó el usuario
     para poder usar un case dentro del evento del bonton, donde se mandará llamar a los
     metodos de la clase conexion que se encargarán de hacer las consultas a la Bd's, así no hay
     tantos botones, solo 1 que cambia*/
     private String opc = "";
-    
+
     //objeto de la clase aleatorios
     private Aleatorios rnd;
 
-    //modelo de la tabla
-    //DefaultTableModel modelo = (DefaultTableModel) this.jTablePais.getModel();
-    
     public FormPais() {
         initComponents();
         this.cnx = new Conexion();
@@ -349,6 +345,9 @@ public class FormPais extends javax.swing.JFrame {
         this.jButOpciones.setVisible(true);
         this.jButAleatorios.setVisible(true);
         this.jButOpciones.setText("Crear");
+        this.jTFNombrePais.setEditable(true);
+        this.jTFAbreviatura.setEditable(true);
+        this.jCBSubregion.setEnabled(true);
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
     private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
@@ -367,13 +366,16 @@ public class FormPais extends javax.swing.JFrame {
         //aqui se evalua el valor de la variable opc, para mandar llamar el metodo correspondiente
         switch (opc) {
             case "crear":
-                cnx.insertarPais(this.jTFNombrePais.getText(), this.jTFAbreviatura.getText(), this.jCBSubregion.getSelectedItem()+"");
+                cnx.insertarPais(this.jTFNombrePais.getText(), this.jTFAbreviatura.getText(), this.jCBSubregion.getSelectedItem() + "");
                 break;
             case "actualizar":
+                cnx.actualizarPais(Integer.parseInt(this.jCBIdPais.getSelectedItem() + ""), this.jTFNombrePais.getText(), this.jTFAbreviatura.getText(), this.jCBSubregion.getSelectedItem() + "");
                 break;
             case "mostrar":
+                cnx.mostrarPaises(jTablePais);
                 break;
             case "eliminar":
+                cnx.eliminarPais(Integer.parseInt(this.jCBIdPais.getSelectedItem() + ""));
                 break;
             default:
                 JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
@@ -388,13 +390,17 @@ public class FormPais extends javax.swing.JFrame {
         this.jButOpciones.setVisible(true);
         this.jButOpciones.setText("Guardar Cambios");
         this.jCBIdPais.setEnabled(true);
+        cnx.cargarIdsPaises(jCBIdPais);
         this.jButAleatorios.setVisible(false);
         this.jLabel4.setVisible(true);
         this.jCBIdPais.setVisible(true);
+        this.jTFNombrePais.setEditable(true);
+        this.jTFAbreviatura.setEditable(true);
+        this.jCBSubregion.setEnabled(true);
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
-         //si el usuario selecciona la opcion "Mostrar" del menú se le asigna ese valor a opc
+        //si el usuario selecciona la opcion "Mostrar" del menú se le asigna ese valor a opc
         //y cambia el texto del boton, ademas de que oculta el boton aleatorios porque ya no se necesita
         opc = "mostrar";
         this.jButOpciones.setVisible(true);
@@ -403,18 +409,20 @@ public class FormPais extends javax.swing.JFrame {
         this.jButAleatorios.setVisible(false);
         this.jLabel4.setVisible(true);
         this.jCBIdPais.setVisible(true);
+        cnx.cargarIdsPaises(jCBIdPais);
         this.jTFNombrePais.setEditable(false);
         this.jTFAbreviatura.setEditable(false);
         this.jCBSubregion.setEnabled(false);
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
-         //si el usuario selecciona la opcion "Eliminar" del menú se le asigna ese valor a opc
+        //si el usuario selecciona la opcion "Eliminar" del menú se le asigna ese valor a opc
         //y cambia el texto del boton, ademas de que oculta el boton aleatorios porque ya no se necesita
         opc = "eliminar";
         this.jButOpciones.setVisible(true);
         this.jButOpciones.setText("Eliminar");
         this.jCBIdPais.setEnabled(true);
+        cnx.cargarIdsPaises(jCBIdPais);
         this.jButAleatorios.setVisible(false);
         this.jLabel4.setVisible(true);
         this.jCBIdPais.setVisible(true);
@@ -432,18 +440,7 @@ public class FormPais extends javax.swing.JFrame {
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
-        /*creamos un arreglo de datos aleatorios con el objeto rnd, para que los datos tengan coherencia
-        * y no haya errores como Estados Unidos, MEX, Sudamerica, como los atributos son unicos, los verificamos
-        para que no haya paises repetidos
-        
-        int f = this.jTablePais.getRowCount();
-        String[] registrados = new String [f];
-        
-        for (int i = 0; i < f; i++) {
-            registrados[i]=this.jTablePais.getValueAt(i, 1)+"";
-        }
-        */
-        String[] datosPais=rnd.paisAleatorio();
+        String[] datosPais = rnd.paisAleatorio();
         this.jTFNombrePais.setText(datosPais[0]);
         this.jTFAbreviatura.setText(datosPais[1]);
         this.jCBSubregion.setSelectedItem(datosPais[2]);
@@ -451,6 +448,7 @@ public class FormPais extends javax.swing.JFrame {
 
     private void jButMostrarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButMostrarPorIdActionPerformed
         this.jCBIdPais.setEnabled(true);
+        cnx.mostrarPaisPorId(jTablePais, Integer.parseInt(this.jCBIdPais.getSelectedItem() + ""));
     }//GEN-LAST:event_jButMostrarPorIdActionPerformed
 
     /**

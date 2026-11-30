@@ -169,5 +169,5 @@ create table instalacion_servicio (
 );
 
 -- select * from pais;
--- delete from pais where idPais = 1;
+-- delete from pais where idPais =1;
 -- alter table pais auto_increment = 1;

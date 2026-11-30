@@ -79,9 +79,126 @@ public class Conexion {
         }
     }
 
-    //metodo para mostrar un país
-    //public void mostrarPais(String  ){
-    //}
+    //metodo para mostrar todos los paises
+    public void mostrarPaises(JTable tabla) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "select idPais, nombre, abrev, subRegion from pais order by idPais";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                modelo.addRow(new Object[]{rs.getInt("idPais"), rs.getString("nombre"),
+                    rs.getString("abrev"), rs.getString("subRegion")});
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al mostrar los países: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+     //mostrar un país por su id
+    public void mostrarPaisPorId(JTable tabla, int idPais) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "select idPais, nombre, abrev, subRegion from pais where idPais = ?";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idPais);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                modelo.addRow(new Object[]{rs.getInt("idPais"), rs.getString("nombre"),
+                    rs.getString("abrev"), rs.getString("subRegion")});
+            } else {
+                JOptionPane.showMessageDialog(null, "No existe un país con ese ID.");
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al buscar el país: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //actualizar un país 
+    public void actualizarPais(int idPais, String nombre, String abrev, String subRegion) {
+        String sql = "update pais set nombre = ?, abrev = ?, subRegion = ? where idPais = ?";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setString(1, nombre);
+            ps.setString(2, abrev);
+            ps.setString(3, subRegion);
+            ps.setInt(4, idPais);
+            ps.executeUpdate();
+
+            JOptionPane.showMessageDialog(null, "País actualizado exitosamente.");
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al actualizar el país: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+    
+    //metodo para eliminar un país
+    public void eliminarPais(int idPais) {
+    String sql = "delete from pais where idPais = ?";
+
+    try {
+        conectar();
+        PreparedStatement ps = conexion.prepareStatement(sql);
+        ps.setInt(1, idPais);
+        int filas = ps.executeUpdate();
+
+        if (filas > 0) {
+            JOptionPane.showMessageDialog(null, "País eliminado exitosamente.");
+        } else {
+            JOptionPane.showMessageDialog(null, "No se encontró el país.");
+        }
+        ps.close();
+
+    } catch (SQLException ex) {
+        if (ex.getErrorCode() == 1451) {
+            JOptionPane.showMessageDialog(null, "No se puede eliminar: hay personas registradas con este país.");
+        } else {
+            JOptionPane.showMessageDialog(null, "Error al eliminar el país: " + ex.getMessage());
+        }
+    } finally {
+        desconectar();
+    }
+}
+    public void cargarIdsPaises(JComboBox<String> combo) {
+    String sql = "select idPais, nombre from pais order by idPais";
+    try {
+        conectar();
+        PreparedStatement ps = conexion.prepareStatement(sql);
+        ResultSet rs = ps.executeQuery();
+        combo.removeAllItems();
+        combo.addItem("Seleccione aquí");
+        while (rs.next()) {
+            combo.addItem(rs.getInt("idPais")+"");
+        }
+        rs.close();
+        ps.close();
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(null, "Error al cargar los países: " + ex.getMessage());
+    } finally {
+        desconectar();
+    }
+}
+
     //metodo para mostrar un deporte
     public void insertarDeporte(String nombre, String tipo, String descripcion) {
         String sql = "INSERT INTO deporte (nombre, tipo, descripcion) VALUES (?, ?, ?)";
