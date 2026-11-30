@@ -378,26 +378,22 @@ public class FormDeporte extends javax.swing.JFrame {
         this.abrirPanel("CREAR");
     }//GEN-LAST:event_jMICrearActionPerformed
 
-    private void jButAleatoriosDeporteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosDeporteActionPerformed
+    private void jMIActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIActualizarActionPerformed
+        this.abrirPanel("ACTUALIZAR");
+    }//GEN-LAST:event_jMIActualizarActionPerformed
 
-        oCnx.mostrarDeportes(this.jTabDeporte);
-        int filas = this.jTabDeporte.getRowCount();
-        String[] existentes = new String[filas];
-        for (int i = 0; i < filas; i++) {
-            existentes[i] = this.jTabDeporte.getValueAt(i, 1) + "";
-        }
+    private void jMIVisualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIVisualizarActionPerformed
+        this.jPanelDeporte.setVisible(false);
+        this.actualizarVista();
+    }//GEN-LAST:event_jMIVisualizarActionPerformed
 
-        String[] datos = rdm.deporteAleatorio(existentes);
-        if (datos == null) {
-            JOptionPane.showMessageDialog(this, "Ya se registraron todos los deportes disponibles.");
-            return;
-        }
+    private void jMIEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIEliminarActionPerformed
+        this.abrirPanel("ELIMINAR");
+    }//GEN-LAST:event_jMIEliminarActionPerformed
 
-        this.jTFNombreDeporte.setText(datos[0]);
-        this.jCBTipoDeporte.setSelectedItem(datos[1]);
-        this.jTFDescDeporte.setText(datos[2]);
-
-    }//GEN-LAST:event_jButAleatoriosDeporteActionPerformed
+    private void jButLimpiarDeporteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarDeporteActionPerformed
+        this.limpiarCampos();
+    }//GEN-LAST:event_jButLimpiarDeporteActionPerformed
 
     private void jButAccionDeporteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAccionDeporteActionPerformed
 
@@ -452,18 +448,25 @@ public class FormDeporte extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jButAccionDeporteActionPerformed
 
-    private void jMIActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIActualizarActionPerformed
-        this.abrirPanel("ACTUALIZAR");
-    }//GEN-LAST:event_jMIActualizarActionPerformed
+    private void jButAleatoriosDeporteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosDeporteActionPerformed
 
-    private void jMIVisualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIVisualizarActionPerformed
-        this.jPanelDeporte.setVisible(false);
-        this.actualizarVista();
-    }//GEN-LAST:event_jMIVisualizarActionPerformed
+        oCnx.mostrarDeportes(this.jTabDeporte);
+        int filas = this.jTabDeporte.getRowCount();
+        String[] existentes = new String[filas];
+        for (int i = 0; i < filas; i++) {
+            existentes[i] = this.jTabDeporte.getValueAt(i, 1) + "";
+        }
 
-    private void jMIEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIEliminarActionPerformed
-        this.abrirPanel("ELIMINAR");
-    }//GEN-LAST:event_jMIEliminarActionPerformed
+        String[] datos = rdm.deporteAleatorio(existentes);
+        if (datos == null) {
+            JOptionPane.showMessageDialog(this, "Ya se registraron todos los deportes disponibles.");
+            return;
+        }
+
+        this.jTFNombreDeporte.setText(datos[0]);
+        this.jCBTipoDeporte.setSelectedItem(datos[1]);
+        this.jTFDescDeporte.setText(datos[2]);
+    }//GEN-LAST:event_jButAleatoriosDeporteActionPerformed
 
     private void jCBIdDeporteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdDeporteActionPerformed
         int idx = this.jCBIdDeporte.getSelectedIndex();
@@ -473,10 +476,6 @@ public class FormDeporte extends javax.swing.JFrame {
             this.jTFDescDeporte.setText(this.jTabDeporte.getValueAt(idx - 1, 3) + "");
         }
     }//GEN-LAST:event_jCBIdDeporteActionPerformed
-
-    private void jButLimpiarDeporteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarDeporteActionPerformed
-        this.limpiarCampos();
-    }//GEN-LAST:event_jButLimpiarDeporteActionPerformed
 
     /**
      * @param args the command line arguments
