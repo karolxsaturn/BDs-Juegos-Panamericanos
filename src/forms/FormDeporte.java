@@ -25,6 +25,7 @@ public class FormDeporte extends javax.swing.JFrame {
      */
     public FormDeporte() {
         initComponents();
+        this.getContentPane().setBackground(new java.awt.Color(204, 204, 255));
         this.setLocationRelativeTo(null);
         this.setResizable(false);
 
@@ -126,6 +127,7 @@ public class FormDeporte extends javax.swing.JFrame {
         jButLimpiarDeporte = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTabDeporte = new javax.swing.JTable();
+        jLabel1 = new javax.swing.JLabel();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMIRegresar = new javax.swing.JMenuItem();
@@ -142,60 +144,85 @@ public class FormDeporte extends javax.swing.JFrame {
 
         jPanelDeporte.setBackground(new java.awt.Color(204, 204, 255));
 
+        jLabTituloDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 20)); // NOI18N
+        jLabTituloDeporte.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabTituloDeporte.setText("Nuevo Deporte");
 
+        jLabIdDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 16)); // NOI18N
         jLabIdDeporte.setText("ID:");
 
-        jCBIdDeporte.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jCBIdDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
         jCBIdDeporte.addActionListener(this::jCBIdDeporteActionPerformed);
 
+        jLabel3.setFont(new java.awt.Font("Comic Sans MS", 0, 16)); // NOI18N
         jLabel3.setText("Nombre:");
 
+        jTFNombreDeporte.setMinimumSize(new java.awt.Dimension(64, 27));
+        jTFNombreDeporte.setPreferredSize(new java.awt.Dimension(64, 27));
+
+        jLabel4.setFont(new java.awt.Font("Comic Sans MS", 0, 16)); // NOI18N
         jLabel4.setText("Tipo:");
 
-        jCBTipoDeporte.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jCBTipoDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
 
+        jTFDescDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+
+        jLabel5.setFont(new java.awt.Font("Comic Sans MS", 0, 16)); // NOI18N
         jLabel5.setText("Descripción:");
 
-        jButAleatoriosDeporte.setText("GENERAR ALEATORIAMENTE");
+        jButAleatoriosDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jButAleatoriosDeporte.setText("Generar Aleatoriamente");
         jButAleatoriosDeporte.addActionListener(this::jButAleatoriosDeporteActionPerformed);
 
-        jButAccionDeporte.setText("CREAR");
+        jButAccionDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jButAccionDeporte.setText("Crear");
         jButAccionDeporte.addActionListener(this::jButAccionDeporteActionPerformed);
 
-        jButLimpiarDeporte.setText("LIMPIAR");
+        jButLimpiarDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jButLimpiarDeporte.setText("Limpiar");
         jButLimpiarDeporte.addActionListener(this::jButLimpiarDeporteActionPerformed);
 
         javax.swing.GroupLayout jPanelDeporteLayout = new javax.swing.GroupLayout(jPanelDeporte);
         jPanelDeporte.setLayout(jPanelDeporteLayout);
         jPanelDeporteLayout.setHorizontalGroup(
             jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelDeporteLayout.createSequentialGroup()
+                .addComponent(jLabTituloDeporte, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
             .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jTFDescDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(jPanelDeporteLayout.createSequentialGroup()
                             .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                 .addGroup(jPanelDeporteLayout.createSequentialGroup()
+                                    .addGap(54, 54, 54)
+                                    .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                        .addGroup(jPanelDeporteLayout.createSequentialGroup()
+                                            .addComponent(jButAccionDeporte)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(jButLimpiarDeporte))
+                                        .addComponent(jButAleatoriosDeporte)))
+                                .addGroup(jPanelDeporteLayout.createSequentialGroup()
+                                    .addContainerGap()
+                                    .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jCBTipoDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addGap(0, 0, Short.MAX_VALUE))
+                        .addGroup(jPanelDeporteLayout.createSequentialGroup()
+                            .addContainerGap()
+                            .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelDeporteLayout.createSequentialGroup()
                                     .addComponent(jLabIdDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGap(18, 18, 18)
-                                    .addComponent(jCBIdDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jTFNombreDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jCBTipoDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(jLabTituloDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                        .addGap(54, 54, 54)
-                        .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                                .addComponent(jButAccionDeporte)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jButLimpiarDeporte))
-                            .addComponent(jButAleatoriosDeporte))))
-                .addContainerGap(61, Short.MAX_VALUE))
+                                    .addComponent(jCBIdDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGap(0, 0, Short.MAX_VALUE))
+                                .addComponent(jTFDescDeporte))))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanelDeporteLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jTFNombreDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(17, 17, 17))
         );
         jPanelDeporteLayout.setVerticalGroup(
             jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -240,6 +267,10 @@ public class FormDeporte extends javax.swing.JFrame {
         ));
         jTabDeporte.setShowGrid(true);
         jScrollPane1.setViewportView(jTabDeporte);
+
+        jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("DEPORTE");
 
         jMenuBar1.setBackground(new java.awt.Color(181, 199, 223));
         jMenuBar1.setToolTipText("");
@@ -306,17 +337,24 @@ public class FormDeporte extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanelDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 31, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 600, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(49, 49, 49))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 59, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 600, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(37, 37, 37))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(250, 250, 250))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanelDeporte, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(30, 30, 30)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 500, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(40, Short.MAX_VALUE))
+                .addGap(18, 18, 18))
+            .addComponent(jPanelDeporte, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -473,6 +511,7 @@ public class FormDeporte extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> jCBTipoDeporte;
     private javax.swing.JLabel jLabIdDeporte;
     private javax.swing.JLabel jLabTituloDeporte;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
