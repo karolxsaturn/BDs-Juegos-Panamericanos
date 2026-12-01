@@ -135,26 +135,31 @@ public class FormSede extends javax.swing.JFrame {
         jLabel3.setText("Nombre de la Sede: ");
 
         jTFNombreSede.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jTFNombreSede.setForeground(new java.awt.Color(0, 0, 0));
 
         jLabel5.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(0, 0, 0));
         jLabel5.setText("Primer Nombre:");
 
         jTFPrimNomb.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jTFPrimNomb.setForeground(new java.awt.Color(0, 0, 0));
 
         jLabel6.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(0, 0, 0));
         jLabel6.setText("Segundo Nombre:");
 
         jButAleatorios.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jButAleatorios.setForeground(new java.awt.Color(0, 0, 0));
         jButAleatorios.setText("Aleatorios");
         jButAleatorios.addActionListener(this::jButAleatoriosActionPerformed);
 
         jButOpciones.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jButOpciones.setForeground(new java.awt.Color(0, 0, 0));
         jButOpciones.setText("Eliga una opción");
         jButOpciones.addActionListener(this::jButOpcionesActionPerformed);
 
         jButLimpiar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jButLimpiar.setForeground(new java.awt.Color(0, 0, 0));
         jButLimpiar.setText("Limpiar");
         jButLimpiar.addActionListener(this::jButLimpiarActionPerformed);
 
@@ -167,26 +172,32 @@ public class FormSede extends javax.swing.JFrame {
         jLabel7.setText("Presupuesto:");
 
         jTFPresupuestoSede.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jTFPresupuestoSede.setForeground(new java.awt.Color(0, 0, 0));
 
         jTFSegNomb.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jTFSegNomb.setForeground(new java.awt.Color(0, 0, 0));
 
         jLabel8.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(0, 0, 0));
         jLabel8.setText("Primer Apellido:");
 
         jTFPrimApe.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jTFPrimApe.setForeground(new java.awt.Color(0, 0, 0));
 
         jLabel9.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(0, 0, 0));
         jLabel9.setText("Segundo Apellido:");
 
         jTFSegApe.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jTFSegApe.setForeground(new java.awt.Color(0, 0, 0));
 
         jCBIdSede.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jCBIdSede.setForeground(new java.awt.Color(0, 0, 0));
         jCBIdSede.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
         jCBIdSede.addActionListener(this::jCBIdSedeActionPerformed);
 
         jButMostrarPorId.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jButMostrarPorId.setForeground(new java.awt.Color(0, 0, 0));
         jButMostrarPorId.setText("Mostrar por ID");
         jButMostrarPorId.addActionListener(this::jButMostrarPorIdActionPerformed);
 

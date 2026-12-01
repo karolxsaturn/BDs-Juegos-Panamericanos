@@ -59,6 +59,7 @@ public class FormMenu extends javax.swing.JFrame {
         jLabel3.setText("¿Qué desea registrar hoy? Elíjalo y presione Abrir");
 
         jCBMenu.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jCBMenu.setForeground(new java.awt.Color(0, 0, 0));
         jCBMenu.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "País", "Deporte", "Sede", "Persona", "Atleta", "Entrenador", "Juez", "Acreditacion", "Prueba", "Instalacion", "Competencia", "Atletas y Competencias" }));
         jCBMenu.addActionListener(this::jCBMenuActionPerformed);
 
