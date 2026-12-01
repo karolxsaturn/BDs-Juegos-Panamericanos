@@ -136,11 +136,11 @@ public class FormPersona extends javax.swing.JFrame {
 
             },
             new String [] {
-                "ID Persona", "Prim nombre", "Seg nombre", "Prim apellido", "Seg apellido", "Fecha nac", "ID Pais", "Sexo", "Nacionalidad"
+                "ID Per", "Prim Nombre", "Seg Nombre", "Prim Apellido", "Seg Apellido", "Fecha Nac", "ID Pais", "Sexo", "Nacionalidad"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, true, true
+                false, false, false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -150,14 +150,30 @@ public class FormPersona extends javax.swing.JFrame {
         jTablePersona.setShowGrid(true);
         jScrollPane1.setViewportView(jTablePersona);
         if (jTablePersona.getColumnModel().getColumnCount() > 0) {
-            jTablePersona.getColumnModel().getColumn(0).setMinWidth(100);
-            jTablePersona.getColumnModel().getColumn(0).setMaxWidth(100);
-            jTablePersona.getColumnModel().getColumn(1).setMinWidth(180);
-            jTablePersona.getColumnModel().getColumn(1).setMaxWidth(180);
-            jTablePersona.getColumnModel().getColumn(2).setMinWidth(280);
-            jTablePersona.getColumnModel().getColumn(2).setMaxWidth(280);
-            jTablePersona.getColumnModel().getColumn(3).setMinWidth(260);
-            jTablePersona.getColumnModel().getColumn(3).setMaxWidth(260);
+            jTablePersona.getColumnModel().getColumn(0).setMinWidth(45);
+            jTablePersona.getColumnModel().getColumn(0).setPreferredWidth(45);
+            jTablePersona.getColumnModel().getColumn(0).setMaxWidth(45);
+            jTablePersona.getColumnModel().getColumn(1).setMinWidth(95);
+            jTablePersona.getColumnModel().getColumn(1).setPreferredWidth(95);
+            jTablePersona.getColumnModel().getColumn(1).setMaxWidth(110);
+            jTablePersona.getColumnModel().getColumn(2).setMinWidth(95);
+            jTablePersona.getColumnModel().getColumn(2).setPreferredWidth(95);
+            jTablePersona.getColumnModel().getColumn(2).setMaxWidth(110);
+            jTablePersona.getColumnModel().getColumn(3).setMinWidth(95);
+            jTablePersona.getColumnModel().getColumn(3).setPreferredWidth(95);
+            jTablePersona.getColumnModel().getColumn(3).setMaxWidth(110);
+            jTablePersona.getColumnModel().getColumn(5).setMinWidth(95);
+            jTablePersona.getColumnModel().getColumn(5).setPreferredWidth(95);
+            jTablePersona.getColumnModel().getColumn(5).setMaxWidth(105);
+            jTablePersona.getColumnModel().getColumn(6).setMinWidth(120);
+            jTablePersona.getColumnModel().getColumn(6).setPreferredWidth(120);
+            jTablePersona.getColumnModel().getColumn(6).setMaxWidth(140);
+            jTablePersona.getColumnModel().getColumn(7).setMinWidth(50);
+            jTablePersona.getColumnModel().getColumn(7).setPreferredWidth(50);
+            jTablePersona.getColumnModel().getColumn(7).setMaxWidth(50);
+            jTablePersona.getColumnModel().getColumn(8).setMinWidth(120);
+            jTablePersona.getColumnModel().getColumn(8).setPreferredWidth(120);
+            jTablePersona.getColumnModel().getColumn(8).setMaxWidth(140);
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
@@ -304,15 +320,14 @@ public class FormPersona extends javax.swing.JFrame {
                         .addGap(28, 28, 28)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 819, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(544, 544, 544)
-                                .addComponent(jLabel1))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(282, 282, 282)
-                                .addComponent(jLabel2)))
-                        .addGap(0, 0, Short.MAX_VALUE)))
+                        .addGap(544, 544, 544)
+                        .addComponent(jLabel1)
+                        .addGap(0, 556, Short.MAX_VALUE)))
                 .addContainerGap())
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(jLabel2)
+                .addGap(278, 278, 278))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -363,9 +378,9 @@ public class FormPersona extends javax.swing.JFrame {
                             .addComponent(jLabel9)
                             .addComponent(jTFNacionalidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButLimpiar)
-                            .addComponent(jButOpciones))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jButOpciones)
+                            .addComponent(jButLimpiar))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jButAleatorios)
