@@ -109,6 +109,14 @@ public class FormPersona extends javax.swing.JFrame {
         jCBIdPais = new javax.swing.JComboBox<>();
         jLabel13 = new javax.swing.JLabel();
         jCBSexo = new javax.swing.JComboBox<>();
+        jLabel4 = new javax.swing.JLabel();
+        jTFTelefono1 = new javax.swing.JTextField();
+        jLabel10 = new javax.swing.JLabel();
+        jTFTelefono2 = new javax.swing.JTextField();
+        jLabel11 = new javax.swing.JLabel();
+        jTFTIdioma2 = new javax.swing.JTextField();
+        jLabel14 = new javax.swing.JLabel();
+        jTFIdioma1 = new javax.swing.JTextField();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMenItRegresar = new javax.swing.JMenuItem();
@@ -126,17 +134,16 @@ public class FormPersona extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
         jTablePersona.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jTablePersona.setForeground(new java.awt.Color(0, 0, 0));
         jTablePersona.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
             new String [] {
-                "ID Per", "Prim Nombre", "Seg Nombre", "Prim Apellido", "Seg Apellido", "Fecha Nac", "Pais", "Sexo", "Nacionalidad"
+                "ID Per", "Prim Nombre", "Seg Nombre", "Prim Apellido", "Seg Apellido", "Fecha Nac", "Pais", "Sexo", "Nacionalidad", "Teléfonos", "Idiomas"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, false, false
+                false, false, false, false, false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -159,6 +166,9 @@ public class FormPersona extends javax.swing.JFrame {
             jTablePersona.getColumnModel().getColumn(3).setMinWidth(95);
             jTablePersona.getColumnModel().getColumn(3).setPreferredWidth(95);
             jTablePersona.getColumnModel().getColumn(3).setMaxWidth(110);
+            jTablePersona.getColumnModel().getColumn(4).setMinWidth(95);
+            jTablePersona.getColumnModel().getColumn(4).setPreferredWidth(95);
+            jTablePersona.getColumnModel().getColumn(4).setMaxWidth(110);
             jTablePersona.getColumnModel().getColumn(5).setMinWidth(95);
             jTablePersona.getColumnModel().getColumn(5).setPreferredWidth(95);
             jTablePersona.getColumnModel().getColumn(5).setMaxWidth(105);
@@ -174,101 +184,97 @@ public class FormPersona extends javax.swing.JFrame {
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("Persona");
 
         jLabel2.setFont(new java.awt.Font("Comic Sans MS", 0, 24)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Seleccione un apartado del menú Opciones para comenzar");
 
         jLabel3.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(0, 0, 0));
         jLabel3.setText("Primer Nombre:");
 
         jTFPrimNombPersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jTFPrimNombPersona.setForeground(new java.awt.Color(0, 0, 0));
 
         jLabel5.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
         jLabel5.setText("Primer Apellido:");
 
         jTFPrimApePersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jTFPrimApePersona.setForeground(new java.awt.Color(0, 0, 0));
 
         jLabel6.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(0, 0, 0));
         jLabel6.setText("Segundo Apellido:");
 
         jButAleatorios.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jButAleatorios.setForeground(new java.awt.Color(0, 0, 0));
         jButAleatorios.setText("Aleatorios");
         jButAleatorios.addActionListener(this::jButAleatoriosActionPerformed);
 
         jButOpciones.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jButOpciones.setForeground(new java.awt.Color(0, 0, 0));
         jButOpciones.setText("Eliga una opción");
         jButOpciones.addActionListener(this::jButOpcionesActionPerformed);
 
         jButLimpiar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jButLimpiar.setForeground(new java.awt.Color(0, 0, 0));
         jButLimpiar.setText("Limpiar");
         jButLimpiar.addActionListener(this::jButLimpiarActionPerformed);
 
         jLabel7.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(0, 0, 0));
         jLabel7.setText("Segundo Nombre:");
 
         jTFSegNombrePersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jTFSegNombrePersona.setForeground(new java.awt.Color(0, 0, 0));
 
         jTFSegApePersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jTFSegApePersona.setForeground(new java.awt.Color(0, 0, 0));
 
         jLabel8.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(0, 0, 0));
         jLabel8.setText("Fecha de nacimiento:");
 
         jTFFechaNacPersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jTFFechaNacPersona.setForeground(new java.awt.Color(0, 0, 0));
 
         jLabel9.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel9.setForeground(new java.awt.Color(0, 0, 0));
         jLabel9.setText("Nacionalidad:");
 
         jTFNacionalidad.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jTFNacionalidad.setForeground(new java.awt.Color(0, 0, 0));
 
         jCBIdPersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jCBIdPersona.setForeground(new java.awt.Color(0, 0, 0));
         jCBIdPersona.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
         jCBIdPersona.addActionListener(this::jCBIdPersonaActionPerformed);
 
         jButMostrarPorId.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jButMostrarPorId.setForeground(new java.awt.Color(0, 0, 0));
         jButMostrarPorId.setText("Mostrar por ID");
         jButMostrarPorId.addActionListener(this::jButMostrarPorIdActionPerformed);
 
         jLabIdPersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabIdPersona.setForeground(new java.awt.Color(0, 0, 0));
         jLabIdPersona.setText("ID Persona:");
 
         jLabel12.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel12.setForeground(new java.awt.Color(0, 0, 0));
         jLabel12.setText("ID Pais:");
 
         jCBIdPais.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jCBIdPais.setForeground(new java.awt.Color(0, 0, 0));
         jCBIdPais.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
         jCBIdPais.addActionListener(this::jCBIdPaisActionPerformed);
 
         jLabel13.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel13.setForeground(new java.awt.Color(0, 0, 0));
         jLabel13.setText("Sexo:");
 
         jCBSexo.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jCBSexo.setForeground(new java.awt.Color(0, 0, 0));
         jCBSexo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "F", "M" }));
         jCBSexo.addActionListener(this::jCBSexoActionPerformed);
+
+        jLabel4.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabel4.setText("Telefono 1:");
+
+        jTFTelefono1.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+
+        jLabel10.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabel10.setText("Telefono 2:");
+
+        jTFTelefono2.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+
+        jLabel11.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabel11.setText("Idioma 2:");
+
+        jTFTIdioma2.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+
+        jLabel14.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabel14.setText("Idioma 1:");
+
+        jTFIdioma1.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -278,25 +284,6 @@ public class FormPersona extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(22, 22, 22)
-                                        .addComponent(jCBSexo, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jButLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(jButOpciones, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jButAleatorios, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jLabel9))
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jButMostrarPorId, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jTFNacionalidad, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -339,9 +326,46 @@ public class FormPersona extends javax.swing.JFrame {
                                             .addComponent(jTFPrimApePersona, javax.swing.GroupLayout.Alignment.TRAILING)
                                             .addComponent(jTFSegApePersona, javax.swing.GroupLayout.Alignment.TRAILING)
                                             .addComponent(jTFFechaNacPersona, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 215, Short.MAX_VALUE)))
-                                    .addComponent(jCBIdPais, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                                    .addComponent(jCBIdPais, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addContainerGap()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(jButLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(jButOpciones, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(jButAleatorios, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 65, Short.MAX_VALUE)
+                                        .addComponent(jButMostrarPorId, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(jLabel9))
+                                        .addGap(24, 24, 24)
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(jCBSexo, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(jTFNacionalidad))))))
                         .addGap(28, 28, 28)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 819, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 819, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(44, 44, 44)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(18, 18, 18)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jTFTelefono1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jTFTelefono2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(58, 58, 58)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(26, 26, 26)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jTFIdioma1, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jTFTIdioma2, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(544, 544, 544)
                         .addComponent(jLabel1)
@@ -355,73 +379,91 @@ public class FormPersona extends javax.swing.JFrame {
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jScrollPane1)
-                        .addContainerGap())
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(10, 10, 10)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabIdPersona)
-                            .addComponent(jCBIdPersona, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jLabel1)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel3)
-                            .addComponent(jTFPrimNombPersona, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel7)
-                            .addComponent(jTFSegNombrePersona, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel5)
-                            .addComponent(jTFPrimApePersona, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel6)
-                            .addComponent(jTFSegApePersona, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel8)
-                            .addComponent(jTFFechaNacPersona, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel12)
-                            .addComponent(jCBIdPais, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel13)
-                            .addComponent(jCBSexo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel2)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel9)
-                            .addComponent(jTFNacionalidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(16, 16, 16)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabIdPersona)
+                                    .addComponent(jCBIdPersona, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(jLabel3)
+                                    .addComponent(jTFPrimNombPersona, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabel7)
+                                    .addComponent(jTFSegNombrePersona, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabel5)
+                                    .addComponent(jTFPrimApePersona, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabel6)
+                                    .addComponent(jTFSegApePersona, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabel8)
+                                    .addComponent(jTFFechaNacPersona, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabel12)
+                                    .addComponent(jCBIdPais, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addGap(18, 18, 18)
+                                        .addComponent(jLabel13)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(jCBSexo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)))
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabel9)
+                                    .addComponent(jTFNacionalidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(49, 49, 49))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jButOpciones)
-                            .addComponent(jButLimpiar))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                            .addComponent(jButLimpiar)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButAleatorios)
-                            .addComponent(jButMostrarPorId))
-                        .addGap(38, 38, 38))))
+                            .addComponent(jLabel4)
+                            .addComponent(jTFTelefono1, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(jLabel14)
+                                .addComponent(jTFIdioma1, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButAleatorios)
+                    .addComponent(jButMostrarPorId)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel10)
+                        .addComponent(jTFTelefono2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel11)
+                            .addComponent(jTFTIdioma2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(38, 38, 38))
         );
 
         jMenuBar1.setBackground(new java.awt.Color(181, 199, 223));
         jMenuBar1.setToolTipText("");
 
         jMenu1.setBackground(new java.awt.Color(181, 199, 223));
-        jMenu1.setForeground(new java.awt.Color(0, 0, 0));
         jMenu1.setText("Menú");
         jMenu1.setFont(new java.awt.Font("Comic Sans MS", 0, 18)); // NOI18N
 
         jMenItRegresar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItRegresar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItRegresar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItRegresar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/menu.png"))); // NOI18N
         jMenItRegresar.setText("Regresar al menú");
         jMenItRegresar.addActionListener(this::jMenItRegresarActionPerformed);
@@ -429,7 +471,6 @@ public class FormPersona extends javax.swing.JFrame {
 
         jMenItSalir.setBackground(new java.awt.Color(204, 204, 255));
         jMenItSalir.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItSalir.setForeground(new java.awt.Color(0, 0, 0));
         jMenItSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/salir.png"))); // NOI18N
         jMenItSalir.setText("Salir del programa");
         jMenItSalir.addActionListener(this::jMenItSalirActionPerformed);
@@ -438,13 +479,11 @@ public class FormPersona extends javax.swing.JFrame {
         jMenuBar1.add(jMenu1);
 
         jMenu2.setBackground(new java.awt.Color(181, 199, 223));
-        jMenu2.setForeground(new java.awt.Color(0, 0, 0));
         jMenu2.setText("Opciones");
         jMenu2.setFont(new java.awt.Font("Comic Sans MS", 0, 18)); // NOI18N
 
         jMenItCrear.setBackground(new java.awt.Color(204, 204, 255));
         jMenItCrear.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItCrear.setForeground(new java.awt.Color(0, 0, 0));
         jMenItCrear.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/usuario.png"))); // NOI18N
         jMenItCrear.setText("Crear");
         jMenItCrear.addActionListener(this::jMenItCrearActionPerformed);
@@ -452,7 +491,6 @@ public class FormPersona extends javax.swing.JFrame {
 
         jMenItActualizar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItActualizar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItActualizar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/actualizar.png"))); // NOI18N
         jMenItActualizar.setText("Actualizar");
         jMenItActualizar.addActionListener(this::jMenItActualizarActionPerformed);
@@ -460,7 +498,6 @@ public class FormPersona extends javax.swing.JFrame {
 
         jMenItMostrar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItMostrar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItMostrar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItMostrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/visualizar.png"))); // NOI18N
         jMenItMostrar.setText("Mostrar");
         jMenItMostrar.addActionListener(this::jMenItMostrarActionPerformed);
@@ -468,7 +505,6 @@ public class FormPersona extends javax.swing.JFrame {
 
         jMenItEliminar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItEliminar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItEliminar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/eliminar.png"))); // NOI18N
         jMenItEliminar.setText("Eliminar");
         jMenItEliminar.addActionListener(this::jMenItEliminarActionPerformed);
@@ -779,10 +815,14 @@ public class FormPersona extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> jCBSexo;
     private javax.swing.JLabel jLabIdPersona;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
@@ -800,11 +840,15 @@ public class FormPersona extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTFFechaNacPersona;
+    private javax.swing.JTextField jTFIdioma1;
     private javax.swing.JTextField jTFNacionalidad;
     private javax.swing.JTextField jTFPrimApePersona;
     private javax.swing.JTextField jTFPrimNombPersona;
     private javax.swing.JTextField jTFSegApePersona;
     private javax.swing.JTextField jTFSegNombrePersona;
+    private javax.swing.JTextField jTFTIdioma2;
+    private javax.swing.JTextField jTFTelefono1;
+    private javax.swing.JTextField jTFTelefono2;
     private javax.swing.JTable jTablePersona;
     // End of variables declaration//GEN-END:variables
 }
