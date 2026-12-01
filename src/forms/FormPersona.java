@@ -35,14 +35,15 @@ public class FormPersona extends javax.swing.JFrame {
         initComponents();
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
+
         this.jLabIdPersona.setVisible(false);
         this.jCBIdPersona.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
         this.jTFNacionalidad.setEditable(false);
 
-        //carga combo de paises y sexos al iniciar
-        cnx.cargarIdsPaises(this.jCBIdPais);
+        //cargar combo de paises con nombre y sexos al iniciar
+        cnx.cargarPaisesConNombre(this.jCBIdPais);
         this.jCBSexo.removeAllItems();
         this.jCBSexo.addItem("Seleccione aquí");
         for (int i = 0; i < rnd.sexos.length; i++) {
@@ -66,7 +67,7 @@ public class FormPersona extends javax.swing.JFrame {
     //metodo auxiliar que calcula la nacionalidad en cuanto haya Pais y Sexo elegidos
     private void actualizarNacionalidad() {
         if (this.jCBIdPais.getSelectedIndex() > 0 && this.jCBSexo.getSelectedIndex() > 0) {
-            int idPais = Integer.parseInt(this.jCBIdPais.getSelectedItem() + "");
+            int idPais = obtenerIdPaisSeleccionado();
             String[] datosPais = cnx.obtenerPais(idPais);
             if (datosPais != null) {
                 String nombrePais = datosPais[0];
@@ -76,6 +77,18 @@ public class FormPersona extends javax.swing.JFrame {
         } else {
             this.jTFNacionalidad.setText("");
         }
+    }
+
+    private int obtenerIdPaisSeleccionado() {
+        String item = this.jCBIdPais.getSelectedItem() + "";
+        String num = "";
+        for (int i = 0; i < item.length(); i++) {
+            if (item.charAt(i) == ' ') {
+                break;
+            }
+            num = num + item.charAt(i);
+        }
+        return Integer.parseInt(num);
     }
 
     /**
@@ -136,7 +149,7 @@ public class FormPersona extends javax.swing.JFrame {
 
             },
             new String [] {
-                "ID Per", "Prim Nombre", "Seg Nombre", "Prim Apellido", "Seg Apellido", "Fecha Nac", "ID Pais", "Sexo", "Nacionalidad"
+                "ID Per", "Prim Nombre", "Seg Nombre", "Prim Apellido", "Seg Apellido", "Fecha Nac", "Pais", "Sexo", "Nacionalidad"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -148,6 +161,7 @@ public class FormPersona extends javax.swing.JFrame {
             }
         });
         jTablePersona.setShowGrid(true);
+        jTablePersona.getTableHeader().setReorderingAllowed(false);
         jScrollPane1.setViewportView(jTablePersona);
         if (jTablePersona.getColumnModel().getColumnCount() > 0) {
             jTablePersona.getColumnModel().getColumn(0).setMinWidth(45);
@@ -472,6 +486,7 @@ public class FormPersona extends javax.swing.JFrame {
         this.jCBIdPersona.setVisible(false);
         this.jButOpciones.setVisible(true);
         this.jButMostrarPorId.setVisible(false);
+        cnx.cargarPaisesConNombre(this.jCBIdPais);
         habilitarCampos(true);
         this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItCrearActionPerformed
@@ -495,10 +510,10 @@ public class FormPersona extends javax.swing.JFrame {
 
                 case "crear":
                     if (this.jCBIdPais.getSelectedIndex() <= 0 || this.jCBSexo.getSelectedIndex() <= 0) {
-                        cnx.insertarSede(this.jTFPrimNombPersona.getText(), Double.parseDouble(this.jTFSegNombrePersona.getText()), this.jTFPrimApePersona.getText(), this.jTFSegApePersona.getText(), this.jTFFechaNacPersona.getText(), this.jTFNacionalidad.getText());
                         JOptionPane.showMessageDialog(this, "Seleccione un país y un sexo.");
                         return;
                     }
+
                     //valida formato de fecha AAAA-MM-DD
                     try {
                         java.sql.Date.valueOf(this.jTFFechaNacPersona.getText());
@@ -540,7 +555,7 @@ public class FormPersona extends javax.swing.JFrame {
                         return;
                     }
 
-                    int idPaisAct = Integer.parseInt(this.jCBIdPais.getSelectedItem() + "");
+                    int idPaisAct = obtenerIdPaisSeleccionado();
                     cnx.actualizarPersona(
                             this.idSeleccionado(),
                             this.jTFPrimNombPersona.getText(),
@@ -677,7 +692,23 @@ public class FormPersona extends javax.swing.JFrame {
             this.jTFPrimApePersona.setText(p[2]);
             this.jTFSegApePersona.setText(p[3]);
             this.jTFFechaNacPersona.setText(p[4]);
-            this.jCBIdPais.setSelectedItem(p[6]);
+
+            //buscar en el combo el item que empieza con el idPais
+            for (int i = 1; i < this.jCBIdPais.getItemCount(); i++) {
+                String item = this.jCBIdPais.getItemAt(i);
+                String num = "";
+                for (int j = 0; j < item.length(); j++) {
+                    if (item.charAt(j) == ' ') {
+                        break;
+                    }
+                    num = num + item.charAt(j);
+                }
+                if (num.equals(p[6])) {
+                    this.jCBIdPais.setSelectedIndex(i);
+                    break;
+                }
+            }
+
             this.jCBSexo.setSelectedItem(p[5]);
             this.jTFNacionalidad.setText(p[7]);
         }

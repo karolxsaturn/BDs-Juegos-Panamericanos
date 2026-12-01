@@ -403,6 +403,7 @@ public class Conexion {
             desconectar();
         }
     }
+
     //------------------------------------
     //PERSONA
     //-----------------------------------
@@ -502,8 +503,8 @@ public class Conexion {
                 arr[3] = rs.getString("primApe");
                 arr[4] = rs.getString("segApe");
                 arr[5] = rs.getDate("fechaNac");
-                arr[6] = rs.getString("sexo");
-                arr[7] = rs.getString("pais");
+                arr[6] = rs.getString("pais");
+                arr[7] = rs.getString("sexo");
                 arr[8] = rs.getString("nacionalidad");
                 modelo.addRow(arr);
             }
@@ -535,8 +536,8 @@ public class Conexion {
                 arr[3] = rs.getString("primApe");
                 arr[4] = rs.getString("segApe");
                 arr[5] = rs.getDate("fechaNac");
-                arr[6] = rs.getString("sexo");
-                arr[7] = rs.getString("pais");
+                arr[6] = rs.getString("pais");
+                arr[7] = rs.getString("sexo");
                 arr[8] = rs.getString("nacionalidad");
                 modelo.addRow(arr);
             }
@@ -569,6 +570,26 @@ public class Conexion {
             desconectar();
         }
     }
+    
+    public void cargarPaisesConNombre(JComboBox<String> combo) {
+    String sql = "SELECT idPais, nombre FROM pais ORDER BY idPais";
+    try {
+        conectar();
+        PreparedStatement ps = conexion.prepareStatement(sql);
+        ResultSet rs = ps.executeQuery();
+        combo.removeAllItems();
+        combo.addItem("Seleccione aquí");
+        while (rs.next()) {
+            combo.addItem(rs.getInt("idPais") + " - " + rs.getString("nombre"));
+        }
+        rs.close();
+        ps.close();
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(null, "Error al cargar los países: " + ex.getMessage());
+    } finally {
+        desconectar();
+    }
+}
 
     public String[] obtenerPersona(int idPersona) {
         String sql = "SELECT primNom, segNom, primApe, segApe, fechaNac, sexo, idPais, nacionalidad FROM persona WHERE idPersona = ?";
