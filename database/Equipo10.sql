@@ -172,3 +172,5 @@ create table instalacion_servicio (
 -- select * from sede;
 -- delete from sede where idSede =1;
 -- alter table sede auto_increment = 1;
+
+-- select * from persona;
