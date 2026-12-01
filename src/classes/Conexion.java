@@ -674,7 +674,7 @@ public class Conexion {
             conectar();
             Statement st = conexion.createStatement();
             ResultSet rs = st.executeQuery(sql);
-            Object[] arr = new Object[9];
+            Object[] arr = new Object[11];
             while (rs.next()) {
                 arr[0] = rs.getInt("idPersona");
                 arr[1] = rs.getString("primNom");
@@ -711,14 +711,14 @@ public class Conexion {
                 + "INNER JOIN pais pa ON p.idPais = pa.idPais "
                 + "LEFT JOIN persona_telefono pt ON p.idPersona = pt.idPersona "
                 + "LEFT JOIN persona_idioma pi ON p.idPersona = pi.idPersona "
-                + "WHERE p.idPersona = ?"
+                + "WHERE p.idPersona = ? "
                 + "GROUP BY p.idPersona ORDER BY p.idPersona";
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setInt(1, idPersona);
             ResultSet rs = ps.executeQuery();
-            Object[] arr = new Object[9];
+            Object[] arr = new Object[11];
             while (rs.next()) {
                 arr[0] = rs.getInt("idPersona");
                 arr[1] = rs.getString("primNom");
