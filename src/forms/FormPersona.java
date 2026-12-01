@@ -39,7 +39,43 @@ public class FormPersona extends javax.swing.JFrame {
         this.jCBIdPersona.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
-        
+        this.jTFNacionalidad.setEditable(false);
+
+        //carga combo de paises y sexos al iniciar
+        cnx.cargarIdsPaises(this.jCBIdPais);
+        this.jCBSexo.removeAllItems();
+        this.jCBSexo.addItem("Seleccione aquí");
+        for (int i = 0; i < rnd.sexos.length; i++) {
+            this.jCBSexo.addItem(rnd.sexos[i]);
+        }
+    }
+
+    //metodo auxiliar para habilitar y deshabilitar los campos de captura
+    private void habilitarCampos(boolean estado) {
+        this.jTFPrimNombPersona.setEditable(estado);
+        this.jTFSegNombrePersona.setEditable(estado);
+        this.jTFPrimApePersona.setEditable(estado);
+        this.jTFSegApePersona.setEditable(estado);
+        this.jTFFechaNacPersona.setEditable(estado);
+        this.jCBIdPais.setEnabled(estado);
+        this.jCBSexo.setEnabled(estado);
+        //nacionalidad siempre queda bloqueada porque se calcula sola
+        this.jTFNacionalidad.setEditable(false);
+    }
+
+    //metodo auxiliar que calcula la nacionalidad en cuanto haya Pais y Sexo elegidos
+    private void actualizarNacionalidad() {
+        if (this.jCBIdPais.getSelectedIndex() > 0 && this.jCBSexo.getSelectedIndex() > 0) {
+            int idPais = Integer.parseInt(this.jCBIdPais.getSelectedItem() + "");
+            String[] datosPais = cnx.obtenerPais(idPais);
+            if (datosPais != null) {
+                String nombrePais = datosPais[0];
+                String sexo = this.jCBSexo.getSelectedItem() + "";
+                this.jTFNacionalidad.setText(rnd.nacionalidad(nombrePais, sexo));
+            }
+        } else {
+            this.jTFNacionalidad.setText("");
+        }
     }
 
     /**
@@ -53,11 +89,11 @@ public class FormPersona extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTableSedes = new javax.swing.JTable();
+        jTablePersona = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        jTFNombrePersona = new javax.swing.JTextField();
+        jTFPrimNombPersona = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
         jTFPrimApePersona = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
@@ -94,8 +130,8 @@ public class FormPersona extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
-        jTableSedes.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jTableSedes.setModel(new javax.swing.table.DefaultTableModel(
+        jTablePersona.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jTablePersona.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -111,17 +147,17 @@ public class FormPersona extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jTableSedes.setShowGrid(true);
-        jScrollPane1.setViewportView(jTableSedes);
-        if (jTableSedes.getColumnModel().getColumnCount() > 0) {
-            jTableSedes.getColumnModel().getColumn(0).setMinWidth(100);
-            jTableSedes.getColumnModel().getColumn(0).setMaxWidth(100);
-            jTableSedes.getColumnModel().getColumn(1).setMinWidth(180);
-            jTableSedes.getColumnModel().getColumn(1).setMaxWidth(180);
-            jTableSedes.getColumnModel().getColumn(2).setMinWidth(280);
-            jTableSedes.getColumnModel().getColumn(2).setMaxWidth(280);
-            jTableSedes.getColumnModel().getColumn(3).setMinWidth(260);
-            jTableSedes.getColumnModel().getColumn(3).setMaxWidth(260);
+        jTablePersona.setShowGrid(true);
+        jScrollPane1.setViewportView(jTablePersona);
+        if (jTablePersona.getColumnModel().getColumnCount() > 0) {
+            jTablePersona.getColumnModel().getColumn(0).setMinWidth(100);
+            jTablePersona.getColumnModel().getColumn(0).setMaxWidth(100);
+            jTablePersona.getColumnModel().getColumn(1).setMinWidth(180);
+            jTablePersona.getColumnModel().getColumn(1).setMaxWidth(180);
+            jTablePersona.getColumnModel().getColumn(2).setMinWidth(280);
+            jTablePersona.getColumnModel().getColumn(2).setMaxWidth(280);
+            jTablePersona.getColumnModel().getColumn(3).setMinWidth(260);
+            jTablePersona.getColumnModel().getColumn(3).setMaxWidth(260);
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
@@ -133,7 +169,7 @@ public class FormPersona extends javax.swing.JFrame {
         jLabel3.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabel3.setText("Primer Nombre:");
 
-        jTFNombrePersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jTFPrimNombPersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
         jLabel5.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabel5.setText("Primer Apellido:");
@@ -241,7 +277,7 @@ public class FormPersona extends javax.swing.JFrame {
                                         .addComponent(jLabIdPersona, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)))
                                 .addGap(21, 21, 21)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jTFNombrePersona)
+                                    .addComponent(jTFPrimNombPersona)
                                     .addComponent(jCBIdPersona, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(jTFSegNombrePersona)))
                             .addGroup(jPanel1Layout.createSequentialGroup()
@@ -297,7 +333,7 @@ public class FormPersona extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(jLabel3)
-                            .addComponent(jTFNombrePersona, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jTFPrimNombPersona, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel7)
@@ -421,12 +457,8 @@ public class FormPersona extends javax.swing.JFrame {
         this.jCBIdPersona.setVisible(false);
         this.jButOpciones.setVisible(true);
         this.jButMostrarPorId.setVisible(false);
-        this.jTFNombrePersona.setEditable(true);
-        this.jTFSegNombrePersona.setEditable(true);
-        this.jTFPrimApePersona.setEditable(true);
-        this.jTFSegApePersona.setEditable(true);
-        this.jTFFechaNacPersona.setEditable(true);
-        this.jTFNacionalidad.setEditable(true);
+        habilitarCampos(true);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
     private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
@@ -445,34 +477,88 @@ public class FormPersona extends javax.swing.JFrame {
         //aqui se evalua el valor de la variable opc, para mandar llamar el metodo correspondiente
         try {
             switch (opc) {
+
                 case "crear":
-                    cnx.insertarSede(this.jTFNombrePersona.getText(), Double.parseDouble(this.jTFSegNombrePersona.getText()), this.jTFPrimApePersona.getText(), this.jTFSegApePersona.getText(), this.jTFFechaNacPersona.getText(), this.jTFNacionalidad.getText());
-                    //cnx.cargarIdsPaises(jCBIdPais);
-                    break;
-                case "actualizar":
-                    if (this.idSeleccionado() == -1) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un país.");
+                    if (this.jCBIdPais.getSelectedIndex() <= 0 || this.jCBSexo.getSelectedIndex() <= 0) {
+                        cnx.insertarSede(this.jTFPrimNombPersona.getText(), Double.parseDouble(this.jTFSegNombrePersona.getText()), this.jTFPrimApePersona.getText(), this.jTFSegApePersona.getText(), this.jTFFechaNacPersona.getText(), this.jTFNacionalidad.getText());
+                        JOptionPane.showMessageDialog(this, "Seleccione un país y un sexo.");
                         return;
                     }
-                    //cnx.actualizarPais(Integer.parseInt(this.jCBIdPais.getSelectedItem() + ""), this.jTFNombrePais.getText(), this.jTFAbreviatura.getText(), this.jCBSubregion.getSelectedItem() + "");
-                    //cnx.cargarIdsPaises(jCBIdPais);
+                    //valida formato de fecha AAAA-MM-DD
+                    try {
+                        java.sql.Date.valueOf(this.jTFFechaNacPersona.getText());
+                    } catch (Exception e) {
+                        JOptionPane.showMessageDialog(rootPane, "Formato de fecha inválido. Use AAAA-MM-DD (ej. 2002-05-14).");
+                        return;
+                    }
+
+                    int idPaisCrear = Integer.parseInt(this.jCBIdPais.getSelectedItem() + "");
+                    cnx.insertarPersona(
+                            this.jTFPrimNombPersona.getText(),
+                            this.jTFSegNombrePersona.getText(),
+                            this.jTFPrimApePersona.getText(),
+                            this.jTFSegApePersona.getText(),
+                            this.jTFFechaNacPersona.getText(),
+                            this.jCBSexo.getSelectedItem() + "",
+                            idPaisCrear,
+                            this.jTFNacionalidad.getText()
+                    );
+                    cnx.mostrarPersonas(jTablePersona);
+                    cnx.cargarIdsPersonas(jCBIdPersona);
                     break;
+
+                case "actualizar":
+                    if (this.idSeleccionado() == -1) {
+                        JOptionPane.showMessageDialog(this, "Seleccione una persona");
+                        return;
+                    }
+
+                    if (this.jCBIdPais.getSelectedIndex() <= 0 || this.jCBSexo.getSelectedIndex() <= 0) {
+                        JOptionPane.showMessageDialog(this, "Seleccione un país y un sexo.");
+                        return;
+                    }
+
+                    try {
+                        java.sql.Date.valueOf(this.jTFFechaNacPersona.getText());
+                    } catch (Exception e) {
+                        JOptionPane.showMessageDialog(rootPane, "Formato de fecha inválido. Use AAAA-MM-DD (ej. 2002-05-14).");
+                        return;
+                    }
+
+                    int idPaisAct = Integer.parseInt(this.jCBIdPais.getSelectedItem() + "");
+                    cnx.actualizarPersona(
+                            this.idSeleccionado(),
+                            this.jTFPrimNombPersona.getText(),
+                            this.jTFSegNombrePersona.getText(),
+                            this.jTFPrimApePersona.getText(),
+                            this.jTFSegApePersona.getText(),
+                            this.jTFFechaNacPersona.getText(),
+                            this.jCBSexo.getSelectedItem() + "",
+                            idPaisAct,
+                            this.jTFNacionalidad.getText()
+                    );
+                    cnx.mostrarPersonas(jTablePersona);
+                    cnx.cargarIdsPersonas(jCBIdPersona);
+                    break;
+
                 case "mostrar":
-                    cnx.mostrarSede(jTableSedes);
-                    //cnx.cargarIdsPaises(jCBIdPais);
+                    cnx.mostrarPersonas(jTablePersona);
                     break;
+
                 case "eliminar":
-//                    int f = this.jTablePais.getSelectedRow();
-//                    if (f == -1) {
-//                        JOptionPane.showMessageDialog(this, "Seleccione un país de la tabla.");
-//                    }
-//                    int id = Integer.parseInt(this.jTablePais.getValueAt(f, 0) + "");
-//                    if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de querer eliminar el Pais seleccionado?", "Eliminar", JOptionPane.YES_NO_OPTION) == 0) {
-//                        cnx.eliminarPais(id);
-//                        cnx.mostrarPaises(jTablePais);
-//                    }
-//                    cnx.cargarIdsPaises(jCBIdPais);
-//                    break;
+                    if (this.idSeleccionado() == -1) {
+                        JOptionPane.showMessageDialog(this, "Seleccione una persona.");
+                        return;
+                    }
+                    int idEliminar = this.idSeleccionado();
+                    if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de querer eliminar la Persona seleccionada?", "Eliminar", JOptionPane.YES_NO_OPTION) == 0) {
+                        cnx.eliminarPersona(idEliminar);
+                        cnx.mostrarPersonas(jTablePersona);
+                        cnx.cargarIdsPersonas(jCBIdPersona);
+                        this.jButLimpiar.doClick();
+                    }
+                    break;
+
                 default:
                     JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
                     return;
@@ -489,10 +575,12 @@ public class FormPersona extends javax.swing.JFrame {
         this.jButOpciones.setText("Guardar Cambios");
         this.jButOpciones.setVisible(true);
         this.jButAleatorios.setVisible(false);
+        this.jButMostrarPorId.setVisible(false);
+        this.jLabIdPersona.setVisible(true);
         this.jCBIdPersona.setVisible(true);
         this.jCBIdPersona.setEnabled(true);
-        //cnx.cargarIdsSedes(this.jCBIdSede);
-        this.jLabIdPersona.setVisible(true);
+        cnx.cargarIdsPersonas(this.jCBIdPersona);
+        habilitarCampos(true);
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
@@ -505,13 +593,8 @@ public class FormPersona extends javax.swing.JFrame {
         this.jButAleatorios.setVisible(false);
         this.jLabIdPersona.setVisible(true);
         this.jCBIdPersona.setVisible(true);
-        //cnx.cargarIdsSedes(this.jCBIdSede);
-        this.jTFNombrePersona.setEditable(false);
-        this.jTFSegNombrePersona.setEditable(false);
-        this.jTFPrimApePersona.setEditable(false);
-        this.jTFSegApePersona.setEditable(false);
-        this.jTFFechaNacPersona.setEditable(false);
-        this.jTFNacionalidad.setEditable(false);
+        cnx.cargarIdsPersonas(this.jCBIdPersona);
+        habilitarCampos(false);
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
@@ -521,71 +604,88 @@ public class FormPersona extends javax.swing.JFrame {
         this.jButOpciones.setText("Eliminar");
         this.jButOpciones.setVisible(true);
         this.jButAleatorios.setVisible(false);
+        this.jButMostrarPorId.setVisible(false);
         this.jLabIdPersona.setVisible(true);
         this.jCBIdPersona.setVisible(true);
-        //cnx.cargarIdsSedes(this.jCBIdSede);
-        this.jButMostrarPorId.setVisible(false);
-        this.jTFNombrePersona.setEditable(false);
-        this.jTFSegNombrePersona.setEditable(false);
-        this.jTFPrimApePersona.setEditable(false);
-        this.jTFSegApePersona.setEditable(false);
-        this.jTFFechaNacPersona.setEditable(false);
-        this.jTFNacionalidad.setEditable(false);
+        cnx.cargarIdsPersonas(this.jCBIdPersona);
+        habilitarCampos(false);
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
         //limpia los componentes donde el usuario ingresa los datos
-        this.jTFNombrePersona.setText("");
+
+        this.jTFPrimNombPersona.setText("");
         this.jTFSegNombrePersona.setText("");
         this.jTFPrimApePersona.setText("");
         this.jTFSegApePersona.setText("");
         this.jTFFechaNacPersona.setText("");
+        if (this.jCBIdPais.getItemCount() > 0) {
+            this.jCBIdPais.setSelectedIndex(0);
+        }
+        if (this.jCBSexo.getItemCount() > 0) {
+            this.jCBSexo.setSelectedIndex(0);
+        }
         this.jTFNacionalidad.setText("");
+
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
-        String datosSede[] = rnd.sedeAleatoria();
-        this.jTFNombrePersona.setText(datosSede[0]);
-        this.jTFSegNombrePersona.setText(datosSede[1]);
-        this.jTFPrimApePersona.setText(datosSede[2]);
-        this.jTFSegApePersona.setText(datosSede[3]);
-        this.jTFFechaNacPersona.setText(datosSede[4]);
-        this.jTFNacionalidad.setText(datosSede[5]);
+        String[] datosPersona = rnd.personaAleatoria();
+        this.jTFPrimNombPersona.setText(datosPersona[0]);
+        this.jTFSegNombrePersona.setText(datosPersona[1]);
+        this.jTFPrimApePersona.setText(datosPersona[2]);
+        this.jTFSegApePersona.setText(datosPersona[3]);
+        this.jTFFechaNacPersona.setText(datosPersona[4]);
+
+        //al seleccionar pais y sexo se ejecuta actualizarNacionalidad() automáticamente
+        rnd.seleccionarAleatorio(this.jCBIdPais, 1);
+        this.jCBSexo.setSelectedItem(datosPersona[5]);
+        actualizarNacionalidad();
     }//GEN-LAST:event_jButAleatoriosActionPerformed
 
     private void jCBIdPersonaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdPersonaActionPerformed
-//        //se hace un evento del combo para que al seleccionar un id se coloque en los campos de texto
-//        if (!opc.equals("actualizar") && !opc.equals("eliminar")) {
-//            return;
-//        }
-//
-//        //limpia los campos de texto
-//        int id = idSeleccionado();
-//        if (id == -1) {
-//            this.jButLimpiar.doClick();
-//            return;
-//        }
-//
-//        //llena los campos de texto
-//        String[] p = cnx.obtenerPais(id);
-//        if (p != null) {
-//            this.jTFNombrePais.setText(p[0]);
-//            this.jTFAbreviatura.setText(p[1]);
-//            this.jCBSubregion.setSelectedItem(p[2]);
-//        }
+
+        if (!opc.equals("actualizar") && !opc.equals("eliminar")) {
+            return;
+        }
+
+        int id = idSeleccionado();
+        if (id == -1) {
+            this.jButLimpiar.doClick();
+            return;
+        }
+
+        String[] p = cnx.obtenerPersona(id);
+        if (p != null) {
+            this.jTFPrimNombPersona.setText(p[0]);
+            this.jTFSegNombrePersona.setText(p[1]);
+            this.jTFPrimApePersona.setText(p[2]);
+            this.jTFSegApePersona.setText(p[3]);
+            this.jTFFechaNacPersona.setText(p[4]);
+            this.jCBIdPais.setSelectedItem(p[6]);
+            this.jCBSexo.setSelectedItem(p[5]);
+            this.jTFNacionalidad.setText(p[7]);
+        }
 
     }//GEN-LAST:event_jCBIdPersonaActionPerformed
 
     private void jButMostrarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButMostrarPorIdActionPerformed
-        // TODO add your handling code here:
+
+        int id = idSeleccionado();
+        if (id == -1) {
+            JOptionPane.showMessageDialog(this, "Seleccione un ID de persona.");
+            return;
+        }
+        cnx.mostrarPersonaPorId(jTablePersona, id);
+
     }//GEN-LAST:event_jButMostrarPorIdActionPerformed
 
     private void jCBIdPaisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdPaisActionPerformed
-        // TODO add your handling code here:
+        actualizarNacionalidad();
     }//GEN-LAST:event_jCBIdPaisActionPerformed
 
     private void jCBSexoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBSexoActionPerformed
-        // TODO add your handling code here:
+        actualizarNacionalidad();
     }//GEN-LAST:event_jCBSexoActionPerformed
 
     // obtiene el id de la entidad desde el combo box para poder hacer validaciones
@@ -648,10 +748,10 @@ public class FormPersona extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTFFechaNacPersona;
     private javax.swing.JTextField jTFNacionalidad;
-    private javax.swing.JTextField jTFNombrePersona;
     private javax.swing.JTextField jTFPrimApePersona;
+    private javax.swing.JTextField jTFPrimNombPersona;
     private javax.swing.JTextField jTFSegApePersona;
     private javax.swing.JTextField jTFSegNombrePersona;
-    private javax.swing.JTable jTableSedes;
+    private javax.swing.JTable jTablePersona;
     // End of variables declaration//GEN-END:variables
 }

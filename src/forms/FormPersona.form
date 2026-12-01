@@ -244,7 +244,7 @@
                                   </Group>
                                   <EmptySpace min="-2" pref="21" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="jTFNombrePersona" max="32767" attributes="0"/>
+                                      <Component id="jTFPrimNombPersona" max="32767" attributes="0"/>
                                       <Component id="jCBIdPersona" alignment="0" max="32767" attributes="0"/>
                                       <Component id="jTFSegNombrePersona" max="32767" attributes="0"/>
                                   </Group>
@@ -322,7 +322,7 @@
                           <EmptySpace type="unrelated" min="-2" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="1" attributes="0">
                               <Component id="jLabel3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jTFNombrePersona" min="-2" pref="28" max="-2" attributes="0"/>
+                              <Component id="jTFPrimNombPersona" min="-2" pref="28" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
@@ -384,7 +384,7 @@
 
           <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
           <SubComponents>
-            <Component class="javax.swing.JTable" name="jTableSedes">
+            <Component class="javax.swing.JTable" name="jTablePersona">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Comic Sans MS" size="14" style="0"/>
@@ -453,7 +453,7 @@
             <Property name="text" type="java.lang.String" value="Primer Nombre:"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JTextField" name="jTFNombrePersona">
+        <Component class="javax.swing.JTextField" name="jTFPrimNombPersona">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Comic Sans MS" size="15" style="0"/>
