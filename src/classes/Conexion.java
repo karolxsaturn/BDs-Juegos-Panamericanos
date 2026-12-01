@@ -187,7 +187,7 @@ public class Conexion {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-            
+
             //limpia del indice 1 en adelante
             while (combo.getItemCount() > 1) {
                 combo.removeItemAt(1);
@@ -234,7 +234,7 @@ public class Conexion {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-            
+
             //limpia del indice 1 en adelante
             while (combo.getItemCount() > 1) {
                 combo.removeItemAt(1);
@@ -476,11 +476,13 @@ public class Conexion {
     }
 
     //metodo para crear persona
-    public void insertarPersona(String primNom, String segNom, String primApe, String segApe, String fechaNac, String sexo, int idPais, String nacionalidad) {
+    public void insertarPersona(String primNom, String segNom, String primApe, String segApe,
+            String fechaNac, String sexo, int idPais, String nacionalidad,
+            String tel1, String tel2, String idioma1, String idioma2) {
         String sql = "INSERT INTO persona (primNom, segNom, primApe, segApe, fechaNac, sexo, idPais, nacionalidad) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         try {
             conectar();
-            PreparedStatement ps = conexion.prepareStatement(sql);
+            PreparedStatement ps = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
             ps.setString(1, primNom);
             if (segNom.equals("")) {
                 ps.setNull(2, java.sql.Types.VARCHAR);
@@ -498,8 +500,53 @@ public class Conexion {
             ps.setInt(7, idPais);
             ps.setString(8, nacionalidad);
             ps.executeUpdate();
-            JOptionPane.showMessageDialog(null, "Persona insertada correctamente.");
+
+            //obtiene el idPersona recien generado para guardar sus telefonos e idiomas
+            ResultSet rsId = ps.getGeneratedKeys();
+            int idGenerado = -1;
+            if (rsId.next()) {
+                idGenerado = rsId.getInt(1);
+            }
+            rsId.close();
             ps.close();
+
+            if (idGenerado != -1) {
+                if (!tel1.equals("")) {
+                    PreparedStatement psTel1 = conexion.prepareStatement(
+                            "INSERT INTO persona_telefono (idPersona, telefono) VALUES (?, ?)");
+                    psTel1.setInt(1, idGenerado);
+                    psTel1.setString(2, tel1);
+                    psTel1.executeUpdate();
+                    psTel1.close();
+                }
+                if (!tel2.equals("") && !tel2.equals(tel1)) {
+                    PreparedStatement psTel2 = conexion.prepareStatement(
+                            "INSERT INTO persona_telefono (idPersona, telefono) VALUES (?, ?)");
+                    psTel2.setInt(1, idGenerado);
+                    psTel2.setString(2, tel2);
+                    psTel2.executeUpdate();
+                    psTel2.close();
+                }
+                if (!idioma1.equals("")) {
+                    PreparedStatement psId1 = conexion.prepareStatement(
+                            "INSERT INTO persona_idioma (idPersona, idioma) VALUES (?, ?)");
+                    psId1.setInt(1, idGenerado);
+                    psId1.setString(2, idioma1);
+                    psId1.executeUpdate();
+                    psId1.close();
+                }
+                if (!idioma2.equals("") && !idioma2.equals(idioma1)) {
+                    PreparedStatement psId2 = conexion.prepareStatement(
+                            "INSERT INTO persona_idioma (idPersona, idioma) VALUES (?, ?)");
+                    psId2.setInt(1, idGenerado);
+                    psId2.setString(2, idioma2);
+                    psId2.executeUpdate();
+                    psId2.close();
+                }
+            }
+
+            JOptionPane.showMessageDialog(null, "Persona insertada correctamente.");
+
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Error al insertar persona: " + e.getMessage());
         } finally {
@@ -508,8 +555,11 @@ public class Conexion {
     }
 
     //metodo para actualizar persona
-    public void actualizarPersona(int idPersona, String primNom, String segNom, String primApe, String segApe, String fechaNac, String sexo, int idPais, String nacionalidad) {
+    public void actualizarPersona(int idPersona, String primNom, String segNom, String primApe, String segApe,
+            String fechaNac, String sexo, int idPais, String nacionalidad,
+            String tel1, String tel2, String idioma1, String idioma2) {
         String sql = "UPDATE persona SET primNom=?, segNom=?, primApe=?, segApe=?, fechaNac=?, sexo=?, idPais=?, nacionalidad=? WHERE idPersona=?";
+
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
@@ -531,8 +581,58 @@ public class Conexion {
             ps.setString(8, nacionalidad);
             ps.setInt(9, idPersona);
             ps.executeUpdate();
-            JOptionPane.showMessageDialog(null, "Persona actualizada correctamente.");
             ps.close();
+
+            //reemplaza telefonos
+            PreparedStatement delTel = conexion.prepareStatement(
+                    "DELETE FROM persona_telefono WHERE idPersona=?");
+            delTel.setInt(1, idPersona);
+            delTel.executeUpdate();
+            delTel.close();
+
+            if (!tel1.equals("")) {
+                PreparedStatement psTel1 = conexion.prepareStatement(
+                        "INSERT INTO persona_telefono (idPersona, telefono) VALUES (?, ?)");
+                psTel1.setInt(1, idPersona);
+                psTel1.setString(2, tel1);
+                psTel1.executeUpdate();
+                psTel1.close();
+            }
+            if (!tel2.equals("") && !tel2.equals(tel1)) {
+                PreparedStatement psTel2 = conexion.prepareStatement(
+                        "INSERT INTO persona_telefono (idPersona, telefono) VALUES (?, ?)");
+                psTel2.setInt(1, idPersona);
+                psTel2.setString(2, tel2);
+                psTel2.executeUpdate();
+                psTel2.close();
+            }
+
+            //reemplaza idiomas
+            PreparedStatement delId = conexion.prepareStatement(
+                    "DELETE FROM persona_idioma WHERE idPersona=?");
+            delId.setInt(1, idPersona);
+            delId.executeUpdate();
+            delId.close();
+
+            if (!idioma1.equals("")) {
+                PreparedStatement psId1 = conexion.prepareStatement(
+                        "INSERT INTO persona_idioma (idPersona, idioma) VALUES (?, ?)");
+                psId1.setInt(1, idPersona);
+                psId1.setString(2, idioma1);
+                psId1.executeUpdate();
+                psId1.close();
+            }
+            if (!idioma2.equals("") && !idioma2.equals(idioma1)) {
+                PreparedStatement psId2 = conexion.prepareStatement(
+                        "INSERT INTO persona_idioma (idPersona, idioma) VALUES (?, ?)");
+                psId2.setInt(1, idPersona);
+                psId2.setString(2, idioma2);
+                psId2.executeUpdate();
+                psId2.close();
+            }
+
+            JOptionPane.showMessageDialog(null, "Persona actualizada correctamente.");
+
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Error al actualizar persona: " + e.getMessage());
         } finally {
@@ -561,8 +661,15 @@ public class Conexion {
     public void mostrarPersonas(JTable tabla) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT p.idPersona, p.primNom, p.segNom, p.primApe, p.segApe, p.fechaNac, p.sexo, pa.nombre AS pais, p.nacionalidad "
-                + "FROM persona p INNER JOIN pais pa ON p.idPais = pa.idPais ORDER BY p.idPersona";
+        String sql = "SELECT p.idPersona, p.primNom, p.segNom, p.primApe, p.segApe, p.fechaNac, "
+                + "pa.nombre AS pais, p.sexo, p.nacionalidad, "
+                + "GROUP_CONCAT(DISTINCT pt.telefono SEPARATOR ', ') AS telefonos, "
+                + "GROUP_CONCAT(DISTINCT pi.idioma SEPARATOR ', ') AS idiomas "
+                + "FROM persona p "
+                + "INNER JOIN pais pa ON p.idPais = pa.idPais "
+                + "LEFT JOIN persona_telefono pt ON p.idPersona = pt.idPersona "
+                + "LEFT JOIN persona_idioma pi ON p.idPersona = pi.idPersona "
+                + "GROUP BY p.idPersona ORDER BY p.idPersona";
         try {
             conectar();
             Statement st = conexion.createStatement();
@@ -578,6 +685,8 @@ public class Conexion {
                 arr[6] = rs.getString("pais");
                 arr[7] = rs.getString("sexo");
                 arr[8] = rs.getString("nacionalidad");
+                arr[9] = rs.getString("telefonos");
+                arr[10] = rs.getString("idiomas");
                 modelo.addRow(arr);
             }
             rs.close();
@@ -594,8 +703,16 @@ public class Conexion {
     public void mostrarPersonaPorId(JTable tabla, int idPersona) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT p.idPersona, p.primNom, p.segNom, p.primApe, p.segApe, p.fechaNac, p.sexo, pa.nombre AS pais, p.nacionalidad "
-                + "FROM persona p INNER JOIN pais pa ON p.idPais = pa.idPais WHERE p.idPersona = ?";
+        String sql = "SELECT p.idPersona, p.primNom, p.segNom, p.primApe, p.segApe, p.fechaNac, "
+                + "pa.nombre AS pais, p.sexo, p.nacionalidad, "
+                + "GROUP_CONCAT(DISTINCT pt.telefono SEPARATOR ', ') AS telefonos, "
+                + "GROUP_CONCAT(DISTINCT pi.idioma SEPARATOR ', ') AS idiomas "
+                + "FROM persona p "
+                + "INNER JOIN pais pa ON p.idPais = pa.idPais "
+                + "LEFT JOIN persona_telefono pt ON p.idPersona = pt.idPersona "
+                + "LEFT JOIN persona_idioma pi ON p.idPersona = pi.idPersona "
+                + "WHERE p.idPersona = ?"
+                + "GROUP BY p.idPersona ORDER BY p.idPersona";
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
@@ -612,6 +729,8 @@ public class Conexion {
                 arr[6] = rs.getString("pais");
                 arr[7] = rs.getString("sexo");
                 arr[8] = rs.getString("nacionalidad");
+                arr[9] = rs.getString("telefonos");
+                arr[10] = rs.getString("idiomas");
                 modelo.addRow(arr);
             }
             rs.close();
@@ -631,7 +750,7 @@ public class Conexion {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-            
+
             //limpia del indice 1 en adelante
             while (combo.getItemCount() > 1) {
                 combo.removeItemAt(1);
@@ -649,7 +768,8 @@ public class Conexion {
     }
 
     public String[] obtenerPersona(int idPersona) {
-        String sql = "SELECT primNom, segNom, primApe, segApe, fechaNac, sexo, idPais, nacionalidad FROM persona WHERE idPersona = ?";
+        String sql = "SELECT primNom, segNom, primApe, segApe, fechaNac, sexo,"
+                + " idPais, nacionalidad FROM persona WHERE idPersona = ?";
         String[] datos = null;
         try {
             conectar();
@@ -673,11 +793,39 @@ public class Conexion {
                     rs.getString("fechaNac"),
                     rs.getString("sexo"),
                     rs.getInt("idPais") + "",
-                    rs.getString("nacionalidad")
+                    rs.getString("nacionalidad"),
+                    "", "", "", ""
                 };
             }
             rs.close();
             ps.close();
+
+            if (datos != null) {
+                PreparedStatement psTel = conexion.prepareStatement(
+                        "SELECT telefono FROM persona_telefono WHERE idPersona = ? LIMIT 2");
+                psTel.setInt(1, idPersona);
+                ResultSet rsTel = psTel.executeQuery();
+                int idxTel = 8;
+                while (rsTel.next() && idxTel <= 9) {
+                    datos[idxTel] = rsTel.getString("telefono");
+                    idxTel++;
+                }
+                rsTel.close();
+                psTel.close();
+
+                PreparedStatement psId = conexion.prepareStatement(""
+                        + "SELECT idioma FROM persona_idioma WHERE idPersona = ? LIMIT 2");
+                psId.setInt(1, idPersona);
+                ResultSet rsId = psId.executeQuery();
+                int idxId = 10;
+                while (rsId.next() && idxId <= 11) {
+                    datos[idxId] = rsId.getString("idioma");
+                    idxId++;
+                }
+                rsId.close();
+                psId.close();
+            }
+
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(null, "Error al obtener la persona: " + ex.getMessage());
         } finally {

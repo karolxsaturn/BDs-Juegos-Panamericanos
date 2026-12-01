@@ -60,6 +60,10 @@ public class FormPersona extends javax.swing.JFrame {
         this.jCBSexo.setEnabled(estado);
         //nacionalidad siempre queda bloqueada porque se calcula sola
         this.jTFNacionalidad.setEditable(false);
+        this.jTFTelefono1.setEditable(estado);
+        this.jTFTelefono2.setEditable(estado);
+        this.jTFIdioma1.setEditable(estado);
+        this.jTFIdioma2.setEditable(estado);
     }
 
     //metodo auxiliar que calcula la nacionalidad en cuanto haya Pais y Sexo elegidos
@@ -114,7 +118,7 @@ public class FormPersona extends javax.swing.JFrame {
         jLabel10 = new javax.swing.JLabel();
         jTFTelefono2 = new javax.swing.JTextField();
         jLabel11 = new javax.swing.JLabel();
-        jTFTIdioma2 = new javax.swing.JTextField();
+        jTFIdioma2 = new javax.swing.JTextField();
         jLabel14 = new javax.swing.JLabel();
         jTFIdioma1 = new javax.swing.JTextField();
         jMenuBar1 = new javax.swing.JMenuBar();
@@ -269,7 +273,7 @@ public class FormPersona extends javax.swing.JFrame {
         jLabel11.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabel11.setText("Idioma 2:");
 
-        jTFTIdioma2.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jTFIdioma2.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
         jLabel14.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabel14.setText("Idioma 1:");
@@ -365,7 +369,7 @@ public class FormPersona extends javax.swing.JFrame {
                                 .addGap(26, 26, 26)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jTFIdioma1, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jTFTIdioma2, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                    .addComponent(jTFIdioma2, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(544, 544, 544)
                         .addComponent(jLabel1)
@@ -451,7 +455,7 @@ public class FormPersona extends javax.swing.JFrame {
                         .addComponent(jTFTelefono2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel11)
-                            .addComponent(jTFTIdioma2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(jTFIdioma2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addGap(38, 38, 38))
         );
 
@@ -584,7 +588,11 @@ public class FormPersona extends javax.swing.JFrame {
                             this.jTFFechaNacPersona.getText(),
                             this.jCBSexo.getSelectedItem() + "",
                             idPaisCrear,
-                            this.jTFNacionalidad.getText()
+                            this.jTFNacionalidad.getText(),
+                            this.jTFTelefono1.getText(),
+                            this.jTFTelefono2.getText(),
+                            this.jTFIdioma1.getText(),
+                            this.jTFIdioma2.getText()
                     );
                     cnx.mostrarPersonas(jTablePersona);
                     cnx.cargarIdsPersonas(jCBIdPersona);
@@ -618,7 +626,11 @@ public class FormPersona extends javax.swing.JFrame {
                             this.jTFFechaNacPersona.getText(),
                             this.jCBSexo.getSelectedItem() + "",
                             idPaisAct,
-                            this.jTFNacionalidad.getText()
+                            this.jTFNacionalidad.getText(),
+                            this.jTFTelefono1.getText(),
+                            this.jTFTelefono2.getText(),
+                            this.jTFIdioma1.getText(),
+                            this.jTFIdioma2.getText()
                     );
                     cnx.mostrarPersonas(jTablePersona);
                     cnx.cargarIdsPersonas(jCBIdPersona);
@@ -710,6 +722,10 @@ public class FormPersona extends javax.swing.JFrame {
             this.jCBSexo.setSelectedIndex(0);
         }
         this.jTFNacionalidad.setText("");
+        this.jTFTelefono1.setText("");
+        this.jTFTelefono2.setText("");
+        this.jTFIdioma1.setText("");
+        this.jTFIdioma2.setText("");
 
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
@@ -725,6 +741,15 @@ public class FormPersona extends javax.swing.JFrame {
         rnd.seleccionarAleatorio(this.jCBIdPais, 1);
         this.jCBSexo.setSelectedItem(datosPersona[5]);
         actualizarNacionalidad();
+
+        this.jTFTelefono1.setText(rnd.telefono());
+        this.jTFTelefono2.setText(rnd.telefono());
+        this.jTFIdioma1.setText(rnd.idioma());
+        String segundoIdioma = rnd.idioma();
+        while (segundoIdioma.equals(this.jTFIdioma1.getText())) {
+            segundoIdioma = rnd.idioma();
+        }
+        this.jTFIdioma2.setText(segundoIdioma);
     }//GEN-LAST:event_jButAleatoriosActionPerformed
 
     private void jCBIdPersonaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdPersonaActionPerformed
@@ -754,6 +779,10 @@ public class FormPersona extends javax.swing.JFrame {
 
             this.jCBSexo.setSelectedItem(p[5]);
             this.jTFNacionalidad.setText(p[7]);
+            this.jTFTelefono1.setText(p[8]);
+            this.jTFTelefono2.setText(p[9]);
+            this.jTFIdioma1.setText(p[10]);
+            this.jTFIdioma2.setText(p[11]);
         }
 
     }//GEN-LAST:event_jCBIdPersonaActionPerformed
@@ -841,12 +870,12 @@ public class FormPersona extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTFFechaNacPersona;
     private javax.swing.JTextField jTFIdioma1;
+    private javax.swing.JTextField jTFIdioma2;
     private javax.swing.JTextField jTFNacionalidad;
     private javax.swing.JTextField jTFPrimApePersona;
     private javax.swing.JTextField jTFPrimNombPersona;
     private javax.swing.JTextField jTFSegApePersona;
     private javax.swing.JTextField jTFSegNombrePersona;
-    private javax.swing.JTextField jTFTIdioma2;
     private javax.swing.JTextField jTFTelefono1;
     private javax.swing.JTextField jTFTelefono2;
     private javax.swing.JTable jTablePersona;
