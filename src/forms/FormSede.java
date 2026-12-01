@@ -451,20 +451,20 @@ public class FormSede extends javax.swing.JFrame {
                     break;
                 case "mostrar":
                     cnx.mostrarSede(jTableSedes);
-                    //cnx.cargarIdsSedes();
+                    cnx.cargarIdsSedes(this.jCBIdSede);
                     break;
                 case "eliminar":
-//                    int f = this.jTablePais.getSelectedRow();
-//                    if (f == -1) {
-//                        JOptionPane.showMessageDialog(this, "Seleccione un país de la tabla.");
-//                    }
-//                    int id = Integer.parseInt(this.jTablePais.getValueAt(f, 0) + "");
-//                    if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de querer eliminar el Pais seleccionado?", "Eliminar", JOptionPane.YES_NO_OPTION) == 0) {
-//                        cnx.eliminarPais(id);
-//                        cnx.mostrarPaises(jTablePais);
-//                    }
-//                    cnx.cargarIdsPaises(jCBIdPais);
-//                    break;
+                    int f = this.jTableSedes.getSelectedRow();
+                    if (f == -1) {
+                        JOptionPane.showMessageDialog(this, "Seleccione una sede de la tabla.");
+                    }
+                    int id = Integer.parseInt(this.jTableSedes.getValueAt(f, 0) + "");
+                    if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de querer eliminar la sede seleccionada?", "Eliminar", JOptionPane.YES_NO_OPTION) == 0) {
+                        cnx.eliminarSede(id);
+                        cnx.mostrarSede(this.jTableSedes);
+                    }
+                    cnx.cargarIdsSedes(this.jCBIdSede);
+                    break;
                 default:
                     JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
                     return;
@@ -483,7 +483,7 @@ public class FormSede extends javax.swing.JFrame {
         this.jButAleatorios.setVisible(false);
         this.jCBIdSede.setVisible(true);
         this.jCBIdSede.setEnabled(true);
-        //cnx.cargarIdsSedes(this.jCBIdSede);
+        cnx.cargarIdsSedes(this.jCBIdSede);
         this.jLabel11.setVisible(true);
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
@@ -497,7 +497,7 @@ public class FormSede extends javax.swing.JFrame {
         this.jButAleatorios.setVisible(false);
         this.jLabel11.setVisible(true);
         this.jCBIdSede.setVisible(true);
-        //cnx.cargarIdsSedes(this.jCBIdSede);
+        cnx.cargarIdsSedes(this.jCBIdSede);
         this.jTFNombreSede.setEditable(false);
         this.jTFPresupuestoSede.setEditable(false);
         this.jTFPrimNomb.setEditable(false);
@@ -515,7 +515,7 @@ public class FormSede extends javax.swing.JFrame {
         this.jButAleatorios.setVisible(false);
         this.jLabel11.setVisible(true);
         this.jCBIdSede.setVisible(true);
-        //cnx.cargarIdsSedes(this.jCBIdSede);
+        cnx.cargarIdsSedes(this.jCBIdSede);
         this.jButMostrarPorId.setVisible(false);
         this.jTFNombreSede.setEditable(false);
         this.jTFPresupuestoSede.setEditable(false);
@@ -546,30 +546,43 @@ public class FormSede extends javax.swing.JFrame {
     }//GEN-LAST:event_jButAleatoriosActionPerformed
 
     private void jCBIdSedeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdSedeActionPerformed
-//        //se hace un evento del combo para que al seleccionar un id se coloque en los campos de texto
-//        if (!opc.equals("actualizar") && !opc.equals("eliminar")) {
-//            return;
-//        }
-//
-//        //limpia los campos de texto
-//        int id = idSeleccionado();
-//        if (id == -1) {
-//            this.jButLimpiar.doClick();
-//            return;
-//        }
-//
-//        //llena los campos de texto
-//        String[] p = cnx.obtenerPais(id);
-//        if (p != null) {
-//            this.jTFNombrePais.setText(p[0]);
-//            this.jTFAbreviatura.setText(p[1]);
-//            this.jCBSubregion.setSelectedItem(p[2]);
-//        }
+        //se hace un evento del combo para que al seleccionar un id se coloque en los campos de texto
+        if (!opc.equals("actualizar") && !opc.equals("eliminar")) {
+            return;
+        }
 
+        //limpia los campos de texto
+        int id = idSeleccionado();
+        if (id == -1) {
+            this.jTFNombreSede.setText("");
+            this.jTFPresupuestoSede.setText("");
+            this.jTFPrimNomb.setText("");
+            this.jTFSegNomb.setText("");
+            this.jTFPrimApe.setText("");
+            this.jTFSegApe.setText("");
+            return;
+        }
+
+        //llena los campos de texto
+        String[] s = cnx.obtenerSede(id);
+        if (s != null) {
+            this.jTFNombreSede.setText(s[0]);
+            this.jTFPresupuestoSede.setText(s[1]);
+            this.jTFPrimNomb.setText(s[2]);
+            this.jTFSegNomb.setText(s[3]);
+            this.jTFPrimApe.setText(s[4]);
+            this.jTFSegApe.setText(s[5]);
+        }
     }//GEN-LAST:event_jCBIdSedeActionPerformed
 
     private void jButMostrarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButMostrarPorIdActionPerformed
-        // TODO add your handling code here:
+        int id = this.idSeleccionado();
+        if (id == -1) {
+            JOptionPane.showMessageDialog(rootPane, "Para continuar seleccione un país.");
+            return;
+        }
+        this.jCBIdSede.setEnabled(true);
+        cnx.mostrarPaisPorId(jTableSedes, Integer.parseInt(this.jCBIdSede.getSelectedItem() + ""));
     }//GEN-LAST:event_jButMostrarPorIdActionPerformed
 
     // obtiene el id de la entidad desde el combo box para poder hacer validaciones

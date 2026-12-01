@@ -474,7 +474,83 @@ public class Conexion {
             desconectar();
         }
     }
+    
+    //pasar el id de las sedes al combobox
+    public void cargarIdsSedes(JComboBox<String> combo) {
+        String sql = "select idSede from sede order by idSede";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
 
+            //limpia del indice 1 en adelante
+            while (combo.getItemCount() > 1) {
+                combo.removeItemAt(1);
+            }
+            while (rs.next()) {
+                combo.addItem(rs.getInt("idSede") + "");
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar los países: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+    
+    //metodo para eliminar sedes
+    public void eliminarSede(int idSede) {
+        String sql = "delete from sede where idSede = ?";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idSede);
+            int filas = ps.executeUpdate();
+
+            if (filas > 0) {
+                JOptionPane.showMessageDialog(null, "Sede eliminada exitosamente.");
+            } else {
+                JOptionPane.showMessageDialog(null, "No se encontró la Sede.");
+            }
+            ps.close();
+
+        } catch (SQLException ex) {
+            if (ex.getErrorCode() == 1451) {
+                JOptionPane.showMessageDialog(null, "No se puede eliminar: hay instalaciones registradas en esta Sede.");
+            } else {
+                JOptionPane.showMessageDialog(null, "Error al eliminar la Sede: " + ex.getMessage());
+            }
+        } finally {
+            desconectar();
+        }
+    }
+
+    //obtiene los datos de una sede por su id
+    public String[] obtenerSede(int idSede) {
+        String sql = "select nombSede, presupuesto, primNom, segNom, primApe, segApe from sede where idSede = ?";
+        String[] datos = null;
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idSede);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                datos = new String[]{rs.getString("nombSede"), rs.getString("presupuesto"), rs.getString("primNom"), rs.getString("segNom"), rs.getString("primApe"),rs.getString("SegApe")};
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al obtener el país: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+        return datos;
+    }
+    
     //metodo para crear persona
     public void insertarPersona(String primNom, String segNom, String primApe, String segApe,
             String fechaNac, String sexo, int idPais, String nacionalidad,
