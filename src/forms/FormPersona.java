@@ -188,9 +188,9 @@ public class FormPersona extends javax.swing.JFrame {
             jTablePersona.getColumnModel().getColumn(8).setMinWidth(120);
             jTablePersona.getColumnModel().getColumn(8).setPreferredWidth(120);
             jTablePersona.getColumnModel().getColumn(8).setMaxWidth(140);
-            jTablePersona.getColumnModel().getColumn(9).setMinWidth(175);
-            jTablePersona.getColumnModel().getColumn(9).setPreferredWidth(175);
-            jTablePersona.getColumnModel().getColumn(9).setMaxWidth(175);
+            jTablePersona.getColumnModel().getColumn(9).setMinWidth(200);
+            jTablePersona.getColumnModel().getColumn(9).setPreferredWidth(200);
+            jTablePersona.getColumnModel().getColumn(9).setMaxWidth(200);
             jTablePersona.getColumnModel().getColumn(10).setMinWidth(185);
             jTablePersona.getColumnModel().getColumn(10).setPreferredWidth(185);
             jTablePersona.getColumnModel().getColumn(10).setMaxWidth(185);
