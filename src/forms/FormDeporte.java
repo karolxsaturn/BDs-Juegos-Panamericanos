@@ -7,6 +7,7 @@ package forms;
 import classes.Aleatorios;
 import classes.Conexion;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -15,92 +16,44 @@ import javax.swing.JOptionPane;
 public class FormDeporte extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormDeporte.class.getName());
-    Conexion oCnx = new Conexion();
-    Aleatorios rdm = new Aleatorios();
-
-    private String modoActual = "";
 
     /**
-     * Creates new form FormDeporte
+     * Creates new form FormMenu
      */
+    // un objeto de la clase conexion para mandar llamar a los metodos
+    private Conexion cnx;
+
+    /*se creó una variable que se llama opc, que guarda lo que seleccionó el usuario
+    para poder usar un case dentro del evento del boton, donde se mandará llamar a los
+    metodos de la clase conexion que se encargarán de hacer las consultas a la Bd's, así no hay
+    tantos botones, solo 1 que cambia*/
+    private String opc = "";
+
+    //objeto de la clase aleatorios
+    private Aleatorios rnd;
+
+    //modelo de la tabla
+    //DefaultTableModel modelo = (DefaultTableModel) this.jTablePais.getModel();
     public FormDeporte() {
         initComponents();
-        this.getContentPane().setBackground(new java.awt.Color(204, 204, 255));
+
         this.setLocationRelativeTo(null);
         this.setResizable(false);
+        this.cnx = new Conexion();
+        this.rnd = new Aleatorios();
 
+        //llena el combo de tipo con los valores permitidos ("Individual", "Equipo")
         this.jCBTipoDeporte.removeAllItems();
-        for (int i = 0; i < rdm.tiposDeporte.length; i++) {
-            this.jCBTipoDeporte.addItem(rdm.tiposDeporte[i]);
+        for (int i = 0; i < rnd.tiposDeporte.length; i++) {
+            this.jCBTipoDeporte.addItem(rnd.tiposDeporte[i]);
         }
-        this.jPanelDeporte.setVisible(false);
-        actualizarVista();
-    }
 
-    private void actualizarVista() {
-        this.oCnx.mostrarDeportes(jTabDeporte);
-        this.oCnx.llenarComboDeportes(jCBIdDeporte);
-    }
-
-    private void abrirPanel(String modo) {
-        this.modoActual = modo;
-        this.jPanelDeporte.setVisible(true);
-
-        if (modo.equals("CREAR")) {
-            this.jLabTituloDeporte.setText("Nuevo Deporte");
-            this.jButAccionDeporte.setText("Crear");
-            this.jButAleatoriosDeporte.setVisible(true);
-            this.jLabIdDeporte.setVisible(false);
-            this.jCBIdDeporte.setVisible(false);
-            habilitarCampos(true);
-            limpiarCampos();
-            this.jButLimpiarDeporte.setVisible(true);
-
-        } else if (modo.equals("ACTUALIZAR")) {
-            this.jLabTituloDeporte.setText("Actualizar Deporte");
-            this.jButAccionDeporte.setText("Actualizar");
-            this.jButAleatoriosDeporte.setVisible(true);
-            this.jLabIdDeporte.setVisible(true);
-            jCBIdDeporte.setVisible(true);
-            habilitarCampos(true);
-            cargarDesdeFilaSeleccionada();
-            this.jButLimpiarDeporte.setVisible(true);
-
-        } else if (modo.equals("ELIMINAR")) {
-            this.jLabTituloDeporte.setText("Eliminar Deporte");
-            this.jButAccionDeporte.setText("Eliminar");
-            this.jButAleatoriosDeporte.setVisible(false);
-            this.jLabIdDeporte.setVisible(true);
-            this.jCBIdDeporte.setVisible(true);
-            habilitarCampos(false);
-            cargarDesdeFilaSeleccionada();
-            this.jButLimpiarDeporte.setVisible(false);
-        }
-    }
-
-    private void habilitarCampos(boolean estado) {
-        this.jTFNombreDeporte.setEditable(estado);
-        this.jCBTipoDeporte.setEnabled(estado);
-        this.jTFDescDeporte.setEditable(estado);
-    }
-
-    private void limpiarCampos() {
-        this.jTFNombreDeporte.setText("");
-        this.jCBTipoDeporte.setSelectedIndex(0);
-        this.jTFDescDeporte.setText("");
-        if (this.jCBIdDeporte.getItemCount() > 0) {
-            this.jCBIdDeporte.setSelectedIndex(0);
-        }
-    }
-
-    private void cargarDesdeFilaSeleccionada() {
-        int fila = this.jTabDeporte.getSelectedRow();
-        if (fila >= 0) {
-            this.jCBIdDeporte.setSelectedIndex(fila + 1);
-            this.jTFNombreDeporte.setText(this.jTabDeporte.getValueAt(fila, 1) + "");
-            this.jCBTipoDeporte.setSelectedItem(this.jTabDeporte.getValueAt(fila, 2) + "");
-            this.jTFDescDeporte.setText(this.jTabDeporte.getValueAt(fila, 3) + "");
-        }
+        //ocultar controles de ID y botones de accion hasta elegir opcion
+        this.jLabIDeporte.setVisible(false);
+        this.jCBIdDeporte.setVisible(false);
+        this.jButMostrarPorId.setVisible(false);
+        this.jButOpciones.setVisible(false);
+        this.jButAleatorios.setVisible(false);
     }
 
     /**
@@ -112,220 +65,259 @@ public class FormDeporte extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanelDeporte = new javax.swing.JPanel();
-        jLabTituloDeporte = new javax.swing.JLabel();
-        jLabIdDeporte = new javax.swing.JLabel();
-        jCBIdDeporte = new javax.swing.JComboBox<>();
-        jLabel3 = new javax.swing.JLabel();
-        jTFNombreDeporte = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        jCBTipoDeporte = new javax.swing.JComboBox<>();
-        jTFDescDeporte = new javax.swing.JTextField();
-        jLabel5 = new javax.swing.JLabel();
-        jButAleatoriosDeporte = new javax.swing.JButton();
-        jButAccionDeporte = new javax.swing.JButton();
-        jButLimpiarDeporte = new javax.swing.JButton();
+        jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTabDeporte = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabNombreDeporte = new javax.swing.JLabel();
+        jTFNombreDeporte = new javax.swing.JTextField();
+        jLabDescDeporte = new javax.swing.JLabel();
+        jTFDescripcionDeporte = new javax.swing.JTextField();
+        jLabTipoDeporte = new javax.swing.JLabel();
+        jCBTipoDeporte = new javax.swing.JComboBox<>();
+        jButAleatorios = new javax.swing.JButton();
+        jButOpciones = new javax.swing.JButton();
+        jButLimpiar = new javax.swing.JButton();
+        jLabIDeporte = new javax.swing.JLabel();
+        jCBIdDeporte = new javax.swing.JComboBox<>();
+        jButMostrarPorId = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
-        jMIRegresar = new javax.swing.JMenuItem();
-        jMISalir = new javax.swing.JMenuItem();
+        jMenItRegresar = new javax.swing.JMenuItem();
+        jMenItSalir = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
-        jMICrear = new javax.swing.JMenuItem();
-        jMIActualizar = new javax.swing.JMenuItem();
-        jMIVisualizar = new javax.swing.JMenuItem();
-        jMIEliminar = new javax.swing.JMenuItem();
+        jMenItCrear = new javax.swing.JMenuItem();
+        jMenItActualizar = new javax.swing.JMenuItem();
+        jMenItMostrar = new javax.swing.JMenuItem();
+        jMenItEliminar = new javax.swing.JMenuItem();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Panam Sports");
-        setBackground(new java.awt.Color(204, 204, 255));
+        setBackground(new java.awt.Color(0, 204, 255));
+        setIconImage(new javax.swing.ImageIcon(getClass().getResource("/Images/Logo2.png")).getImage());
 
-        jPanelDeporte.setBackground(new java.awt.Color(204, 204, 255));
+        jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
-        jLabTituloDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 20)); // NOI18N
-        jLabTituloDeporte.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabTituloDeporte.setText("Nuevo Deporte");
-
-        jLabIdDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 16)); // NOI18N
-        jLabIdDeporte.setText("ID:");
-
-        jCBIdDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jCBIdDeporte.addActionListener(this::jCBIdDeporteActionPerformed);
-
-        jLabel3.setFont(new java.awt.Font("Comic Sans MS", 0, 16)); // NOI18N
-        jLabel3.setText("Nombre:");
-
-        jTFNombreDeporte.setMinimumSize(new java.awt.Dimension(64, 27));
-        jTFNombreDeporte.setPreferredSize(new java.awt.Dimension(64, 27));
-
-        jLabel4.setFont(new java.awt.Font("Comic Sans MS", 0, 16)); // NOI18N
-        jLabel4.setText("Tipo:");
-
-        jCBTipoDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-
-        jTFDescDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-
-        jLabel5.setFont(new java.awt.Font("Comic Sans MS", 0, 16)); // NOI18N
-        jLabel5.setText("Descripción:");
-
-        jButAleatoriosDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jButAleatoriosDeporte.setText("Generar Aleatoriamente");
-        jButAleatoriosDeporte.addActionListener(this::jButAleatoriosDeporteActionPerformed);
-
-        jButAccionDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jButAccionDeporte.setText("Crear");
-        jButAccionDeporte.addActionListener(this::jButAccionDeporteActionPerformed);
-
-        jButLimpiarDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jButLimpiarDeporte.setText("Limpiar");
-        jButLimpiarDeporte.addActionListener(this::jButLimpiarDeporteActionPerformed);
-
-        javax.swing.GroupLayout jPanelDeporteLayout = new javax.swing.GroupLayout(jPanelDeporte);
-        jPanelDeporte.setLayout(jPanelDeporteLayout);
-        jPanelDeporteLayout.setHorizontalGroup(
-            jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelDeporteLayout.createSequentialGroup()
-                .addComponent(jLabTituloDeporte, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
-            .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                            .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                                    .addGap(54, 54, 54)
-                                    .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                        .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                                            .addComponent(jButAccionDeporte)
-                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                            .addComponent(jButLimpiarDeporte))
-                                        .addComponent(jButAleatoriosDeporte)))
-                                .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                                    .addContainerGap()
-                                    .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(jCBTipoDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                            .addGap(0, 0, Short.MAX_VALUE))
-                        .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                            .addContainerGap()
-                            .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelDeporteLayout.createSequentialGroup()
-                                    .addComponent(jLabIdDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGap(18, 18, 18)
-                                    .addComponent(jCBIdDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGap(0, 0, Short.MAX_VALUE))
-                                .addComponent(jTFDescDeporte))))
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanelDeporteLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jTFNombreDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(17, 17, 17))
-        );
-        jPanelDeporteLayout.setVerticalGroup(
-            jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelDeporteLayout.createSequentialGroup()
-                .addGap(23, 23, 23)
-                .addComponent(jLabTituloDeporte)
-                .addGap(18, 18, 18)
-                .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabIdDeporte)
-                    .addComponent(jCBIdDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addComponent(jLabel3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jTFNombreDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel4)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jCBTipoDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(33, 33, 33)
-                .addComponent(jLabel5)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jTFDescDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(80, 80, 80)
-                .addComponent(jButAleatoriosDeporte)
-                .addGap(18, 18, 18)
-                .addGroup(jPanelDeporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButAccionDeporte)
-                    .addComponent(jButLimpiarDeporte))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
+        jTabDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
         jTabDeporte.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+
             },
             new String [] {
-                "ID", "Nombre", "Tipo", "Descripcion"
+                "ID", "Nombre Del Pais", "Abreviatura", "SubRegion"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jTabDeporte.setShowGrid(true);
         jScrollPane1.setViewportView(jTabDeporte);
+        if (jTabDeporte.getColumnModel().getColumnCount() > 0) {
+            jTabDeporte.getColumnModel().getColumn(0).setMinWidth(100);
+            jTabDeporte.getColumnModel().getColumn(0).setMaxWidth(100);
+            jTabDeporte.getColumnModel().getColumn(1).setMinWidth(280);
+            jTabDeporte.getColumnModel().getColumn(1).setMaxWidth(280);
+            jTabDeporte.getColumnModel().getColumn(2).setMinWidth(180);
+            jTabDeporte.getColumnModel().getColumn(2).setMaxWidth(180);
+            jTabDeporte.getColumnModel().getColumn(3).setMinWidth(260);
+            jTabDeporte.getColumnModel().getColumn(3).setMaxWidth(260);
+        }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("DEPORTE");
+        jLabel1.setText("Deporte");
+
+        jLabel2.setFont(new java.awt.Font("Comic Sans MS", 0, 24)); // NOI18N
+        jLabel2.setText("Seleccione un apartado del menú Opciones para comenzar");
+
+        jLabNombreDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jLabNombreDeporte.setText("Nombre:");
+
+        jTFNombreDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+
+        jLabDescDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jLabDescDeporte.setText("Descripción:");
+
+        jTFDescripcionDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+
+        jLabTipoDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jLabTipoDeporte.setText("Tipo:");
+
+        jCBTipoDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jCBTipoDeporte.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione una aquí", "Norteamérica", "Centroamérica", "Caribe", "Sudamérica" }));
+
+        jButAleatorios.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jButAleatorios.setText("Aleatorios");
+        jButAleatorios.addActionListener(this::jButAleatoriosActionPerformed);
+
+        jButOpciones.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jButOpciones.setText("Eliga una opción");
+        jButOpciones.addActionListener(this::jButOpcionesActionPerformed);
+
+        jButLimpiar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jButLimpiar.setText("Limpiar");
+        jButLimpiar.addActionListener(this::jButLimpiarActionPerformed);
+
+        jLabIDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jLabIDeporte.setText("ID:");
+
+        jCBIdDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jCBIdDeporte.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
+        jCBIdDeporte.addActionListener(this::jCBIdDeporteActionPerformed);
+
+        jButMostrarPorId.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jButMostrarPorId.setText("Mostrar por ID");
+        jButMostrarPorId.addActionListener(this::jButMostrarPorIdActionPerformed);
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(539, 539, 539)
+                                .addComponent(jLabel1))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(273, 273, 273)
+                                .addComponent(jLabel2)))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addContainerGap()
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(jLabNombreDeporte)
+                                            .addComponent(jLabTipoDeporte)
+                                            .addComponent(jLabDescDeporte))
+                                        .addGap(64, 64, 64)
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                                .addComponent(jTFDescripcionDeporte)
+                                                .addGap(3, 3, 3))
+                                            .addComponent(jTFNombreDeporte)
+                                            .addComponent(jCBIdDeporte, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(jCBTipoDeporte, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addGap(14, 14, 14)
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                            .addComponent(jButAleatorios, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(jButLimpiar, javax.swing.GroupLayout.DEFAULT_SIZE, 156, Short.MAX_VALUE))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 49, Short.MAX_VALUE)
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                            .addComponent(jButOpciones, javax.swing.GroupLayout.DEFAULT_SIZE, 156, Short.MAX_VALUE)
+                                            .addComponent(jButMostrarPorId, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                        .addGap(11, 11, 11)))
+                                .addGap(28, 28, 28))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addContainerGap()
+                                .addComponent(jLabIDeporte)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 819, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap())
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel2)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 452, Short.MAX_VALUE)
+                        .addContainerGap())
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(33, 33, 33)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabIDeporte)
+                                    .addComponent(jCBIdDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(18, 18, 18)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabNombreDeporte)
+                                    .addComponent(jTFNombreDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jCBTipoDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabTipoDeporte))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabDescDeporte)
+                            .addComponent(jTFDescripcionDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(34, 34, 34)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jButLimpiar)
+                            .addComponent(jButOpciones))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jButAleatorios)
+                            .addComponent(jButMostrarPorId))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+        );
 
         jMenuBar1.setBackground(new java.awt.Color(181, 199, 223));
         jMenuBar1.setToolTipText("");
 
         jMenu1.setBackground(new java.awt.Color(181, 199, 223));
         jMenu1.setText("Menú");
-        jMenu1.setFont(new java.awt.Font("Comic Sans MS", 0, 16)); // NOI18N
+        jMenu1.setFont(new java.awt.Font("Comic Sans MS", 0, 18)); // NOI18N
 
-        jMIRegresar.setBackground(new java.awt.Color(204, 204, 255));
-        jMIRegresar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jMIRegresar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/menu.png"))); // NOI18N
-        jMIRegresar.setText("Regresar al menú");
-        jMIRegresar.addActionListener(this::jMIRegresarActionPerformed);
-        jMenu1.add(jMIRegresar);
+        jMenItRegresar.setBackground(new java.awt.Color(204, 204, 255));
+        jMenItRegresar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jMenItRegresar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/menu.png"))); // NOI18N
+        jMenItRegresar.setText("Regresar al menú");
+        jMenItRegresar.addActionListener(this::jMenItRegresarActionPerformed);
+        jMenu1.add(jMenItRegresar);
 
-        jMISalir.setBackground(new java.awt.Color(204, 204, 255));
-        jMISalir.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jMISalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/salir.png"))); // NOI18N
-        jMISalir.setText("Salir del programa");
-        jMISalir.addActionListener(this::jMISalirActionPerformed);
-        jMenu1.add(jMISalir);
+        jMenItSalir.setBackground(new java.awt.Color(204, 204, 255));
+        jMenItSalir.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jMenItSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/salir.png"))); // NOI18N
+        jMenItSalir.setText("Salir del programa");
+        jMenItSalir.addActionListener(this::jMenItSalirActionPerformed);
+        jMenu1.add(jMenItSalir);
 
         jMenuBar1.add(jMenu1);
 
         jMenu2.setBackground(new java.awt.Color(181, 199, 223));
-        jMenu2.setText("Acciones");
-        jMenu2.setFont(new java.awt.Font("Comic Sans MS", 0, 16)); // NOI18N
+        jMenu2.setText("Opciones");
+        jMenu2.setFont(new java.awt.Font("Comic Sans MS", 0, 18)); // NOI18N
 
-        jMICrear.setBackground(new java.awt.Color(204, 204, 255));
-        jMICrear.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jMICrear.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/usuario.png"))); // NOI18N
-        jMICrear.setText("Crear");
-        jMICrear.addActionListener(this::jMICrearActionPerformed);
-        jMenu2.add(jMICrear);
+        jMenItCrear.setBackground(new java.awt.Color(204, 204, 255));
+        jMenItCrear.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jMenItCrear.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/usuario.png"))); // NOI18N
+        jMenItCrear.setText("Crear");
+        jMenItCrear.addActionListener(this::jMenItCrearActionPerformed);
+        jMenu2.add(jMenItCrear);
 
-        jMIActualizar.setBackground(new java.awt.Color(204, 204, 255));
-        jMIActualizar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jMIActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/actualizar.png"))); // NOI18N
-        jMIActualizar.setText("Actualizar");
-        jMIActualizar.addActionListener(this::jMIActualizarActionPerformed);
-        jMenu2.add(jMIActualizar);
+        jMenItActualizar.setBackground(new java.awt.Color(204, 204, 255));
+        jMenItActualizar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jMenItActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/actualizar.png"))); // NOI18N
+        jMenItActualizar.setText("Actualizar");
+        jMenItActualizar.addActionListener(this::jMenItActualizarActionPerformed);
+        jMenu2.add(jMenItActualizar);
 
-        jMIVisualizar.setBackground(new java.awt.Color(204, 204, 255));
-        jMIVisualizar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jMIVisualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/visualizar.png"))); // NOI18N
-        jMIVisualizar.setText("Visualizar");
-        jMIVisualizar.addActionListener(this::jMIVisualizarActionPerformed);
-        jMenu2.add(jMIVisualizar);
+        jMenItMostrar.setBackground(new java.awt.Color(204, 204, 255));
+        jMenItMostrar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jMenItMostrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/visualizar.png"))); // NOI18N
+        jMenItMostrar.setText("Mostrar");
+        jMenItMostrar.addActionListener(this::jMenItMostrarActionPerformed);
+        jMenu2.add(jMenItMostrar);
 
-        jMIEliminar.setBackground(new java.awt.Color(204, 204, 255));
-        jMIEliminar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jMIEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/eliminar.png"))); // NOI18N
-        jMIEliminar.setText("Eliminar");
-        jMIEliminar.addActionListener(this::jMIEliminarActionPerformed);
-        jMenu2.add(jMIEliminar);
+        jMenItEliminar.setBackground(new java.awt.Color(204, 204, 255));
+        jMenItEliminar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jMenItEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/eliminar.png"))); // NOI18N
+        jMenItEliminar.setText("Eliminar");
+        jMenItEliminar.addActionListener(this::jMenItEliminarActionPerformed);
+        jMenu2.add(jMenItEliminar);
 
         jMenuBar1.add(jMenu2);
 
@@ -335,197 +327,215 @@ public class FormDeporte extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanelDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 59, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 600, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(37, 37, 37))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addGap(250, 250, 250))))
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 500, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18))
-            .addComponent(jPanelDeporte, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jMIRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIRegresarActionPerformed
-        //cierra la ventana pero no el programa
-        FormMenu menu = new FormMenu();
-        menu.setVisible(true);
-        this.dispose();
-    }//GEN-LAST:event_jMIRegresarActionPerformed
+    private void jMenItCrearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItCrearActionPerformed
+        //si el usuario selecciona la opcion "Crear" del menú se le asigna ese valor a opc
+        //y cambia el texto del boton
+        opc = "crear";
+        this.jButOpciones.setVisible(true);
+        this.jButOpciones.setText("Crear");
+        this.jButAleatorios.setVisible(true);
+        this.jButMostrarPorId.setVisible(false);
+        this.jLabIDeporte.setVisible(false);
+        this.jCBIdDeporte.setVisible(false);
 
-    private void jMISalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMISalirActionPerformed
+    }//GEN-LAST:event_jMenItCrearActionPerformed
+
+    private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
+        //cierra la ventana pero no el programa
+        this.dispose();
+    }//GEN-LAST:event_jMenItRegresarActionPerformed
+
+    private void jMenItSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItSalirActionPerformed
         //pregunta si quiere cerrar el programa con el JOption pane de yes no option
         if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de cerrar el programa?", "Salir", JOptionPane.YES_NO_OPTION) == 0) {
             System.exit(0);
         }
-    }//GEN-LAST:event_jMISalirActionPerformed
+    }//GEN-LAST:event_jMenItSalirActionPerformed
 
-    private void jMICrearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMICrearActionPerformed
-        this.abrirPanel("CREAR");
-    }//GEN-LAST:event_jMICrearActionPerformed
+    private void jButOpcionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButOpcionesActionPerformed
+        //aqui se evalua el valor de la variable opc, para mandar llamar el metodo correspondiente
 
-    private void jMIActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIActualizarActionPerformed
-        this.abrirPanel("ACTUALIZAR");
-    }//GEN-LAST:event_jMIActualizarActionPerformed
+        int idx = this.jCBIdDeporte.getSelectedIndex();
 
-    private void jMIVisualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIVisualizarActionPerformed
-        this.jPanelDeporte.setVisible(false);
-        this.actualizarVista();
-    }//GEN-LAST:event_jMIVisualizarActionPerformed
+        switch (opc) {
+            case "crear":
+                cnx.insertarDeporte(this.jTFNombreDeporte.getText(), this.jCBTipoDeporte.getSelectedItem() + "", this.jTFDescripcionDeporte.getText());
+                break;
 
-    private void jMIEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMIEliminarActionPerformed
-        this.abrirPanel("ELIMINAR");
-    }//GEN-LAST:event_jMIEliminarActionPerformed
+            case "actualizar":
+                if (idx > 0) {
+                    int idAct = Integer.parseInt(this.jTabDeporte.getValueAt(idx - 1, 0) + "");
+                    cnx.modificarDeporte(idAct, this.jTFNombreDeporte.getText(), this.jCBTipoDeporte.getSelectedItem() + "", this.jTFDescripcionDeporte.getText());
+                }
+                break;
 
-    private void jButLimpiarDeporteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarDeporteActionPerformed
-        this.limpiarCampos();
-    }//GEN-LAST:event_jButLimpiarDeporteActionPerformed
+            case "mostrar":
+                cnx.mostrarDeportes(this.jTabDeporte);
+                break;
 
-    private void jButAccionDeporteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAccionDeporteActionPerformed
+            case "eliminar":
+                if (idx > 0) {
+                    int idElim = Integer.parseInt(this.jTabDeporte.getValueAt(idx - 1, 0) + "");
+                    cnx.eliminarDeporte(idElim);
+                }
+                break;
 
-        if (this.modoActual.equals("CREAR")) {
-            String nombre = this.jTFNombreDeporte.getText();
-            String tipo = this.jCBTipoDeporte.getSelectedItem() + "";
-            String desc = this.jTFDescDeporte.getText();
-
-            if (nombre.equals("") || desc.equals("")) {
-                JOptionPane.showMessageDialog(this, "Llena todos los campos antes de crear.");
+            default:
+                JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar");
                 return;
-            }
+        }
 
-            oCnx.insertarDeporte(nombre, tipo, desc);
-            limpiarCampos();
-            actualizarVista();
+        this.cnx.mostrarDeportes(this.jTabDeporte);
+        this.cnx.llenarComboDeportes(this.jCBIdDeporte);
 
-        } else if (this.modoActual.equals("ACTUALIZAR")) {
-            int idx = this.jCBIdDeporte.getSelectedIndex();
-            if (idx <= 0) {
-                JOptionPane.showMessageDialog(this, "Selecciona un ID de deporte en el ComboBox.");
-                return;
-            }
-            oCnx.mostrarDeportes(this.jTabDeporte);
+    }//GEN-LAST:event_jButOpcionesActionPerformed
+
+    private void jMenItActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItActualizarActionPerformed
+        //si el usuario selecciona la opcion "Actualizar" del menú se le asigna ese valor a opc
+        //y cambia el texto del boton, ademas de que oculta el boton aleatorios porque ya no se necesita
+        opc = "actualizar";
+        this.jButOpciones.setVisible(true);
+        this.jButOpciones.setText("Guardar Cambios");
+        this.jButAleatorios.setVisible(true);
+        this.jButMostrarPorId.setVisible(false);
+        this.jLabIDeporte.setVisible(true);
+        this.jCBIdDeporte.setVisible(true);
+        this.jCBIdDeporte.setEnabled(true);
+
+    }//GEN-LAST:event_jMenItActualizarActionPerformed
+
+    private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
+        //si el usuario selecciona la opcion "Mostrar" del menú se le asigna ese valor a opc
+        //y cambia el texto del boton, ademas de que oculta el boton aleatorios porque ya no se necesita
+        opc = "mostrar";
+        this.jButOpciones.setVisible(true);
+        this.jButOpciones.setText("Mostrar Todos");
+        this.jButMostrarPorId.setVisible(true);
+        this.jButAleatorios.setVisible(false);
+        this.jLabIDeporte.setVisible(true);
+        this.jCBIdDeporte.setVisible(true);
+        this.jCBIdDeporte.setEnabled(true);
+
+    }//GEN-LAST:event_jMenItMostrarActionPerformed
+
+    private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
+        //si el usuario selecciona la opcion "Eliminar" del menú se le asigna ese valor a opc
+        //y cambia el texto del boton, ademas de que oculta el boton aleatorios porque ya no se necesita
+        opc = "eliminar";
+        this.jButOpciones.setVisible(true);
+        this.jButOpciones.setText("Eliminar");
+        this.jButAleatorios.setVisible(false);
+        this.jButMostrarPorId.setVisible(false);
+        this.jLabIDeporte.setVisible(true);
+        this.jCBIdDeporte.setVisible(true);
+        this.jCBIdDeporte.setEnabled(true);
+
+    }//GEN-LAST:event_jMenItEliminarActionPerformed
+
+    private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
+        //limpia los componentes donde el usuario ingresa los datos
+        this.jTFNombreDeporte.setText("");
+        this.jTFDescripcionDeporte.setText("");
+        this.jCBTipoDeporte.setSelectedIndex(0);
+    }//GEN-LAST:event_jButLimpiarActionPerformed
+
+    private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
+        /*creamos un arreglo de datos aleatorios con el objeto rnd, para que los datos tengan coherencia
+        * y no haya errores como Estados Unidos, MEX, Sudamerica, como los atributos son unicos, los verificamos
+        para que no haya paises repetidos
+         */
+
+        int f = this.jTabDeporte.getRowCount();
+        String[] registrados = new String[f];
+        for (int i = 0; i < f; i++) {
+            registrados[i] = this.jTabDeporte.getValueAt(i, 1) + "";
+        }
+
+        String[] datosDeporte = rnd.deporteAleatorio(registrados);
+        if (datosDeporte != null) {
+            this.jTFNombreDeporte.setText(datosDeporte[0]);
+            this.jCBTipoDeporte.setSelectedItem(datosDeporte[1]);
+            this.jTFDescripcionDeporte.setText(datosDeporte[2]);
+        }
+
+    }//GEN-LAST:event_jButAleatoriosActionPerformed
+
+    private void jButMostrarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButMostrarPorIdActionPerformed
+
+        int idx = this.jCBIdDeporte.getSelectedIndex();
+        if (idx > 0) {
+            this.cnx.mostrarDeportes(this.jTabDeporte);
             int id = Integer.parseInt(this.jTabDeporte.getValueAt(idx - 1, 0) + "");
-            String nombre = this.jTFNombreDeporte.getText();
-            String tipo = this.jCBTipoDeporte.getSelectedItem() + "";
-            String desc = this.jTFDescDeporte.getText();
-
-            if (nombre.equals("") || desc.equals("")) {
-                JOptionPane.showMessageDialog(this, "Los campos no pueden estar vacíos.");
-                return;
-            }
-
-            oCnx.modificarDeporte(id, nombre, tipo, desc);
-            actualizarVista();
-
-        } else if (this.modoActual.equals("ELIMINAR")) {
-            int idx = this.jCBIdDeporte.getSelectedIndex();
-            if (idx <= 0) {
-                JOptionPane.showMessageDialog(this, "Selecciona un ID de deporte en el ComboBox.");
-                return;
-            }
-            oCnx.mostrarDeportes(this.jTabDeporte);
-            int id = Integer.parseInt(this.jTabDeporte.getValueAt(idx - 1, 0) + "");
-            int confirm = JOptionPane.showConfirmDialog(this, "¿Seguro que deseas eliminar este deporte?", "Confirmar", JOptionPane.YES_NO_OPTION);
-            if (confirm == JOptionPane.YES_OPTION) {
-                oCnx.eliminarDeporte(id);
-                limpiarCampos();
-                actualizarVista();
-            }
-        }
-    }//GEN-LAST:event_jButAccionDeporteActionPerformed
-
-    private void jButAleatoriosDeporteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosDeporteActionPerformed
-
-        oCnx.mostrarDeportes(this.jTabDeporte);
-        int filas = this.jTabDeporte.getRowCount();
-        String[] existentes = new String[filas];
-        for (int i = 0; i < filas; i++) {
-            existentes[i] = this.jTabDeporte.getValueAt(i, 1) + "";
+//            this.cnx.mostrarDeporteUnico(this.jTabDeporte, id);
         }
 
-        String[] datos = rdm.deporteAleatorio(existentes);
-        if (datos == null) {
-            JOptionPane.showMessageDialog(this, "Ya se registraron todos los deportes disponibles.");
-            return;
-        }
-
-        this.jTFNombreDeporte.setText(datos[0]);
-        this.jCBTipoDeporte.setSelectedItem(datos[1]);
-        this.jTFDescDeporte.setText(datos[2]);
-    }//GEN-LAST:event_jButAleatoriosDeporteActionPerformed
+    }//GEN-LAST:event_jButMostrarPorIdActionPerformed
 
     private void jCBIdDeporteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdDeporteActionPerformed
         int idx = this.jCBIdDeporte.getSelectedIndex();
         if (idx > 0 && (idx - 1) < this.jTabDeporte.getRowCount()) {
             this.jTFNombreDeporte.setText(this.jTabDeporte.getValueAt(idx - 1, 1) + "");
             this.jCBTipoDeporte.setSelectedItem(this.jTabDeporte.getValueAt(idx - 1, 2) + "");
-            this.jTFDescDeporte.setText(this.jTabDeporte.getValueAt(idx - 1, 3) + "");
+            this.jTFDescripcionDeporte.setText(this.jTabDeporte.getValueAt(idx - 1, 3) + "");
         }
+
     }//GEN-LAST:event_jCBIdDeporteActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+        /**
+         * @param args the command line arguments
          */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+        public static void main(String args[]) {
+            /* Set the Nimbus look and feel */
+            //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+            /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+             */
+            try {
+                javax.swing.UIManager.setLookAndFeel(javax.swing.UIManager.getCrossPlatformLookAndFeelClassName());
+            } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+                logger.log(java.util.logging.Level.SEVERE, null, ex);
+            }//</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FormDeporte().setVisible(true));
-    }
+            /* Create and display the form */
+            java.awt.EventQueue.invokeLater(() -> new FormDeporte().setVisible(true));
+        }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButAccionDeporte;
-    private javax.swing.JButton jButAleatoriosDeporte;
-    private javax.swing.JButton jButLimpiarDeporte;
+    private javax.swing.JButton jButAleatorios;
+    private javax.swing.JButton jButLimpiar;
+    private javax.swing.JButton jButMostrarPorId;
+    private javax.swing.JButton jButOpciones;
     private javax.swing.JComboBox<String> jCBIdDeporte;
     private javax.swing.JComboBox<String> jCBTipoDeporte;
-    private javax.swing.JLabel jLabIdDeporte;
-    private javax.swing.JLabel jLabTituloDeporte;
+    private javax.swing.JLabel jLabDescDeporte;
+    private javax.swing.JLabel jLabIDeporte;
+    private javax.swing.JLabel jLabNombreDeporte;
+    private javax.swing.JLabel jLabTipoDeporte;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JMenuItem jMIActualizar;
-    private javax.swing.JMenuItem jMICrear;
-    private javax.swing.JMenuItem jMIEliminar;
-    private javax.swing.JMenuItem jMIRegresar;
-    private javax.swing.JMenuItem jMISalir;
-    private javax.swing.JMenuItem jMIVisualizar;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JMenuItem jMenItActualizar;
+    private javax.swing.JMenuItem jMenItCrear;
+    private javax.swing.JMenuItem jMenItEliminar;
+    private javax.swing.JMenuItem jMenItMostrar;
+    private javax.swing.JMenuItem jMenItRegresar;
+    private javax.swing.JMenuItem jMenItSalir;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenuBar jMenuBar1;
-    private javax.swing.JPanel jPanelDeporte;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextField jTFDescDeporte;
+    private javax.swing.JTextField jTFDescripcionDeporte;
     private javax.swing.JTextField jTFNombreDeporte;
     private javax.swing.JTable jTabDeporte;
     // End of variables declaration//GEN-END:variables
