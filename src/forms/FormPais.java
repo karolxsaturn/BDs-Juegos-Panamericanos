@@ -35,7 +35,19 @@ public class FormPais extends javax.swing.JFrame {
         initComponents();
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
-        this.jLabel4.setVisible(false);
+
+        //llenar jCBNombrePais con los 37 paises de Aleatorios
+        this.jCBNombrePais.removeAllItems();
+        this.jCBNombrePais.addItem("Seleccione un país");
+        for (int i = 0; i < rnd.paises.length; i++) {
+            this.jCBNombrePais.addItem(rnd.paises[i][0]);
+        }
+
+        //bloquea abreviatura y subregión porque se llenan solas al elegir pais
+        this.jTFAbreviatura.setEditable(false);
+        this.jCBSubregion.setEnabled(false);
+
+        this.jLabelSeleccionar.setVisible(false);
         this.jCBIdPais.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
@@ -56,7 +68,6 @@ public class FormPais extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        jTFNombrePais = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
         jTFAbreviatura = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
@@ -64,9 +75,10 @@ public class FormPais extends javax.swing.JFrame {
         jButAleatorios = new javax.swing.JButton();
         jButOpciones = new javax.swing.JButton();
         jButLimpiar = new javax.swing.JButton();
-        jLabel4 = new javax.swing.JLabel();
+        jLabelSeleccionar = new javax.swing.JLabel();
         jCBIdPais = new javax.swing.JComboBox<>();
         jButMostrarPorId = new javax.swing.JButton();
+        jCBNombrePais = new javax.swing.JComboBox<>();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMenItRegresar = new javax.swing.JMenuItem();
@@ -84,7 +96,6 @@ public class FormPais extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
         jTablePais.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jTablePais.setForeground(new java.awt.Color(0, 0, 0));
         jTablePais.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -115,27 +126,20 @@ public class FormPais extends javax.swing.JFrame {
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("País");
 
         jLabel2.setFont(new java.awt.Font("Comic Sans MS", 0, 24)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Seleccione un apartado del menú Opciones para comenzar.");
 
         jLabel3.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(0, 0, 0));
         jLabel3.setText("Nombre del Pais: ");
 
-        jTFNombrePais.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-
         jLabel5.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
         jLabel5.setText("Abreviatura del País:");
 
         jTFAbreviatura.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
         jLabel6.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(0, 0, 0));
         jLabel6.setText("Subregión:");
 
         jCBSubregion.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
@@ -153,9 +157,8 @@ public class FormPais extends javax.swing.JFrame {
         jButLimpiar.setText("Limpiar");
         jButLimpiar.addActionListener(this::jButLimpiarActionPerformed);
 
-        jLabel4.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel4.setText("Seleccione un Pais: ");
+        jLabelSeleccionar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabelSeleccionar.setText("Seleccione un Pais: ");
 
         jCBIdPais.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jCBIdPais.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
@@ -164,6 +167,10 @@ public class FormPais extends javax.swing.JFrame {
         jButMostrarPorId.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jButMostrarPorId.setText("Mostrar por ID");
         jButMostrarPorId.addActionListener(this::jButMostrarPorIdActionPerformed);
+
+        jCBNombrePais.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jCBNombrePais.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
+        jCBNombrePais.addActionListener(this::jCBNombrePaisActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -197,9 +204,9 @@ public class FormPais extends javax.swing.JFrame {
                                                     .addComponent(jLabel5))
                                                 .addGap(21, 21, 21)
                                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                                    .addComponent(jTFNombrePais)
                                                     .addComponent(jTFAbreviatura)
-                                                    .addComponent(jCBIdPais, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
+                                                    .addComponent(jCBIdPais, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                                    .addComponent(jCBNombrePais, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
                                     .addGroup(jPanel1Layout.createSequentialGroup()
                                         .addGap(14, 14, 14)
                                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -213,7 +220,7 @@ public class FormPais extends javax.swing.JFrame {
                                 .addGap(28, 28, 28))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addContainerGap()
-                                .addComponent(jLabel4)
+                                .addComponent(jLabelSeleccionar)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 819, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
@@ -232,12 +239,12 @@ public class FormPais extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(33, 33, 33)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel4)
+                            .addComponent(jLabelSeleccionar)
                             .addComponent(jCBIdPais, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel3)
-                            .addComponent(jTFNombrePais, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jCBNombrePais, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel5)
@@ -261,13 +268,11 @@ public class FormPais extends javax.swing.JFrame {
         jMenuBar1.setToolTipText("");
 
         jMenu1.setBackground(new java.awt.Color(181, 199, 223));
-        jMenu1.setForeground(new java.awt.Color(0, 0, 0));
         jMenu1.setText("Menú");
         jMenu1.setFont(new java.awt.Font("Comic Sans MS", 0, 18)); // NOI18N
 
         jMenItRegresar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItRegresar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItRegresar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItRegresar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/menu.png"))); // NOI18N
         jMenItRegresar.setText("Regresar al menú");
         jMenItRegresar.addActionListener(this::jMenItRegresarActionPerformed);
@@ -275,7 +280,6 @@ public class FormPais extends javax.swing.JFrame {
 
         jMenItSalir.setBackground(new java.awt.Color(204, 204, 255));
         jMenItSalir.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItSalir.setForeground(new java.awt.Color(0, 0, 0));
         jMenItSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/salir.png"))); // NOI18N
         jMenItSalir.setText("Salir del programa");
         jMenItSalir.addActionListener(this::jMenItSalirActionPerformed);
@@ -284,13 +288,11 @@ public class FormPais extends javax.swing.JFrame {
         jMenuBar1.add(jMenu1);
 
         jMenu2.setBackground(new java.awt.Color(181, 199, 223));
-        jMenu2.setForeground(new java.awt.Color(0, 0, 0));
         jMenu2.setText("Opciones");
         jMenu2.setFont(new java.awt.Font("Comic Sans MS", 0, 18)); // NOI18N
 
         jMenItCrear.setBackground(new java.awt.Color(204, 204, 255));
         jMenItCrear.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItCrear.setForeground(new java.awt.Color(0, 0, 0));
         jMenItCrear.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/usuario.png"))); // NOI18N
         jMenItCrear.setText("Crear");
         jMenItCrear.addActionListener(this::jMenItCrearActionPerformed);
@@ -298,7 +300,6 @@ public class FormPais extends javax.swing.JFrame {
 
         jMenItActualizar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItActualizar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItActualizar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/actualizar.png"))); // NOI18N
         jMenItActualizar.setText("Actualizar");
         jMenItActualizar.addActionListener(this::jMenItActualizarActionPerformed);
@@ -306,7 +307,6 @@ public class FormPais extends javax.swing.JFrame {
 
         jMenItMostrar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItMostrar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItMostrar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItMostrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/visualizar.png"))); // NOI18N
         jMenItMostrar.setText("Mostrar");
         jMenItMostrar.addActionListener(this::jMenItMostrarActionPerformed);
@@ -314,7 +314,6 @@ public class FormPais extends javax.swing.JFrame {
 
         jMenItEliminar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItEliminar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItEliminar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/eliminar.png"))); // NOI18N
         jMenItEliminar.setText("Eliminar");
         jMenItEliminar.addActionListener(this::jMenItEliminarActionPerformed);
@@ -345,13 +344,13 @@ public class FormPais extends javax.swing.JFrame {
         opc = "crear";
         this.jButOpciones.setVisible(true);
         this.jButAleatorios.setVisible(true);
-        this.jLabel4.setVisible(false);
+        this.jLabelSeleccionar.setVisible(false);
         this.jCBIdPais.setVisible(false);
         this.jButOpciones.setText("Crear");
         this.jButMostrarPorId.setVisible(false);
-        this.jTFNombrePais.setEditable(true);
-        this.jTFAbreviatura.setEditable(true);
-        this.jCBSubregion.setEnabled(true);
+        this.jCBNombrePais.setEnabled(true);
+        this.jTFAbreviatura.setEditable(false);
+        this.jCBSubregion.setEnabled(false);
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
     private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
@@ -371,21 +370,30 @@ public class FormPais extends javax.swing.JFrame {
         try {
             switch (opc) {
                 case "crear":
-                    cnx.insertarPais(this.jTFNombrePais.getText(), this.jTFAbreviatura.getText(), this.jCBSubregion.getSelectedItem() + "");
+                    if (this.jCBNombrePais.getSelectedIndex() <= 0) {
+                        JOptionPane.showMessageDialog(this, "Seleccione un país.");
+                        return;
+                    }
+                    cnx.insertarPais(this.jCBNombrePais.getSelectedItem() + "", this.jTFAbreviatura.getText(), this.jCBSubregion.getSelectedItem() + "");
                     cnx.cargarIdsPaises(jCBIdPais);
+                    cnx.mostrarPaises(jTablePais);
                     break;
+
                 case "actualizar":
                     if (this.idSeleccionado() == -1) {
                         JOptionPane.showMessageDialog(this, "Seleccione un país.");
                         return;
                     }
-                    cnx.actualizarPais(Integer.parseInt(this.jCBIdPais.getSelectedItem() + ""), this.jTFNombrePais.getText(), this.jTFAbreviatura.getText(), this.jCBSubregion.getSelectedItem() + "");
+                    cnx.actualizarPais(Integer.parseInt(this.jCBIdPais.getSelectedItem() + ""), this.jCBNombrePais.getSelectedItem() + "", this.jTFAbreviatura.getText(), this.jCBSubregion.getSelectedItem() + "");
                     cnx.cargarIdsPaises(jCBIdPais);
+                    cnx.mostrarPaises(jTablePais);
                     break;
+
                 case "mostrar":
                     cnx.mostrarPaises(jTablePais);
                     cnx.cargarIdsPaises(jCBIdPais);
                     break;
+
                 case "eliminar":
                     int f = this.jTablePais.getSelectedRow();
                     if (f == -1) {
@@ -398,6 +406,7 @@ public class FormPais extends javax.swing.JFrame {
                     }
                     cnx.cargarIdsPaises(jCBIdPais);
                     break;
+
                 default:
                     JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
                     return;
@@ -416,8 +425,9 @@ public class FormPais extends javax.swing.JFrame {
         this.jCBIdPais.setEnabled(true);
         cnx.cargarIdsPaises(this.jCBIdPais);
         this.jButAleatorios.setVisible(false);
-        this.jLabel4.setVisible(true);
+        this.jLabelSeleccionar.setVisible(true);
         this.jCBIdPais.setVisible(true);
+        this.jCBSubregion.setEnabled(false);
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
@@ -428,10 +438,10 @@ public class FormPais extends javax.swing.JFrame {
         this.jButOpciones.setText("Mostrar Todos");
         this.jButMostrarPorId.setVisible(true);
         this.jButAleatorios.setVisible(false);
-        this.jLabel4.setVisible(true);
+        this.jLabelSeleccionar.setVisible(true);
         this.jCBIdPais.setVisible(true);
         cnx.cargarIdsPaises(jCBIdPais);
-        this.jTFNombrePais.setEditable(false);
+        this.jCBNombrePais.setEnabled(false);
         this.jTFAbreviatura.setEditable(false);
         this.jCBSubregion.setEnabled(false);
     }//GEN-LAST:event_jMenItMostrarActionPerformed
@@ -445,9 +455,9 @@ public class FormPais extends javax.swing.JFrame {
         this.jCBIdPais.setEnabled(true);
         cnx.cargarIdsPaises(jCBIdPais);
         this.jButAleatorios.setVisible(false);
-        this.jLabel4.setVisible(true);
+        this.jLabelSeleccionar.setVisible(true);
         this.jCBIdPais.setVisible(true);
-        this.jTFNombrePais.setEditable(false);
+        this.jCBNombrePais.setEnabled(false);
         this.jTFAbreviatura.setEditable(false);
         this.jCBSubregion.setEnabled(false);
         this.jButMostrarPorId.setVisible(false);
@@ -455,16 +465,25 @@ public class FormPais extends javax.swing.JFrame {
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
         //limpia los componentes donde el usuario ingresa los datos
-        this.jTFNombrePais.setText("");
+        this.jCBNombrePais.setSelectedIndex(0);
         this.jTFAbreviatura.setText("");
         this.jCBSubregion.setSelectedIndex(0);
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
-        String[] datosPais = rnd.paisAleatorio();
-        this.jTFNombrePais.setText(datosPais[0]);
-        this.jTFAbreviatura.setText(datosPais[1]);
-        this.jCBSubregion.setSelectedItem(datosPais[2]);
+
+        int f = this.jTablePais.getRowCount();
+        String[] registrados = new String[f];
+        for (int i = 0; i < f; i++) {
+            registrados[i] = this.jTablePais.getValueAt(i, 1) + "";
+        }
+
+        String[] datosPais = rnd.paisAleatorio(registrados);
+        if (datosPais != null) {
+            //se llena abreviatura y subregión solo
+            this.jCBNombrePais.setSelectedItem(datosPais[0]);
+        }
+
     }//GEN-LAST:event_jButAleatoriosActionPerformed
 
     private void jButMostrarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButMostrarPorIdActionPerformed
@@ -486,7 +505,7 @@ public class FormPais extends javax.swing.JFrame {
         //limpia los campos de texto 
         int id = idSeleccionado();
         if (id == -1) {
-            this.jTFNombrePais.setText("");
+            this.jCBNombrePais.setSelectedIndex(0);
             this.jTFAbreviatura.setText("");
             this.jCBSubregion.setSelectedIndex(0);
             return;
@@ -495,12 +514,25 @@ public class FormPais extends javax.swing.JFrame {
         //llena los campos de texto
         String[] p = cnx.obtenerPais(id);
         if (p != null) {
-            this.jTFNombrePais.setText(p[0]);
+            this.jCBNombrePais.setSelectedItem(p[0]);
             this.jTFAbreviatura.setText(p[1]);
             this.jCBSubregion.setSelectedItem(p[2]);
         }
 
     }//GEN-LAST:event_jCBIdPaisActionPerformed
+
+    private void jCBNombrePaisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBNombrePaisActionPerformed
+        //llena abreviatura y subregión solas
+        int idx = this.jCBNombrePais.getSelectedIndex();
+        if (idx > 0) {
+            this.jTFAbreviatura.setText(rnd.paises[idx - 1][1]);
+            this.jCBSubregion.setSelectedItem(rnd.paises[idx - 1][2]);
+        } else {
+            this.jTFAbreviatura.setText("");
+            this.jCBSubregion.setSelectedIndex(0);
+        }
+
+    }//GEN-LAST:event_jCBNombrePaisActionPerformed
     // obtiene el id de una entidad desde el combo box para poder hacer validaciones
     // para saber si seleccionó algo y si no salta un mensaje de que seleccione
     private int idSeleccionado() {
@@ -535,13 +567,14 @@ public class FormPais extends javax.swing.JFrame {
     private javax.swing.JButton jButMostrarPorId;
     private javax.swing.JButton jButOpciones;
     private javax.swing.JComboBox<String> jCBIdPais;
+    private javax.swing.JComboBox<String> jCBNombrePais;
     private javax.swing.JComboBox<String> jCBSubregion;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabelSeleccionar;
     private javax.swing.JMenuItem jMenItActualizar;
     private javax.swing.JMenuItem jMenItCrear;
     private javax.swing.JMenuItem jMenItEliminar;
@@ -554,7 +587,6 @@ public class FormPais extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTFAbreviatura;
-    private javax.swing.JTextField jTFNombrePais;
     private javax.swing.JTable jTablePais;
     // End of variables declaration//GEN-END:variables
 }

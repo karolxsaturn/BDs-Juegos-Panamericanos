@@ -27,7 +27,7 @@ public class Aleatorios {
     public final String[] fases = {"eliminatoria", "semifinal", "final"};
     public final String[] medallas = {"oro", "plata", "bronce"};
 
-    private final String[][] paises = {
+    public final String[][] paises = {
         {"Antigua y Barbuda", "ATG", "Caribe", "antiguano"},
         {"Argentina", "ARG", "Sudamérica", "argentino"},
         {"Aruba", "ABW", "Caribe", "arubeño"},
