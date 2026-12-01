@@ -391,9 +391,7 @@ public class FormPais extends javax.swing.JFrame {
                     }
                     cnx.insertarPais(this.jCBNombrePais.getSelectedItem() + "", this.jTFAbreviatura.getText(), this.jTFSubregion.getText());
                     cnx.cargarIdsPaises(jCBIdPais);
-                    cnx.mostrarPaises(jTablePais);
                     break;
-
                 case "actualizar":
                     if (this.idSeleccionado() == -1) {
                         JOptionPane.showMessageDialog(this, "Seleccione un país.");
@@ -401,9 +399,7 @@ public class FormPais extends javax.swing.JFrame {
                     }
                     cnx.actualizarPais(Integer.parseInt(this.jCBIdPais.getSelectedItem() + ""), this.jCBNombrePais.getSelectedItem() + "", this.jTFAbreviatura.getText(), this.jTFSubregion.getText());
                     cnx.cargarIdsPaises(jCBIdPais);
-                    cnx.mostrarPaises(jTablePais);
                     break;
-
                 case "mostrar":
                     cnx.mostrarPaises(jTablePais);
                     cnx.cargarIdsPaises(jCBIdPais);

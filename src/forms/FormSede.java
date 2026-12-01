@@ -451,7 +451,7 @@ public class FormSede extends javax.swing.JFrame {
                     break;
                 case "mostrar":
                     cnx.mostrarSede(jTableSedes);
-                    //cnx.cargarIdsPaises(jCBIdPais);
+                    //cnx.cargarIdsSedes();
                     break;
                 case "eliminar":
 //                    int f = this.jTablePais.getSelectedRow();

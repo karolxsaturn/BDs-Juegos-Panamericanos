@@ -187,8 +187,6 @@ public class Conexion {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-            combo.removeAllItems();
-            combo.addItem("Seleccione aquí");
             while (rs.next()) {
                 combo.addItem(rs.getInt("idPais") + "");
             }
@@ -232,8 +230,6 @@ public class Conexion {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-            combo.removeAllItems();
-            //combo.addItem("Seleccione aquí");
             while (rs.next()) {
                 combo.addItem(rs.getString("nombre"));
             }
@@ -443,6 +439,30 @@ public class Conexion {
             desconectar();
         }
     }
+    
+    //metodo para mostrar una sede por su id
+    public void mostrarSedePorId(JTable tabla, int idSede) {
+    DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+    modelo.setRowCount(0);
+    String sql = "select idSede, presupuesto, nombSede, concat_ws(' ', primNom, nullif(segNom, ''), primApe, nullif(segApe, '')) as responsable from sede where idSede = ?";
+    try {
+        conectar();
+        PreparedStatement ps = conexion.prepareStatement(sql);
+        ps.setInt(1, idSede);
+        ResultSet rs = ps.executeQuery();
+        if (rs.next()) {
+            modelo.addRow(new Object[]{rs.getInt("idSede"), rs.getDouble("presupuesto"),rs.getString("nombSede"),rs.getString("responsable")});
+        } else {
+            JOptionPane.showMessageDialog(null, "No existe una sede con ese ID.");
+        }
+        rs.close();
+        ps.close();
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(null, "Error al buscar la sede: " + ex.getMessage());
+    } finally {
+        desconectar();
+    }
+}
 
     //metodo para crear persona
     public void insertarPersona(String primNom, String segNom, String primApe, String segApe, String fechaNac, String sexo, int idPais, String nacionalidad) {
@@ -600,8 +620,6 @@ public class Conexion {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-            combo.removeAllItems();
-            //combo.addItem("Seleccione aquí");
             while (rs.next()) {
                 combo.addItem(rs.getInt("idPersona") + "");
             }
