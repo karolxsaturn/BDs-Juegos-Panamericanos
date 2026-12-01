@@ -18,12 +18,10 @@ public class FormMenu extends javax.swing.JFrame {
     /**
      * Creates new form FormMenu
      */
-    
-
     public FormMenu() {
         initComponents();
-        
-        }
+
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -134,35 +132,44 @@ public class FormMenu extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButAbrirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAbrirActionPerformed
-        try{
+        try {
             //toma el dato que seleccionó el ususario en el combo box
-            String opc = (String)this.jCBMenu.getSelectedItem();
-            
+            String opc = (String) this.jCBMenu.getSelectedItem();
+
             //evalua cual fue la opcion del usuario para abrir su respectivo formulario
             //si no seleccionó nada y lo dejo en la opcion de ejemplo, le pide que seleccione una
-            switch (opc){
+            switch (opc) {
                 case "País":
                     FormPais frmPis = new FormPais();
                     frmPis.setVisible(true);
                     this.jCBMenu.setSelectedIndex(0);
                     break;
+                    
                 case "Deporte":
                     FormDeporte frmDep = new FormDeporte();
                     frmDep.setVisible(true);
                     this.jCBMenu.setSelectedIndex(0);
                     break;
+                    
                 case "Sede":
                     FormSede frmSed = new FormSede();
                     frmSed.setVisible(true);
                     this.jCBMenu.setSelectedIndex(0);
                     break;
+
+                case "Persona":
+                    FormPersona frmPer = new FormPersona();
+                    frmPer.setVisible(true);
+                    this.jCBMenu.setSelectedIndex(0);
+                    break;
+
                 default:
-                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar." );
+                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
                     return;
             }
             // si algo llega a fallar salta la excepcion
-        }catch(Exception ex){
-            JOptionPane.showMessageDialog(rootPane, "Algo salio mal, vuelva a intentarlo más tarde"+ex.getMessage());
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(rootPane, "Algo salio mal, vuelva a intentarlo más tarde" + ex.getMessage());
         }
     }//GEN-LAST:event_jButAbrirActionPerformed
 
