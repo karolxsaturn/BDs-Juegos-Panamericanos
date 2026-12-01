@@ -224,6 +224,48 @@ public class Conexion {
         }
         return datos;
     }
+    
+    
+    public void cargarPaisesConNombre(JComboBox<String> combo) {
+        String sql = "SELECT nombre FROM pais ORDER BY idPais";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+            combo.removeAllItems();
+            //combo.addItem("Seleccione aquí");
+            while (rs.next()) {
+                combo.addItem(rs.getString("nombre"));
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar los países: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public int obtenerIdPaisPorNombre(String nombrePais) {
+        String sql = "SELECT idPais FROM pais WHERE nombre = ?";
+        int id = -1;
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setString(1, nombrePais);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                id = rs.getInt("idPais");
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al buscar el país: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+        return id;
+    }
 
     //metodo para mostrar un deporte
     public void insertarDeporte(String nombre, String tipo, String descripcion) {
@@ -308,6 +350,7 @@ public class Conexion {
         }
     }
 
+    //metodo para mostrar un deporte por su id
     public void mostrarDeporteUnico(JTable tabla, int idDeporte) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
@@ -384,29 +427,24 @@ public class Conexion {
     public void mostrarSede(JTable tabla) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "select idSede, nombSede, concat(primNom, segNom, primApe, segApe) from sede order by idSede";
-
+        String sql = "select idSede, presupuesto, nombSede,concat_ws(' ', primNom, nullif(segNom, ''), primApe, nullif(segApe, '')) as responsable from sede order by idSede";
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-
             while (rs.next()) {
-                modelo.addRow(new Object[]{rs.getInt("idSede"), rs.getString("nombSede"),
-                    rs.getString("concat(primNom, segNom, primApe, segApe)")});
+                modelo.addRow(new Object[]{rs.getInt("idSede"), rs.getString("nombSede"), rs.getDouble("presupuesto"),rs.getString("responsable")});
             }
             rs.close();
             ps.close();
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Error al mostrar los países: " + ex.getMessage());
+            JOptionPane.showMessageDialog(null, "Error al mostrar las sedes: " + ex.getMessage());
         } finally {
             desconectar();
         }
     }
 
-    //------------------------------------
-    //PERSONA
-    //-----------------------------------
+    //metodo para crear persona
     public void insertarPersona(String primNom, String segNom, String primApe, String segApe, String fechaNac, String sexo, int idPais, String nacionalidad) {
         String sql = "INSERT INTO persona (primNom, segNom, primApe, segApe, fechaNac, sexo, idPais, nacionalidad) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         try {
@@ -438,6 +476,7 @@ public class Conexion {
         }
     }
 
+    //metodo para actualizar persona
     public void actualizarPersona(int idPersona, String primNom, String segNom, String primApe, String segApe, String fechaNac, String sexo, int idPais, String nacionalidad) {
         String sql = "UPDATE persona SET primNom=?, segNom=?, primApe=?, segApe=?, fechaNac=?, sexo=?, idPais=?, nacionalidad=? WHERE idPersona=?";
         try {
@@ -469,7 +508,8 @@ public class Conexion {
             desconectar();
         }
     }
-
+    
+    //metodo para eliminar persona
     public void eliminarPersona(int idPersona) {
         String sql = "DELETE FROM persona WHERE idPersona=?";
         try {
@@ -486,6 +526,7 @@ public class Conexion {
         }
     }
 
+    //metodo para mostrar personas
     public void mostrarPersonas(JTable tabla) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
@@ -518,6 +559,7 @@ public class Conexion {
         }
     }
 
+    //metodo para mostrar 1 persona por su id
     public void mostrarPersonaPorId(JTable tabla, int idPersona) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
@@ -551,6 +593,7 @@ public class Conexion {
         }
     }
 
+    //pasa los id's de las personas
     public void cargarIdsPersonas(JComboBox<String> combo) {
         String sql = "SELECT idPersona FROM persona ORDER BY idPersona";
         try {
@@ -558,7 +601,7 @@ public class Conexion {
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
             combo.removeAllItems();
-            combo.addItem("Seleccione aquí");
+            //combo.addItem("Seleccione aquí");
             while (rs.next()) {
                 combo.addItem(rs.getInt("idPersona") + "");
             }
@@ -570,48 +613,6 @@ public class Conexion {
             desconectar();
         }
     }
-
-    public void cargarPaisesConNombre(JComboBox<String> combo) {
-        String sql = "SELECT nombre FROM pais ORDER BY idPais";
-        try {
-            conectar();
-            PreparedStatement ps = conexion.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();
-            combo.removeAllItems();
-            combo.addItem("Seleccione aquí");
-            while (rs.next()) {
-                combo.addItem(rs.getString("nombre"));
-            }
-            rs.close();
-            ps.close();
-        } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Error al cargar los países: " + ex.getMessage());
-        } finally {
-            desconectar();
-        }
-    }
-    
-    public int obtenerIdPaisPorNombre(String nombrePais) {
-        String sql = "SELECT idPais FROM pais WHERE nombre = ?";
-        int id = -1;
-        try {
-            conectar();
-            PreparedStatement ps = conexion.prepareStatement(sql);
-            ps.setString(1, nombrePais);
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) {
-                id = rs.getInt("idPais");
-            }
-            rs.close();
-            ps.close();
-        } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Error al buscar el país: " + ex.getMessage());
-        } finally {
-            desconectar();
-        }
-        return id;
-    }
-
     public String[] obtenerPersona(int idPersona) {
         String sql = "SELECT primNom, segNom, primApe, segApe, fechaNac, sexo, idPais, nacionalidad FROM persona WHERE idPersona = ?";
         String[] datos = null;
@@ -649,7 +650,5 @@ public class Conexion {
         }
         return datos;
     }
-
-    
 
 }

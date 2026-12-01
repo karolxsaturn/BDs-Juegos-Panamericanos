@@ -98,7 +98,7 @@ public class FormSede extends javax.swing.JFrame {
 
             },
             new String [] {
-                "ID", "Nombre de la Sede", "Responsable", "Presupuesto"
+                "ID", "Nombre de la Sede", "Presupuesto", "Responsable"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -114,12 +114,12 @@ public class FormSede extends javax.swing.JFrame {
         if (jTableSedes.getColumnModel().getColumnCount() > 0) {
             jTableSedes.getColumnModel().getColumn(0).setMinWidth(100);
             jTableSedes.getColumnModel().getColumn(0).setMaxWidth(100);
-            jTableSedes.getColumnModel().getColumn(1).setMinWidth(180);
-            jTableSedes.getColumnModel().getColumn(1).setMaxWidth(180);
-            jTableSedes.getColumnModel().getColumn(2).setMinWidth(280);
-            jTableSedes.getColumnModel().getColumn(2).setMaxWidth(280);
-            jTableSedes.getColumnModel().getColumn(3).setMinWidth(260);
-            jTableSedes.getColumnModel().getColumn(3).setMaxWidth(260);
+            jTableSedes.getColumnModel().getColumn(1).setMinWidth(260);
+            jTableSedes.getColumnModel().getColumn(1).setMaxWidth(260);
+            jTableSedes.getColumnModel().getColumn(2).setMinWidth(180);
+            jTableSedes.getColumnModel().getColumn(2).setMaxWidth(180);
+            jTableSedes.getColumnModel().getColumn(3).setMinWidth(280);
+            jTableSedes.getColumnModel().getColumn(3).setMaxWidth(280);
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
