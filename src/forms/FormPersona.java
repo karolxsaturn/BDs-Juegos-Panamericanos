@@ -10,7 +10,7 @@ import javax.swing.JOptionPane;
 
 /**
  *
- * @author Karol
+ * @author Andre
  */
 public class FormPersona extends javax.swing.JFrame {
 
@@ -35,7 +35,7 @@ public class FormPersona extends javax.swing.JFrame {
         initComponents();
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
-        this.jLabel11.setVisible(false);
+        this.jLabIdPersona.setVisible(false);
         this.jCBIdPersona.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
@@ -73,7 +73,7 @@ public class FormPersona extends javax.swing.JFrame {
         jTFNacionalidad = new javax.swing.JTextField();
         jCBIdPersona = new javax.swing.JComboBox<>();
         jButMostrarPorId = new javax.swing.JButton();
-        jLabel11 = new javax.swing.JLabel();
+        jLabIdPersona = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
         jCBIdPais = new javax.swing.JComboBox<>();
         jLabel13 = new javax.swing.JLabel();
@@ -180,8 +180,8 @@ public class FormPersona extends javax.swing.JFrame {
         jButMostrarPorId.setText("Mostrar por ID");
         jButMostrarPorId.addActionListener(this::jButMostrarPorIdActionPerformed);
 
-        jLabel11.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel11.setText("ID Persona:");
+        jLabIdPersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabIdPersona.setText("ID Persona:");
 
         jLabel12.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabel12.setText("ID Pais:");
@@ -238,7 +238,7 @@ public class FormPersona extends javax.swing.JFrame {
                                             .addComponent(jLabel7)))
                                     .addGroup(jPanel1Layout.createSequentialGroup()
                                         .addContainerGap()
-                                        .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                        .addComponent(jLabIdPersona, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)))
                                 .addGap(21, 21, 21)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jTFNombrePersona)
@@ -292,7 +292,7 @@ public class FormPersona extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(10, 10, 10)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel11)
+                            .addComponent(jLabIdPersona)
                             .addComponent(jCBIdPersona, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -417,7 +417,7 @@ public class FormPersona extends javax.swing.JFrame {
         opc = "crear";
         this.jButOpciones.setText("Crear");
         this.jButAleatorios.setVisible(true);
-        this.jLabel11.setVisible(false);
+        this.jLabIdPersona.setVisible(false);
         this.jCBIdPersona.setVisible(false);
         this.jButOpciones.setVisible(true);
         this.jButMostrarPorId.setVisible(false);
@@ -492,7 +492,7 @@ public class FormPersona extends javax.swing.JFrame {
         this.jCBIdPersona.setVisible(true);
         this.jCBIdPersona.setEnabled(true);
         //cnx.cargarIdsSedes(this.jCBIdSede);
-        this.jLabel11.setVisible(true);
+        this.jLabIdPersona.setVisible(true);
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
@@ -503,7 +503,7 @@ public class FormPersona extends javax.swing.JFrame {
         this.jButOpciones.setVisible(true);
         this.jButMostrarPorId.setVisible(true);
         this.jButAleatorios.setVisible(false);
-        this.jLabel11.setVisible(true);
+        this.jLabIdPersona.setVisible(true);
         this.jCBIdPersona.setVisible(true);
         //cnx.cargarIdsSedes(this.jCBIdSede);
         this.jTFNombrePersona.setEditable(false);
@@ -521,7 +521,7 @@ public class FormPersona extends javax.swing.JFrame {
         this.jButOpciones.setText("Eliminar");
         this.jButOpciones.setVisible(true);
         this.jButAleatorios.setVisible(false);
-        this.jLabel11.setVisible(true);
+        this.jLabIdPersona.setVisible(true);
         this.jCBIdPersona.setVisible(true);
         //cnx.cargarIdsSedes(this.jCBIdSede);
         this.jButMostrarPorId.setVisible(false);
@@ -624,8 +624,8 @@ public class FormPersona extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> jCBIdPais;
     private javax.swing.JComboBox<String> jCBIdPersona;
     private javax.swing.JComboBox<String> jCBSexo;
+    private javax.swing.JLabel jLabIdPersona;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel2;
