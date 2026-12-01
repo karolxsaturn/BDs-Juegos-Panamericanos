@@ -570,26 +570,47 @@ public class Conexion {
             desconectar();
         }
     }
-    
+
     public void cargarPaisesConNombre(JComboBox<String> combo) {
-    String sql = "SELECT idPais, nombre FROM pais ORDER BY idPais";
-    try {
-        conectar();
-        PreparedStatement ps = conexion.prepareStatement(sql);
-        ResultSet rs = ps.executeQuery();
-        combo.removeAllItems();
-        combo.addItem("Seleccione aquí");
-        while (rs.next()) {
-            combo.addItem(rs.getInt("idPais") + " - " + rs.getString("nombre"));
+        String sql = "SELECT nombre FROM pais ORDER BY idPais";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+            combo.removeAllItems();
+            combo.addItem("Seleccione aquí");
+            while (rs.next()) {
+                combo.addItem(rs.getString("nombre"));
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar los países: " + ex.getMessage());
+        } finally {
+            desconectar();
         }
-        rs.close();
-        ps.close();
-    } catch (SQLException ex) {
-        JOptionPane.showMessageDialog(null, "Error al cargar los países: " + ex.getMessage());
-    } finally {
-        desconectar();
     }
-}
+    
+    public int obtenerIdPaisPorNombre(String nombrePais) {
+        String sql = "SELECT idPais FROM pais WHERE nombre = ?";
+        int id = -1;
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setString(1, nombrePais);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                id = rs.getInt("idPais");
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al buscar el país: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+        return id;
+    }
 
     public String[] obtenerPersona(int idPersona) {
         String sql = "SELECT primNom, segNom, primApe, segApe, fechaNac, sexo, idPais, nacionalidad FROM persona WHERE idPersona = ?";
@@ -628,5 +649,7 @@ public class Conexion {
         }
         return datos;
     }
+
+    
 
 }
