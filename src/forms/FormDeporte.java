@@ -104,7 +104,7 @@ public class FormDeporte extends javax.swing.JFrame {
 
             },
             new String [] {
-                "ID", "Nombre Del Pais", "Abreviatura", "SubRegion"
+                "ID", "Nombre", "Tipo", "Descripcion"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -118,14 +118,17 @@ public class FormDeporte extends javax.swing.JFrame {
         jTabDeporte.setShowGrid(true);
         jScrollPane1.setViewportView(jTabDeporte);
         if (jTabDeporte.getColumnModel().getColumnCount() > 0) {
-            jTabDeporte.getColumnModel().getColumn(0).setMinWidth(100);
-            jTabDeporte.getColumnModel().getColumn(0).setMaxWidth(100);
-            jTabDeporte.getColumnModel().getColumn(1).setMinWidth(280);
-            jTabDeporte.getColumnModel().getColumn(1).setMaxWidth(280);
+            jTabDeporte.getColumnModel().getColumn(0).setMinWidth(45);
+            jTabDeporte.getColumnModel().getColumn(0).setPreferredWidth(45);
+            jTabDeporte.getColumnModel().getColumn(0).setMaxWidth(45);
+            jTabDeporte.getColumnModel().getColumn(1).setMinWidth(200);
+            jTabDeporte.getColumnModel().getColumn(1).setPreferredWidth(200);
+            jTabDeporte.getColumnModel().getColumn(1).setMaxWidth(200);
             jTabDeporte.getColumnModel().getColumn(2).setMinWidth(180);
             jTabDeporte.getColumnModel().getColumn(2).setMaxWidth(180);
-            jTabDeporte.getColumnModel().getColumn(3).setMinWidth(260);
-            jTabDeporte.getColumnModel().getColumn(3).setMaxWidth(260);
+            jTabDeporte.getColumnModel().getColumn(3).setMinWidth(392);
+            jTabDeporte.getColumnModel().getColumn(3).setPreferredWidth(392);
+            jTabDeporte.getColumnModel().getColumn(3).setMaxWidth(392);
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
