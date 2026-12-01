@@ -480,7 +480,7 @@ public class FormDeporte extends javax.swing.JFrame {
         if (idx > 0) {
             this.cnx.mostrarDeportes(this.jTabDeporte);
             int id = Integer.parseInt(this.jTabDeporte.getValueAt(idx - 1, 0) + "");
-//            this.cnx.mostrarDeporteUnico(this.jTabDeporte, id);
+            this.cnx.mostrarDeporteUnico(this.jTabDeporte, id);
         }
 
     }//GEN-LAST:event_jButMostrarPorIdActionPerformed

@@ -306,6 +306,33 @@ public class Conexion {
             desconectar();
         }
     }
+    
+    public void mostrarDeporteUnico(JTable tabla, int idDeporte) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "SELECT idDeporte, nombre, tipo, descripcion FROM deporte WHERE idDeporte=?";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idDeporte);
+            ResultSet rs = ps.executeQuery();
+            Object[] arr = new Object[4];
+            while (rs.next()) {
+                arr[0] = rs.getInt("idDeporte");
+                arr[1] = rs.getString("nombre");
+                arr[2] = rs.getString("tipo");
+                arr[3] = rs.getString("descripcion");
+                modelo.addRow(arr);
+            }
+            rs.close();
+            ps.close();
+            tabla.setModel(modelo);
+        } catch (SQLException e) {
+            System.out.println("Error al buscar deporte: " + e.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
 
     //llenar el comobobox de deporte
     public void llenarComboDeportes(JComboBox<String> combo) {
