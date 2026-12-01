@@ -44,8 +44,6 @@ public class FormPersona extends javax.swing.JFrame {
 
         //cargar combo de paises con nombre y sexos al iniciar
         cnx.cargarPaisesConNombre(this.jCBIdPais);
-        this.jCBSexo.removeAllItems();
-        this.jCBSexo.addItem("Seleccione aquí");
         for (int i = 0; i < rnd.sexos.length; i++) {
             this.jCBSexo.addItem(rnd.sexos[i]);
         }

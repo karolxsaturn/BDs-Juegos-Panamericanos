@@ -181,7 +181,7 @@ public class Aleatorios {
 
     //
     public void seleccionarAleatorio(JComboBox<String> combo) {
-        seleccionarAleatorio(combo, 0);
+        seleccionarAleatorio(combo, 1);
     }
 
     //selecciona un indice aleatorio de un JComboBox a partir de 'primerIndice'.
@@ -312,7 +312,7 @@ public class Aleatorios {
         String nombSede = "Sede " + elegir(ciudades) + " " + entero(10, 999);
         String presupuesto = (entero(5, 800) * 1000000) + ".00";
         String[] resp = nombreCompleto(rdm.nextBoolean());
-        return new String[]{nombSede,presupuesto,resp[0], resp[1], resp[2], resp[3]};
+        return new String[]{nombSede, presupuesto, resp[0], resp[1], resp[2], resp[3]};
     }
 
     //genera los datos base de la tabla 'persona'

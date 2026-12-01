@@ -32,8 +32,7 @@ public class FormDeporte extends javax.swing.JFrame {
     //objeto de la clase aleatorios
     private Aleatorios rnd;
 
-    //modelo de la tabla
-    //DefaultTableModel modelo = (DefaultTableModel) this.jTablePais.getModel();
+    
     public FormDeporte() {
         initComponents();
 
@@ -41,12 +40,6 @@ public class FormDeporte extends javax.swing.JFrame {
         this.setResizable(false);
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
-
-        //llena el combo de tipo con los valores permitidos ("Individual", "Equipo")
-        this.jCBTipoDeporte.removeAllItems();
-        for (int i = 0; i < rnd.tiposDeporte.length; i++) {
-            this.jCBTipoDeporte.addItem(rnd.tiposDeporte[i]);
-        }
 
         //ocultar controles de ID y botones de accion hasta elegir opcion
         this.jLabIDeporte.setVisible(false);
@@ -99,7 +92,6 @@ public class FormDeporte extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
         jTabDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jTabDeporte.setForeground(new java.awt.Color(0, 0, 0));
         jTabDeporte.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -133,61 +125,48 @@ public class FormDeporte extends javax.swing.JFrame {
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("Deporte");
 
         jLabel2.setFont(new java.awt.Font("Comic Sans MS", 0, 24)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Seleccione un apartado del menú Opciones para comenzar");
 
         jLabNombreDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jLabNombreDeporte.setForeground(new java.awt.Color(0, 0, 0));
         jLabNombreDeporte.setText("Nombre del deporte:");
 
         jTFNombreDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jTFNombreDeporte.setForeground(new java.awt.Color(0, 0, 0));
 
         jLabDescDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jLabDescDeporte.setForeground(new java.awt.Color(0, 0, 0));
         jLabDescDeporte.setText("Descripción:");
 
         jTFDescripcionDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jTFDescripcionDeporte.setForeground(new java.awt.Color(0, 0, 0));
 
         jLabTipoDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jLabTipoDeporte.setForeground(new java.awt.Color(0, 0, 0));
         jLabTipoDeporte.setText("Tipo de deporte:");
 
         jCBTipoDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jCBTipoDeporte.setForeground(new java.awt.Color(0, 0, 0));
         jCBTipoDeporte.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione una aquí", "Individual", "Equipo" }));
+        jCBTipoDeporte.addActionListener(this::jCBTipoDeporteActionPerformed);
 
         jButAleatorios.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jButAleatorios.setForeground(new java.awt.Color(0, 0, 0));
         jButAleatorios.setText("Aleatorios");
         jButAleatorios.addActionListener(this::jButAleatoriosActionPerformed);
 
         jButOpciones.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jButOpciones.setForeground(new java.awt.Color(0, 0, 0));
         jButOpciones.setText("Eliga una opción");
         jButOpciones.addActionListener(this::jButOpcionesActionPerformed);
 
         jButLimpiar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jButLimpiar.setForeground(new java.awt.Color(0, 0, 0));
         jButLimpiar.setText("Limpiar");
         jButLimpiar.addActionListener(this::jButLimpiarActionPerformed);
 
         jLabIDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jLabIDeporte.setForeground(new java.awt.Color(0, 0, 0));
         jLabIDeporte.setText("Seleccione un deporte:");
 
         jCBIdDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jCBIdDeporte.setForeground(new java.awt.Color(0, 0, 0));
         jCBIdDeporte.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
         jCBIdDeporte.addActionListener(this::jCBIdDeporteActionPerformed);
 
         jButMostrarPorId.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jButMostrarPorId.setForeground(new java.awt.Color(0, 0, 0));
         jButMostrarPorId.setText("Mostrar por ID");
         jButMostrarPorId.addActionListener(this::jButMostrarPorIdActionPerformed);
 
@@ -285,13 +264,11 @@ public class FormDeporte extends javax.swing.JFrame {
         jMenuBar1.setToolTipText("");
 
         jMenu1.setBackground(new java.awt.Color(181, 199, 223));
-        jMenu1.setForeground(new java.awt.Color(0, 0, 0));
         jMenu1.setText("Menú");
         jMenu1.setFont(new java.awt.Font("Comic Sans MS", 0, 18)); // NOI18N
 
         jMenItRegresar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItRegresar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jMenItRegresar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItRegresar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/menu.png"))); // NOI18N
         jMenItRegresar.setText("Regresar al menú");
         jMenItRegresar.addActionListener(this::jMenItRegresarActionPerformed);
@@ -299,7 +276,6 @@ public class FormDeporte extends javax.swing.JFrame {
 
         jMenItSalir.setBackground(new java.awt.Color(204, 204, 255));
         jMenItSalir.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jMenItSalir.setForeground(new java.awt.Color(0, 0, 0));
         jMenItSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/salir.png"))); // NOI18N
         jMenItSalir.setText("Salir del programa");
         jMenItSalir.addActionListener(this::jMenItSalirActionPerformed);
@@ -308,13 +284,11 @@ public class FormDeporte extends javax.swing.JFrame {
         jMenuBar1.add(jMenu1);
 
         jMenu2.setBackground(new java.awt.Color(181, 199, 223));
-        jMenu2.setForeground(new java.awt.Color(0, 0, 0));
         jMenu2.setText("Opciones");
         jMenu2.setFont(new java.awt.Font("Comic Sans MS", 0, 18)); // NOI18N
 
         jMenItCrear.setBackground(new java.awt.Color(204, 204, 255));
         jMenItCrear.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jMenItCrear.setForeground(new java.awt.Color(0, 0, 0));
         jMenItCrear.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/usuario.png"))); // NOI18N
         jMenItCrear.setText("Crear");
         jMenItCrear.addActionListener(this::jMenItCrearActionPerformed);
@@ -322,7 +296,6 @@ public class FormDeporte extends javax.swing.JFrame {
 
         jMenItActualizar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItActualizar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jMenItActualizar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/actualizar.png"))); // NOI18N
         jMenItActualizar.setText("Actualizar");
         jMenItActualizar.addActionListener(this::jMenItActualizarActionPerformed);
@@ -330,7 +303,6 @@ public class FormDeporte extends javax.swing.JFrame {
 
         jMenItMostrar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItMostrar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jMenItMostrar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItMostrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/visualizar.png"))); // NOI18N
         jMenItMostrar.setText("Mostrar");
         jMenItMostrar.addActionListener(this::jMenItMostrarActionPerformed);
@@ -338,7 +310,6 @@ public class FormDeporte extends javax.swing.JFrame {
 
         jMenItEliminar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItEliminar.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jMenItEliminar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/eliminar.png"))); // NOI18N
         jMenItEliminar.setText("Eliminar");
         jMenItEliminar.addActionListener(this::jMenItEliminarActionPerformed);
@@ -516,6 +487,10 @@ public class FormDeporte extends javax.swing.JFrame {
         }
 
     }//GEN-LAST:event_jCBIdDeporteActionPerformed
+
+    private void jCBTipoDeporteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBTipoDeporteActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jCBTipoDeporteActionPerformed
 
         /**
          * @param args the command line arguments
