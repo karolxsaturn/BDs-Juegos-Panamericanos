@@ -1155,6 +1155,52 @@ public class Conexion {
         }
     }
 
+    //llena el combo con las personas que aún no son jueces
+    public void cargarPersonasSinJuez(JComboBox<String> combo) {
+        String sql = "select p.idPersona, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre from persona p where p.idPersona not in (select idPersona from juez) order by p.idPersona";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            combo.removeAllItems();
+            combo.addItem("Seleccione aquí");
+            while (rs.next()) {
+                combo.addItem(rs.getInt("idPersona") + " - " + rs.getString("nombre"));
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar las personas: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //metodo para crear un juez
+    public void insertarJuez(int idPersona, int aniosExperiencia, String certificacion, int idDeporte) {
+        String sql = "insert into juez(idPersona, aniosExperiencia, certificacion, idDeporte) values (?, ?, ?, ?)";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idPersona);
+            ps.setInt(2, aniosExperiencia);
+            ps.setString(3, certificacion);
+            ps.setInt(4, idDeporte);
+            ps.executeUpdate();
+
+            JOptionPane.showMessageDialog(null, "Juez registrado exitosamente.");
+            ps.close();
+
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al registrar el juez: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
     //ACREDITACION
     public void insertarAcreditacion(int idPersona, String nivelAcceso, String fechaEmision, String fechaVencimiento) {
         String sql = "INSERT INTO acreditacion (idPersona, nivelAcceso, fechaEmision, fechaVencimiento) VALUES (?, ?, ?, ?)";
