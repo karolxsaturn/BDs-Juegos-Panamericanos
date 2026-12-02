@@ -99,7 +99,7 @@ public class FormCompetencia extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTabPrueba = new javax.swing.JTable();
+        jTabCompetencia = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabIdDeporte = new javax.swing.JLabel();
@@ -134,8 +134,8 @@ public class FormCompetencia extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
-        jTabPrueba.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jTabPrueba.setModel(new javax.swing.table.DefaultTableModel(
+        jTabCompetencia.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jTabCompetencia.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -151,28 +151,28 @@ public class FormCompetencia extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jTabPrueba.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
-        jTabPrueba.setShowGrid(true);
-        jScrollPane1.setViewportView(jTabPrueba);
-        if (jTabPrueba.getColumnModel().getColumnCount() > 0) {
-            jTabPrueba.getColumnModel().getColumn(0).setMinWidth(75);
-            jTabPrueba.getColumnModel().getColumn(0).setPreferredWidth(75);
-            jTabPrueba.getColumnModel().getColumn(0).setMaxWidth(75);
-            jTabPrueba.getColumnModel().getColumn(1).setMinWidth(75);
-            jTabPrueba.getColumnModel().getColumn(1).setPreferredWidth(75);
-            jTabPrueba.getColumnModel().getColumn(1).setMaxWidth(75);
-            jTabPrueba.getColumnModel().getColumn(2).setMinWidth(115);
-            jTabPrueba.getColumnModel().getColumn(2).setPreferredWidth(115);
-            jTabPrueba.getColumnModel().getColumn(2).setMaxWidth(135);
-            jTabPrueba.getColumnModel().getColumn(3).setMinWidth(275);
-            jTabPrueba.getColumnModel().getColumn(3).setPreferredWidth(275);
-            jTabPrueba.getColumnModel().getColumn(3).setMaxWidth(310);
-            jTabPrueba.getColumnModel().getColumn(4).setMinWidth(95);
-            jTabPrueba.getColumnModel().getColumn(4).setPreferredWidth(95);
-            jTabPrueba.getColumnModel().getColumn(4).setMaxWidth(110);
-            jTabPrueba.getColumnModel().getColumn(5).setMinWidth(95);
-            jTabPrueba.getColumnModel().getColumn(5).setPreferredWidth(95);
-            jTabPrueba.getColumnModel().getColumn(5).setMaxWidth(110);
+        jTabCompetencia.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
+        jTabCompetencia.setShowGrid(true);
+        jScrollPane1.setViewportView(jTabCompetencia);
+        if (jTabCompetencia.getColumnModel().getColumnCount() > 0) {
+            jTabCompetencia.getColumnModel().getColumn(0).setMinWidth(75);
+            jTabCompetencia.getColumnModel().getColumn(0).setPreferredWidth(75);
+            jTabCompetencia.getColumnModel().getColumn(0).setMaxWidth(75);
+            jTabCompetencia.getColumnModel().getColumn(1).setMinWidth(75);
+            jTabCompetencia.getColumnModel().getColumn(1).setPreferredWidth(75);
+            jTabCompetencia.getColumnModel().getColumn(1).setMaxWidth(75);
+            jTabCompetencia.getColumnModel().getColumn(2).setMinWidth(115);
+            jTabCompetencia.getColumnModel().getColumn(2).setPreferredWidth(115);
+            jTabCompetencia.getColumnModel().getColumn(2).setMaxWidth(135);
+            jTabCompetencia.getColumnModel().getColumn(3).setMinWidth(275);
+            jTabCompetencia.getColumnModel().getColumn(3).setPreferredWidth(275);
+            jTabCompetencia.getColumnModel().getColumn(3).setMaxWidth(310);
+            jTabCompetencia.getColumnModel().getColumn(4).setMinWidth(95);
+            jTabCompetencia.getColumnModel().getColumn(4).setPreferredWidth(95);
+            jTabCompetencia.getColumnModel().getColumn(4).setMaxWidth(110);
+            jTabCompetencia.getColumnModel().getColumn(5).setMinWidth(95);
+            jTabCompetencia.getColumnModel().getColumn(5).setPreferredWidth(95);
+            jTabCompetencia.getColumnModel().getColumn(5).setMaxWidth(110);
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
@@ -474,13 +474,13 @@ public class FormCompetencia extends javax.swing.JFrame {
                             this.jCBInstalacion.getSelectedItem() + "",
                             this.jCBIdJuez.getSelectedItem() + ""
                     );
-                    this.cnx.mostrarPruebas(this.jTabPrueba);
+                    this.cnx.mostrarPruebas(this.jTabCompetencia);
                     this.cnx.cargarNumsPrueba(this.jCBIdCompetencia);
                     this.limpiarCampos();
                     break;
 
                 case "mostrar":
-                    this.cnx.mostrarPruebas(this.jTabPrueba);
+                    this.cnx.mostrarPruebas(this.jTabCompetencia);
                     this.cnx.cargarNumsPrueba(this.jCBIdCompetencia);
                     break;
 
@@ -541,7 +541,7 @@ public class FormCompetencia extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(rootPane, "Seleccione un número de prueba.");
             return;
         }
-        this.cnx.mostrarPruebaPorId(this.jTabPrueba, id);
+        this.cnx.mostrarPruebaPorId(this.jTabCompetencia, id);
     }//GEN-LAST:event_jButMostrarPorIdActionPerformed
 
     private void jCBIdCompetenciaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdCompetenciaActionPerformed
@@ -622,6 +622,6 @@ public class FormCompetencia extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTFFechaCompetencia;
-    private javax.swing.JTable jTabPrueba;
+    private javax.swing.JTable jTabCompetencia;
     // End of variables declaration//GEN-END:variables
 }
