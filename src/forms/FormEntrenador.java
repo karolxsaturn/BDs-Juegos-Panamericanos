@@ -145,18 +145,25 @@ public class FormEntrenador extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jTableEntrenador);
         if (jTableEntrenador.getColumnModel().getColumnCount() > 0) {
             jTableEntrenador.getColumnModel().getColumn(0).setMinWidth(40);
+            jTableEntrenador.getColumnModel().getColumn(0).setPreferredWidth(40);
             jTableEntrenador.getColumnModel().getColumn(0).setMaxWidth(40);
             jTableEntrenador.getColumnModel().getColumn(1).setMinWidth(200);
+            jTableEntrenador.getColumnModel().getColumn(1).setPreferredWidth(200);
             jTableEntrenador.getColumnModel().getColumn(1).setMaxWidth(200);
             jTableEntrenador.getColumnModel().getColumn(2).setMinWidth(90);
+            jTableEntrenador.getColumnModel().getColumn(2).setPreferredWidth(90);
             jTableEntrenador.getColumnModel().getColumn(2).setMaxWidth(90);
             jTableEntrenador.getColumnModel().getColumn(3).setMinWidth(40);
+            jTableEntrenador.getColumnModel().getColumn(3).setPreferredWidth(40);
             jTableEntrenador.getColumnModel().getColumn(3).setMaxWidth(40);
             jTableEntrenador.getColumnModel().getColumn(4).setMinWidth(150);
+            jTableEntrenador.getColumnModel().getColumn(4).setPreferredWidth(150);
             jTableEntrenador.getColumnModel().getColumn(4).setMaxWidth(150);
             jTableEntrenador.getColumnModel().getColumn(5).setMinWidth(131);
+            jTableEntrenador.getColumnModel().getColumn(5).setPreferredWidth(131);
             jTableEntrenador.getColumnModel().getColumn(5).setMaxWidth(131);
             jTableEntrenador.getColumnModel().getColumn(6).setMinWidth(160);
+            jTableEntrenador.getColumnModel().getColumn(6).setPreferredWidth(160);
             jTableEntrenador.getColumnModel().getColumn(6).setMaxWidth(160);
         }
 
@@ -186,7 +193,7 @@ public class FormEntrenador extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabSelPersona)
                             .addComponent(jLabEntrenador))
-                        .addGap(0, 0, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -209,9 +216,9 @@ public class FormEntrenador extends javax.swing.JFrame {
                                 .addComponent(jLabPersona)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(jTFPersona, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(5, 5, 5)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 7, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 835, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(12, 12, 12)))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 813, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(22, 22, 22))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -383,7 +390,7 @@ public class FormEntrenador extends javax.swing.JFrame {
                         JOptionPane.showMessageDialog(this, "Ingrese el nivel de certificación");
                         return;
                     }
-                    // cnx.insertarEntrenador(idP, this.jTFNvlCert.getText(), this.idJefeSeleccionado());
+                    cnx.insertarEntrenador(idP, this.jCBNivCert.getSelectedItem() + "", this.idJefeSeleccionado());
                     cnx.cargarPersonasSinEntrenador(jCBIdPersona);
                     cnx.cargarJefesCombo(jCBIdEntrenador, -1);
                     break;
@@ -398,7 +405,7 @@ public class FormEntrenador extends javax.swing.JFrame {
                         JOptionPane.showMessageDialog(this, "Ingrese el nivel de certificación");
                         return;
                     }
-                    //   cnx.actualizarEntrenador(idAct, this.jTFNvlCert.getText(), this.idJefeSeleccionado());
+                    cnx.actualizarEntrenador(idAct, this.jCBNivCert.getSelectedItem() + "", this.idJefeSeleccionado());
                     cnx.cargarIdsEntrenadores(jCBIdEntrenador);
                     cnx.cargarJefesCombo(jCBIdPersona, -1);
                     break;
@@ -511,6 +518,11 @@ public class FormEntrenador extends javax.swing.JFrame {
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
+
+        if (jCBIdPersona.getItemCount() <= 1) {
+            JOptionPane.showMessageDialog(this, "No hay personas disponibles. Registre una persona primero");
+            return;
+        }
 
         String[] datosEntrenador = rnd.entrenadorAleatorio();
         this.seleccionarNivel(datosEntrenador[0]);
