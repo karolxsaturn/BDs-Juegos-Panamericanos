@@ -43,7 +43,7 @@ public class FormCompetencia extends javax.swing.JFrame {
         this.jMenItActualizar.setEnabled(false);
         this.jMenItEliminar.setEnabled(false);
 
-        this.jLabNumPrueba.setVisible(false);
+        this.jLabIdCompetencia.setVisible(false);
         this.jCBIdCompetencia.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
@@ -102,21 +102,21 @@ public class FormCompetencia extends javax.swing.JFrame {
         jTabCompetencia = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jLabIdDeporte = new javax.swing.JLabel();
-        jLabNombrePrueba = new javax.swing.JLabel();
+        jLabPrueba = new javax.swing.JLabel();
+        jLabFechaCompe = new javax.swing.JLabel();
         jTFFechaCompetencia = new javax.swing.JTextField();
-        jLabUnidad = new javax.swing.JLabel();
+        jLabIdJuez = new javax.swing.JLabel();
         jButAleatorios = new javax.swing.JButton();
         jButOpciones = new javax.swing.JButton();
         jButLimpiar = new javax.swing.JButton();
-        jLabNumPrueba = new javax.swing.JLabel();
+        jLabIdCompetencia = new javax.swing.JLabel();
         jCBIdCompetencia = new javax.swing.JComboBox<>();
         jButMostrarPorId = new javax.swing.JButton();
         jCBPrueba = new javax.swing.JComboBox<>();
         jLabCategoria = new javax.swing.JLabel();
         jCBInstalacion = new javax.swing.JComboBox<>();
         jCBIdJuez = new javax.swing.JComboBox<>();
-        jLabUnidad1 = new javax.swing.JLabel();
+        jLabFase = new javax.swing.JLabel();
         jCBFase = new javax.swing.JComboBox<>();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
@@ -181,16 +181,16 @@ public class FormCompetencia extends javax.swing.JFrame {
         jLabel2.setFont(new java.awt.Font("Comic Sans MS", 0, 24)); // NOI18N
         jLabel2.setText("Seleccione un apartado del menú Opciones para comenzar");
 
-        jLabIdDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabIdDeporte.setText("Prueba:");
+        jLabPrueba.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabPrueba.setText("Prueba:");
 
-        jLabNombrePrueba.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabNombrePrueba.setText("Fecha:");
+        jLabFechaCompe.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabFechaCompe.setText("Fecha:");
 
         jTFFechaCompetencia.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
-        jLabUnidad.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabUnidad.setText("ID Juez:");
+        jLabIdJuez.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabIdJuez.setText("ID Juez:");
 
         jButAleatorios.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jButAleatorios.setText("Aleatorios");
@@ -204,8 +204,8 @@ public class FormCompetencia extends javax.swing.JFrame {
         jButLimpiar.setText("Limpiar");
         jButLimpiar.addActionListener(this::jButLimpiarActionPerformed);
 
-        jLabNumPrueba.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabNumPrueba.setText("ID Competencia:");
+        jLabIdCompetencia.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabIdCompetencia.setText("ID Competencia:");
 
         jCBIdCompetencia.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jCBIdCompetencia.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
@@ -230,8 +230,8 @@ public class FormCompetencia extends javax.swing.JFrame {
         jCBIdJuez.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", " " }));
         jCBIdJuez.addActionListener(this::jCBIdJuezActionPerformed);
 
-        jLabUnidad1.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabUnidad1.setText("Fase:");
+        jLabFase.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabFase.setText("Fase:");
 
         jCBFase.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jCBFase.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Eliminatoria", "Semifinal", "Final" }));
@@ -249,7 +249,7 @@ public class FormCompetencia extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(jLabUnidad1, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabFase, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(100, 100, 100)
                         .addComponent(jCBFase, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -261,12 +261,12 @@ public class FormCompetencia extends javax.swing.JFrame {
                         .addContainerGap()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabNumPrueba)
+                                .addComponent(jLabIdCompetencia)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 266, Short.MAX_VALUE))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabNombrePrueba, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabUnidad, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(jLabFechaCompe, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabIdJuez, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(44, 44, 44)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jCBIdJuez, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -282,7 +282,7 @@ public class FormCompetencia extends javax.swing.JFrame {
                             .addComponent(jButOpciones, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(jLabIdDeporte, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabPrueba, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(76, 76, 76)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jCBIdCompetencia, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -309,11 +309,11 @@ public class FormCompetencia extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(33, 33, 33)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabNumPrueba)
+                            .addComponent(jLabIdCompetencia)
                             .addComponent(jCBIdCompetencia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabIdDeporte)
+                            .addComponent(jLabPrueba)
                             .addComponent(jCBPrueba, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -321,15 +321,15 @@ public class FormCompetencia extends javax.swing.JFrame {
                             .addComponent(jCBInstalacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabUnidad)
+                            .addComponent(jLabIdJuez)
                             .addComponent(jCBIdJuez, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabUnidad1)
+                            .addComponent(jLabFase)
                             .addComponent(jCBFase, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabNombrePrueba)
+                            .addComponent(jLabFechaCompe)
                             .addComponent(jTFFechaCompetencia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -424,7 +424,7 @@ public class FormCompetencia extends javax.swing.JFrame {
         this.jButOpciones.setText("Crear");
         this.jButAleatorios.setVisible(true);
         this.jButMostrarPorId.setVisible(false);
-        this.jLabNumPrueba.setVisible(false);
+        this.jLabIdCompetencia.setVisible(false);
         this.jCBIdCompetencia.setVisible(false);
 
         this.cnx.cargarDeportesCombo(this.jCBPrueba);
@@ -505,7 +505,7 @@ public class FormCompetencia extends javax.swing.JFrame {
         this.jButOpciones.setText("Mostrar Todos");
         this.jButMostrarPorId.setVisible(true);
         this.jButAleatorios.setVisible(false);
-        this.jLabNumPrueba.setVisible(true);
+        this.jLabIdCompetencia.setVisible(true);
         this.jCBIdCompetencia.setVisible(true);
         this.jCBIdCompetencia.setEnabled(true);
 
@@ -603,11 +603,11 @@ public class FormCompetencia extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> jCBInstalacion;
     private javax.swing.JComboBox<String> jCBPrueba;
     private javax.swing.JLabel jLabCategoria;
-    private javax.swing.JLabel jLabIdDeporte;
-    private javax.swing.JLabel jLabNombrePrueba;
-    private javax.swing.JLabel jLabNumPrueba;
-    private javax.swing.JLabel jLabUnidad;
-    private javax.swing.JLabel jLabUnidad1;
+    private javax.swing.JLabel jLabFase;
+    private javax.swing.JLabel jLabFechaCompe;
+    private javax.swing.JLabel jLabIdCompetencia;
+    private javax.swing.JLabel jLabIdJuez;
+    private javax.swing.JLabel jLabPrueba;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JMenuItem jMenItActualizar;

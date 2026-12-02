@@ -193,36 +193,10 @@
               <Group type="102" attributes="0">
                   <EmptySpace min="-2" pref="512" max="-2" attributes="0"/>
                   <Component id="jLabel1" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace pref="613" max="32767" attributes="0"/>
+                  <EmptySpace pref="373" max="32767" attributes="0"/>
               </Group>
               <Group type="102" attributes="0">
                   <Group type="103" groupAlignment="0" attributes="0">
-                      <Group type="102" attributes="0">
-                          <EmptySpace max="-2" attributes="0"/>
-                          <Component id="jLabCategoria" min="-2" pref="133" max="-2" attributes="0"/>
-                          <EmptySpace min="-2" pref="38" max="-2" attributes="0"/>
-                          <Component id="jCBCategoria" max="32767" attributes="0"/>
-                      </Group>
-                      <Group type="102" attributes="0">
-                          <EmptySpace max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="0" attributes="0">
-                              <Group type="102" attributes="0">
-                                  <Component id="jLabNumPrueba" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace pref="270" max="32767" attributes="0"/>
-                              </Group>
-                              <Group type="102" alignment="0" attributes="0">
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="jLabNombrePrueba" min="-2" pref="127" max="-2" attributes="0"/>
-                                      <Component id="jLabUnidad" min="-2" pref="71" max="-2" attributes="0"/>
-                                  </Group>
-                                  <EmptySpace min="44" pref="44" max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="jCBUnidad" max="32767" attributes="0"/>
-                                      <Component id="jTFNombrePrueba" max="32767" attributes="0"/>
-                                  </Group>
-                              </Group>
-                          </Group>
-                      </Group>
                       <Group type="102" alignment="1" attributes="0">
                           <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
@@ -235,19 +209,39 @@
                               <Component id="jButOpciones" alignment="1" min="-2" pref="156" max="-2" attributes="0"/>
                           </Group>
                       </Group>
-                      <Group type="102" alignment="1" attributes="0">
+                      <Group type="102" alignment="0" attributes="0">
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="jLabIdDeporte" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace min="-2" pref="84" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="jCBNumPrueba" alignment="0" pref="212" max="32767" attributes="0"/>
-                              <Component id="jCBIdDeporte" alignment="1" max="32767" attributes="0"/>
+                              <Group type="102" attributes="0">
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="jLabIdCompetencia" min="-2" pref="115" max="-2" attributes="0"/>
+                                      <Component id="jLabIdAtleta" min="-2" pref="87" max="-2" attributes="0"/>
+                                  </Group>
+                                  <EmptySpace min="-2" pref="56" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="jCBIdAtleta" max="32767" attributes="0"/>
+                                      <Component id="jCBIdCompetencia" max="32767" attributes="0"/>
+                                  </Group>
+                              </Group>
+                              <Group type="102" attributes="0">
+                                  <Group type="103" groupAlignment="1" max="-2" attributes="0">
+                                      <Component id="jLabLugar" max="32767" attributes="0"/>
+                                      <Component id="jLabMarca" alignment="1" pref="127" max="32767" attributes="0"/>
+                                      <Component id="jLabMedalla" alignment="0" min="-2" pref="71" max="-2" attributes="0"/>
+                                  </Group>
+                                  <EmptySpace min="44" pref="44" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="jCBMedalla" max="32767" attributes="0"/>
+                                      <Component id="jTFMarca" max="32767" attributes="0"/>
+                                      <Component id="jTFLugar" alignment="0" max="32767" attributes="0"/>
+                                  </Group>
+                              </Group>
                           </Group>
                       </Group>
                   </Group>
                   <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
-                  <Component id="jScrollPane1" min="-2" pref="734" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="91" max="-2" attributes="0"/>
+                  <Component id="jScrollPane1" min="-2" pref="775" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="50" max="-2" attributes="0"/>
               </Group>
               <Group type="102" alignment="1" attributes="0">
                   <EmptySpace max="32767" attributes="0"/>
@@ -271,28 +265,28 @@
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="33" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
-                              <Component id="jLabNumPrueba" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jCBNumPrueba" alignment="3" min="-2" max="-2" attributes="0"/>
-                          </Group>
-                          <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="3" attributes="0">
-                              <Component id="jLabIdDeporte" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jCBIdDeporte" alignment="3" min="-2" max="-2" attributes="0"/>
-                          </Group>
-                          <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="3" attributes="0">
-                              <Component id="jLabNombrePrueba" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jTFNombrePrueba" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="jLabIdCompetencia" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="jCBIdCompetencia" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
-                              <Component id="jLabCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jCBCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="jLabIdAtleta" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="jCBIdAtleta" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace type="separate" max="-2" attributes="0"/>
+                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
-                              <Component id="jLabUnidad" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jCBUnidad" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="jLabMarca" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="jTFMarca" alignment="3" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="3" attributes="0">
+                              <Component id="jLabLugar" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="jTFLugar" alignment="3" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="3" attributes="0">
+                              <Component id="jLabMedalla" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="jCBMedalla" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="56" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
@@ -319,19 +313,20 @@
 
           <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
           <SubComponents>
-            <Component class="javax.swing.JTable" name="jTabPrueba">
+            <Component class="javax.swing.JTable" name="jTabAtletaCompetencia">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Comic Sans MS" size="14" style="0"/>
                 </Property>
                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                  <Table columnCount="6" rowCount="0">
-                    <Column editable="false" title="Num Prueba" type="java.lang.Object"/>
-                    <Column editable="false" title="ID Deporte" type="java.lang.Object"/>
-                    <Column editable="false" title="Deporte" type="java.lang.Object"/>
-                    <Column editable="false" title="Nombre" type="java.lang.Object"/>
-                    <Column editable="false" title="Categoria" type="java.lang.Object"/>
-                    <Column editable="false" title="Unidad" type="java.lang.Object"/>
+                  <Table columnCount="7" rowCount="0">
+                    <Column editable="false" title="ID Comp" type="java.lang.Object"/>
+                    <Column editable="false" title="Prueba" type="java.lang.Object"/>
+                    <Column editable="false" title="ID Atleta" type="java.lang.Object"/>
+                    <Column editable="false" title="Atleta" type="java.lang.Object"/>
+                    <Column editable="false" title="Marca" type="java.lang.Object"/>
+                    <Column editable="false" title="Lugar" type="java.lang.Object"/>
+                    <Column editable="false" title="Medalla" type="java.lang.Object"/>
                   </Table>
                 </Property>
                 <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
@@ -361,7 +356,12 @@
                       <Editor/>
                       <Renderer/>
                     </Column>
-                    <Column maxWidth="110" minWidth="95" prefWidth="95" resizable="true">
+                    <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                      <Title/>
+                      <Editor/>
+                      <Renderer/>
+                    </Column>
+                    <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
                       <Title/>
                       <Editor/>
                       <Renderer/>
@@ -381,7 +381,7 @@
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Comic Sans MS" size="36" style="0"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Prueba"/>
+            <Property name="text" type="java.lang.String" value="Atleta - Competencia"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JLabel" name="jLabel2">
@@ -392,35 +392,35 @@
             <Property name="text" type="java.lang.String" value="Seleccione un apartado del men&#xfa; Opciones para comenzar"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JLabel" name="jLabIdDeporte">
+        <Component class="javax.swing.JLabel" name="jLabIdAtleta">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Comic Sans MS" size="15" style="0"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="ID Deporte:"/>
+            <Property name="text" type="java.lang.String" value="ID Atleta:"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JLabel" name="jLabNombrePrueba">
+        <Component class="javax.swing.JLabel" name="jLabMarca">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Comic Sans MS" size="15" style="0"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Nombre:"/>
+            <Property name="text" type="java.lang.String" value="Marca:"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JTextField" name="jTFNombrePrueba">
+        <Component class="javax.swing.JTextField" name="jTFMarca">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Comic Sans MS" size="15" style="0"/>
             </Property>
           </Properties>
         </Component>
-        <Component class="javax.swing.JLabel" name="jLabUnidad">
+        <Component class="javax.swing.JLabel" name="jLabMedalla">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Comic Sans MS" size="15" style="0"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Unidad:"/>
+            <Property name="text" type="java.lang.String" value="Medalla:"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="jButAleatorios">
@@ -456,15 +456,15 @@
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButLimpiarActionPerformed"/>
           </Events>
         </Component>
-        <Component class="javax.swing.JLabel" name="jLabNumPrueba">
+        <Component class="javax.swing.JLabel" name="jLabIdCompetencia">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Comic Sans MS" size="15" style="0"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Numero Prueba:"/>
+            <Property name="text" type="java.lang.String" value="ID Competencia:"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JComboBox" name="jCBNumPrueba">
+        <Component class="javax.swing.JComboBox" name="jCBIdCompetencia">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Comic Sans MS" size="15" style="0"/>
@@ -476,7 +476,7 @@
             </Property>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jCBNumPruebaActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jCBIdCompetenciaActionPerformed"/>
           </Events>
           <AuxValues>
             <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
@@ -493,7 +493,7 @@
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButMostrarPorIdActionPerformed"/>
           </Events>
         </Component>
-        <Component class="javax.swing.JComboBox" name="jCBIdDeporte">
+        <Component class="javax.swing.JComboBox" name="jCBIdAtleta">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Comic Sans MS" size="15" style="0"/>
@@ -505,21 +505,21 @@
             </Property>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jCBIdDeporteActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jCBIdAtletaActionPerformed"/>
           </Events>
           <AuxValues>
             <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
           </AuxValues>
         </Component>
-        <Component class="javax.swing.JLabel" name="jLabCategoria">
+        <Component class="javax.swing.JLabel" name="jLabLugar">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Comic Sans MS" size="15" style="0"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Categoria:"/>
+            <Property name="text" type="java.lang.String" value="Lugar:"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JComboBox" name="jCBCategoria">
+        <Component class="javax.swing.JComboBox" name="jCBMedalla">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Comic Sans MS" size="15" style="0"/>
@@ -527,41 +527,25 @@
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
               <StringArray count="4">
                 <StringItem index="0" value="Seleccione aqu&#xed;"/>
-                <StringItem index="1" value="Varonil"/>
-                <StringItem index="2" value="Feminil"/>
-                <StringItem index="3" value="Mixto"/>
+                <StringItem index="1" value="Oro"/>
+                <StringItem index="2" value="Plata"/>
+                <StringItem index="3" value="Bronce"/>
               </StringArray>
             </Property>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jCBCategoriaActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jCBMedallaActionPerformed"/>
           </Events>
           <AuxValues>
             <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
           </AuxValues>
         </Component>
-        <Component class="javax.swing.JComboBox" name="jCBUnidad">
+        <Component class="javax.swing.JTextField" name="jTFLugar">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Comic Sans MS" size="15" style="0"/>
             </Property>
-            <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-              <StringArray count="6">
-                <StringItem index="0" value="Seleccione aqu&#xed;"/>
-                <StringItem index="1" value="Segundos"/>
-                <StringItem index="2" value="Metros"/>
-                <StringItem index="3" value="Minutos"/>
-                <StringItem index="4" value="kg"/>
-                <StringItem index="5" value="Puntos"/>
-              </StringArray>
-            </Property>
           </Properties>
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jCBUnidadActionPerformed"/>
-          </Events>
-          <AuxValues>
-            <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
-          </AuxValues>
         </Component>
       </SubComponents>
     </Container>
