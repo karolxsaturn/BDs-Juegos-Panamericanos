@@ -391,6 +391,7 @@ public class FormPais extends javax.swing.JFrame {
                     }
                     cnx.insertarPais(this.jCBNombrePais.getSelectedItem() + "", this.jTFAbreviatura.getText(), this.jTFSubregion.getText());
                     cnx.cargarIdsPaises(jCBIdPais);
+                    cnx.mostrarPaises(jTablePais);
                     break;
                 case "actualizar":
                     if (this.idSeleccionado() == -1) {

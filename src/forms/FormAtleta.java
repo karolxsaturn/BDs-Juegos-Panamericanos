@@ -412,6 +412,7 @@ public class FormAtleta extends javax.swing.JFrame {
                     }
                     cnx.insertarAtleta(idP, this.jTFEstatura.getText(), this.jTFPeso.getText());
                     cnx.cargarPersonasSinAtleta(jCBIdPersona);
+                    cnx.mostrarAtletas(jTableAtletas);
                     break;
                 case "actualizar":
                     int idAct = this.idSeleccionado();

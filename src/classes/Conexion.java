@@ -1200,6 +1200,179 @@ public class Conexion {
             desconectar();
         }
     }
+    
+        //llena el combo con los ids de los jueces registrados
+    public void cargarIdsJueces(JComboBox<String> combo) {
+        String sql = "select idJuez from juez order by idJuez";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            combo.removeAllItems();
+            combo.addItem("Seleccione aquí");
+            while (rs.next()) {
+                combo.addItem(rs.getInt("idJuez") + "");
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar los jueces: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //obtiene los datos de un juez por su id: {nombre, aniosExperiencia, certificacion, idDeporte}
+    public String[] obtenerJuez(int idJuez) {
+        String sql = "select concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, "
+                + "j.aniosExperiencia, j.certificacion, j.idDeporte "
+                + "from juez j inner join persona p on j.idPersona = p.idPersona "
+                + "where j.idJuez = ?";
+        String[] datos = null;
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idJuez);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                datos = new String[]{rs.getString("nombre"), rs.getString("aniosExperiencia"),
+                    rs.getString("certificacion"), rs.getString("idDeporte")};
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al obtener el juez: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+        return datos;
+    }
+
+    //actualizar un juez
+    public void actualizarJuez(int idJuez, int aniosExperiencia, String certificacion, int idDeporte) {
+        String sql = "update juez set aniosExperiencia = ?, certificacion = ?, idDeporte = ? where idJuez = ?";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, aniosExperiencia);
+            ps.setString(2, certificacion);
+            ps.setInt(3, idDeporte);
+            ps.setInt(4, idJuez);
+            int filas = ps.executeUpdate();
+
+            if (filas > 0) {
+                JOptionPane.showMessageDialog(null, "Juez actualizado exitosamente.");
+            } else {
+                JOptionPane.showMessageDialog(null, "No se encontró el juez.");
+            }
+            ps.close();
+
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al actualizar el juez: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //metodo para mostrar todos los jueces con los datos de su persona
+    public void mostrarJueces(JTable tabla) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "select j.idJuez, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, "
+                + "p.fechaNac, p.sexo, p.nacionalidad, pa.nombre as pais, j.aniosExperiencia, j.certificacion, d.nombre as deporte "
+                + "from juez j "
+                + "inner join persona p on j.idPersona = p.idPersona "
+                + "inner join pais pa on p.idPais = pa.idPais "
+                + "inner join deporte d on j.idDeporte = d.idDeporte "
+                + "order by j.idJuez";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                modelo.addRow(new Object[]{rs.getInt("idJuez"), rs.getString("nombre"),
+                    rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"),
+                    rs.getString("pais"), rs.getInt("aniosExperiencia"), rs.getString("certificacion"),
+                    rs.getString("deporte")});
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al mostrar los jueces: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //metodo para mostrar un juez por su id
+    public void mostrarJuezPorId(JTable tabla, int idJuez) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "select j.idJuez, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, "
+                + "p.fechaNac, p.sexo, p.nacionalidad, pa.nombre as pais, j.aniosExperiencia, j.certificacion, d.nombre as deporte "
+                + "from juez j "
+                + "inner join persona p on j.idPersona = p.idPersona "
+                + "inner join pais pa on p.idPais = pa.idPais "
+                + "inner join deporte d on j.idDeporte = d.idDeporte "
+                + "where j.idJuez = ?";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idJuez);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                modelo.addRow(new Object[]{rs.getInt("idJuez"), rs.getString("nombre"),
+                    rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"),
+                    rs.getString("pais"), rs.getInt("aniosExperiencia"), rs.getString("certificacion"),
+                    rs.getString("deporte")});
+            } else {
+                JOptionPane.showMessageDialog(null, "No existe un juez con ese ID.");
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al buscar el juez: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //metodo para eliminar un juez
+    public void eliminarJuez(int idJuez) {
+        String sql = "delete from juez where idJuez = ?";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idJuez);
+            int filas = ps.executeUpdate();
+
+            if (filas > 0) {
+                JOptionPane.showMessageDialog(null, "Juez eliminado exitosamente.");
+            } else {
+                JOptionPane.showMessageDialog(null, "No se encontró el juez.");
+            }
+            ps.close();
+
+        } catch (SQLException ex) {
+            if (ex.getErrorCode() == 1451) {
+                JOptionPane.showMessageDialog(null, "No se puede eliminar: el juez está asignado a una o más competencias.");
+            } else {
+                JOptionPane.showMessageDialog(null, "Error al eliminar el juez: " + ex.getMessage());
+            }
+        } finally {
+            desconectar();
+        }
+    }
 
     //ACREDITACION
     public void insertarAcreditacion(int idPersona, String nivelAcceso, String fechaEmision, String fechaVencimiento) {

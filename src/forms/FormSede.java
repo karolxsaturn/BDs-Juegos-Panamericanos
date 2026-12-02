@@ -440,6 +440,7 @@ public class FormSede extends javax.swing.JFrame {
                 case "crear":
                     cnx.insertarSede(this.jTFNombreSede.getText(), Double.parseDouble(this.jTFPresupuestoSede.getText()), this.jTFPrimNomb.getText(), this.jTFSegNomb.getText(), this.jTFPrimApe.getText(), this.jTFSegApe.getText());
                     cnx.cargarIdsSedes(this.jCBIdSede);
+                    cnx.mostrarSede(jTableSedes);
                     break;
                 case "actualizar":
                     int idAct = this.idSeleccionado();
