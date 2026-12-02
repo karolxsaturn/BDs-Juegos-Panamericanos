@@ -582,12 +582,26 @@ public class FormAtleta extends javax.swing.JFrame {
         return Integer.parseInt(jCBIdAtleta.getSelectedItem() + "");
     }
 
+    //obtiene el numero que esta al inicio de un texto //como "3 - Juan Pérez"
+    private int extraerId(String texto) {
+        int id = 0;
+        for (int i = 0; i < texto.length(); i++) {
+            char c = texto.charAt(i);
+            if (c < '0' || c > '9') {
+                break;
+            }
+            id = id * 10 + (c - '0');
+        }
+        return id;
+    }
+
     private int idPersonaSeleccionada() {
         if (jCBIdPersona.getSelectedIndex() <= 0) {
             return -1;
         }
-        return Integer.parseInt(jCBIdPersona.getSelectedItem().toString().split(" - ")[0]);
+        return extraerId(jCBIdPersona.getSelectedItem() + "");
     }
+
 
     /**
      * @param args the command line arguments

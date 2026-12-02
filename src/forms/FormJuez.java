@@ -36,10 +36,6 @@ public class FormJuez extends javax.swing.JFrame {
         
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
-        
-        this.setLocationRelativeTo(null);
-        this.setResizable(false);
-        
         this.jLabelJuez.setVisible(false);
         this.jCBIdJuez.setVisible(false);
         this.jButOpciones.setVisible(false);

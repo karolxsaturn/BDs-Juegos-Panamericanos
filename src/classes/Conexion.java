@@ -1200,8 +1200,8 @@ public class Conexion {
             desconectar();
         }
     }
-    
-        //llena el combo con los ids de los jueces registrados
+
+    //llena el combo con los ids de los jueces registrados
     public void cargarIdsJueces(JComboBox<String> combo) {
         String sql = "select idJuez from juez order by idJuez";
 
@@ -1369,6 +1369,240 @@ public class Conexion {
             } else {
                 JOptionPane.showMessageDialog(null, "Error al eliminar el juez: " + ex.getMessage());
             }
+        } finally {
+            desconectar();
+        }
+    }
+
+    //llena el combo con las personas que aún no son entrenadores
+    public void cargarPersonasSinEntrenador(JComboBox<String> combo) {
+        String sql = "select p.idPersona, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre from persona p where p.idPersona not in (select idPersona from entrenador) order by p.idPersona";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            combo.removeAllItems();
+            combo.addItem("Seleccione aquí");
+            while (rs.next()) {
+                combo.addItem(rs.getInt("idPersona") + " - " + rs.getString("nombre"));
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar las personas: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //metodo para crear un entrenador (idJefe = -1 significa que no tiene jefe)
+    public void insertarEntrenador(int idPersona, String nvlCertificacion, int idJefe) {
+        String sql = "insert into entrenador(idPersona, nvlCertificacion, esEntrenadorJefe) values (?, ?, ?)";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idPersona);
+            ps.setString(2, nvlCertificacion);
+            if (idJefe == -1) {
+                ps.setNull(3, java.sql.Types.INTEGER);
+            } else {
+                ps.setInt(3, idJefe);
+            }
+            ps.executeUpdate();
+
+            JOptionPane.showMessageDialog(null, "Entrenador registrado exitosamente.");
+            ps.close();
+
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al registrar el entrenador: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //llena el combo con los ids de los entrenadores registrados
+    public void cargarIdsEntrenadores(JComboBox<String> combo) {
+        String sql = "select idEntrenador from entrenador order by idEntrenador";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            combo.removeAllItems();
+            combo.addItem("Seleccione aquí");
+            while (rs.next()) {
+                combo.addItem(rs.getInt("idEntrenador") + "");
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar los entrenadores: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //llena el combo de jefes con "id - nombre"; idExcluir evita que un entrenador sea su propio jefe
+    //(en crear se manda -1 para que salgan todos)
+    public void cargarJefesCombo(JComboBox<String> combo, int idExcluir) {
+        String sql = "select e.idEntrenador, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre from entrenador e inner join persona p on e.idPersona = p.idPersona where e.idEntrenador <> ? order by e.idEntrenador";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idExcluir);
+            ResultSet rs = ps.executeQuery();
+
+            combo.removeAllItems();
+            combo.addItem("Sin jefe");
+            while (rs.next()) {
+                combo.addItem(rs.getInt("idEntrenador") + " - " + rs.getString("nombre"));
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar los jefes: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //obtiene los datos de un entrenador el jefe viene como null cuando no tiene
+    public String[] obtenerEntrenador(int idEntrenador) {
+        String sql = "select concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, e.nvlCertificacion, e.esEntrenadorJefe from entrenador e inner join persona p on e.idPersona = p.idPersona where e.idEntrenador = ?";
+        String[] datos = null;
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idEntrenador);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                //getString regresa null si el valor en la BD es NULL (getInt regresaría 0)
+                datos = new String[]{rs.getString("nombre"), rs.getString("nvlCertificacion"),
+                    rs.getString("esEntrenadorJefe")};
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al obtener el entrenador: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+        return datos;
+    }
+
+    //actualizar un entrenador (idJefe = -1 significa que no tiene jefe)
+    public void actualizarEntrenador(int idEntrenador, String nvlCertificacion, int idJefe) {
+        if (idJefe == idEntrenador) {
+            JOptionPane.showMessageDialog(null, "Un entrenador no puede ser su propio jefe.");
+            return;
+        }
+        String sql = "update entrenador set nvlCertificacion = ?, esEntrenadorJefe = ? where idEntrenador = ?";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setString(1, nvlCertificacion);
+            if (idJefe == -1) {
+                ps.setNull(2, java.sql.Types.INTEGER);
+            } else {
+                ps.setInt(2, idJefe);
+            }
+            ps.setInt(3, idEntrenador);
+            int filas = ps.executeUpdate();
+
+            if (filas > 0) {
+                JOptionPane.showMessageDialog(null, "Entrenador actualizado exitosamente.");
+            } else {
+                JOptionPane.showMessageDialog(null, "No se encontró el entrenador.");
+            }
+            ps.close();
+
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al actualizar el entrenador: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //metodo para mostrar todos los entrenadores con su persona y su jefe
+    public void mostrarEntrenadores(JTable tabla) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "select e.idEntrenador, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, p.fechaNac, p.sexo, p.nacionalidad, pa.nombre as pais, e.nvlCertificacion, case when e.esEntrenadorJefe is null then 'Sin jefe' else concat(e.esEntrenadorJefe, ' - ', concat_ws(' ', pj.primNom, nullif(pj.segNom, ''), pj.primApe, nullif(pj.segApe, ''))) end as jefe from entrenador e inner join persona p on e.idPersona = p.idPersona inner join pais pa on p.idPais = pa.idPais left join entrenador ej on e.esEntrenadorJefe = ej.idEntrenador left join persona pj on ej.idPersona = pj.idPersona order by e.idEntrenador";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                modelo.addRow(new Object[]{rs.getInt("idEntrenador"), rs.getString("nombre"),
+                    rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"),
+                    rs.getString("pais"), rs.getString("nvlCertificacion"), rs.getString("jefe")});
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al mostrar los entrenadores: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //metodo para mostrar un entrenador por su id
+    public void mostrarEntrenadorPorId(JTable tabla, int idEntrenador) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "select e.idEntrenador, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, p.fechaNac, p.sexo, p.nacionalidad, pa.nombre as pais, e.nvlCertificacion, case when e.esEntrenadorJefe is null then 'Sin jefe' else concat(e.esEntrenadorJefe, ' - ', concat_ws(' ', pj.primNom, nullif(pj.segNom, ''), pj.primApe, nullif(pj.segApe, ''))) end as jefe from entrenador e inner join persona p on e.idPersona = p.idPersona inner join pais pa on p.idPais = pa.idPais left join entrenador ej on e.esEntrenadorJefe = ej.idEntrenador left join persona pj on ej.idPersona = pj.idPersona where e.idEntrenador = ?";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idEntrenador);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                modelo.addRow(new Object[]{rs.getInt("idEntrenador"), rs.getString("nombre"),
+                    rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"),
+                    rs.getString("pais"), rs.getString("nvlCertificacion"), rs.getString("jefe")});
+            } else {
+                JOptionPane.showMessageDialog(null, "No existe un entrenador con ese ID.");
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al buscar el entrenador: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //metodo para eliminar un entrenador
+    public void eliminarEntrenador(int idEntrenador) {
+        String sql = "delete from entrenador where idEntrenador = ?";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idEntrenador);
+            int filas = ps.executeUpdate();
+
+            if (filas > 0) {
+                JOptionPane.showMessageDialog(null, "Entrenador eliminado exitosamente.");
+            } else {
+                JOptionPane.showMessageDialog(null, "No se encontró el entrenador.");
+            }
+            ps.close();
+
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al eliminar el entrenador: " + ex.getMessage());
         } finally {
             desconectar();
         }
