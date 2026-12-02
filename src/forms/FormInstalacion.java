@@ -244,7 +244,7 @@ public class FormInstalacion extends javax.swing.JFrame {
         jLabTipoInstalacion.setText("Tipo:");
 
         jCBTipoInstalacion.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jCBTipoInstalacion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "F", "M" }));
+        jCBTipoInstalacion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Estadio", "Gimnasio", "Alberca olímpica", "Velódromo", "Arena", "Pista de atletismo", "Centro acuático", "Campo de tiro", "Polideportivo", "Cancha techada" }));
         jCBTipoInstalacion.addActionListener(this::jCBTipoInstalacionActionPerformed);
 
         jLabel4.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
@@ -301,8 +301,7 @@ public class FormInstalacion extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(18, 18, 18)
-                        .addComponent(jScrollPane1)
-                        .addContainerGap())
+                        .addComponent(jScrollPane1))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(156, 156, 156)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -312,7 +311,8 @@ public class FormInstalacion extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jTFServicio1, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jTFServicio2, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(459, Short.MAX_VALUE)
                 .addComponent(jLabel2)
@@ -390,14 +390,10 @@ public class FormInstalacion extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jTFServicio1, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel4))
-                        .addGap(5, 5, 5)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
-                                .addGap(1, 1, 1)
-                                .addComponent(jLabel10))
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
-                                .addGap(10, 10, 10)
-                                .addComponent(jTFServicio2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(15, 15, 15)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jTFServicio2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel10))
                         .addContainerGap())))
         );
 
