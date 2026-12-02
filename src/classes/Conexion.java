@@ -952,6 +952,209 @@ public class Conexion {
         return datos;
     }
 
+    //llena el combo con las personas que aún no son atletas
+    public void cargarPersonasSinAtleta(JComboBox<String> combo) {
+        String sql = "select p.idPersona, "
+                + "concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre "
+                + "from persona p "
+                + "where p.idPersona not in (select idPersona from atleta) "
+                + "order by p.idPersona";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            combo.removeAllItems();
+            combo.addItem("Seleccione aquí");
+            while (rs.next()) {
+                combo.addItem(rs.getInt("idPersona") + " - " + rs.getString("nombre"));
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar las personas: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //metodo para crear un atleta
+    public void insertarAtleta(int idPersona, String estatura, String peso) {
+        String sql = "insert into atleta(idPersona, estatura, peso) values (?, ?, ?)";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idPersona);
+            ps.setBigDecimal(2, new java.math.BigDecimal(estatura));
+            ps.setBigDecimal(3, new java.math.BigDecimal(peso));
+            ps.executeUpdate();
+
+            JOptionPane.showMessageDialog(null, "Atleta registrado exitosamente.");
+            ps.close();
+
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(null, "La estatura y el peso deben ser números.");
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al registrar el atleta: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //llena el combo con los ids de los atletas registrados
+    public void cargarIdsAtletas(JComboBox<String> combo) {
+        String sql = "select idAtleta from atleta order by idAtleta";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            combo.removeAllItems();
+            combo.addItem("Seleccione aquí");
+            while (rs.next()) {
+                combo.addItem(rs.getInt("idAtleta") + "");
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar los atletas: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //obtiene los datos de un atleta por su id: {nombre, estatura, peso}
+    public String[] obtenerAtleta(int idAtleta) {
+        String sql = "select concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, a.estatura, a.peso from atleta a inner join persona p on a.idPersona = p.idPersona where a.idAtleta = ?";
+        String[] datos = null;
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idAtleta);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                datos = new String[]{rs.getString("nombre"), rs.getString("estatura"), rs.getString("peso")};
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al obtener el atleta: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+        return datos;
+    }
+
+    //actualizar un atleta 
+    public void actualizarAtleta(int idAtleta, String estatura, String peso) {
+        String sql = "update atleta set estatura = ?, peso = ? where idAtleta = ?";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setBigDecimal(1, new java.math.BigDecimal(estatura));
+            ps.setBigDecimal(2, new java.math.BigDecimal(peso));
+            ps.setInt(3, idAtleta);
+            int filas = ps.executeUpdate();
+
+            if (filas > 0) {
+                JOptionPane.showMessageDialog(null, "Atleta actualizado exitosamente.");
+            } else {
+                JOptionPane.showMessageDialog(null, "No se encontró el atleta.");
+            }
+            ps.close();
+
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(null, "La estatura y el peso deben ser números.");
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al actualizar el atleta: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //metodo para mostrar todos los atletas con los datos de su persona
+    public void mostrarAtletas(JTable tabla) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "select a.idAtleta, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, p.fechaNac, p.sexo, p.nacionalidad, pa.nombre as pais, a.estatura, a.peso from atleta a inner join persona p on a.idPersona = p.idPersona inner join pais pa on p.idPais = pa.idPais order by a.idAtleta";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                modelo.addRow(new Object[]{rs.getInt("idAtleta"), rs.getString("nombre"),
+                    rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"),
+                    rs.getString("pais"), rs.getBigDecimal("estatura"), rs.getBigDecimal("peso")});
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al mostrar los atletas: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //metodo para mostrar un atleta por su id
+    public void mostrarAtletaPorId(JTable tabla, int idAtleta) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "select a.idAtleta, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, p.fechaNac, p.sexo, p.nacionalidad, pa.nombre as pais, a.estatura, a.peso from atleta a inner join persona p on a.idPersona = p.idPersona inner join pais pa on p.idPais = pa.idPais where a.idAtleta = ?";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idAtleta);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                modelo.addRow(new Object[]{rs.getInt("idAtleta"), rs.getString("nombre"),
+                    rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"),
+                    rs.getString("pais"), rs.getBigDecimal("estatura"), rs.getBigDecimal("peso")});
+            } else {
+                JOptionPane.showMessageDialog(null, "No existe un atleta con ese ID.");
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al buscar el atleta: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //metodo para eliminar un atleta 
+    public void eliminarAtleta(int idAtleta) {
+        String sql = "delete from atleta where idAtleta = ?";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idAtleta);
+            int filas = ps.executeUpdate();
+
+            if (filas > 0) {
+                JOptionPane.showMessageDialog(null, "Atleta eliminado exitosamente.");
+            } else {
+                JOptionPane.showMessageDialog(null, "No se encontró el atleta.");
+            }
+            ps.close();
+
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al eliminar el atleta: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
     //ACREDITACION
     public void insertarAcreditacion(int idPersona, String nivelAcceso, String fechaEmision, String fechaVencimiento) {
         String sql = "INSERT INTO acreditacion (idPersona, nivelAcceso, fechaEmision, fechaVencimiento) VALUES (?, ?, ?, ?)";
