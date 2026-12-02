@@ -143,27 +143,27 @@ public class FormAcreditacion extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jTabAcreditacion.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
         jTabAcreditacion.setShowGrid(true);
         jScrollPane1.setViewportView(jTabAcreditacion);
         if (jTabAcreditacion.getColumnModel().getColumnCount() > 0) {
             jTabAcreditacion.getColumnModel().getColumn(0).setMinWidth(65);
             jTabAcreditacion.getColumnModel().getColumn(0).setPreferredWidth(65);
             jTabAcreditacion.getColumnModel().getColumn(0).setMaxWidth(65);
-            jTabAcreditacion.getColumnModel().getColumn(1).setMinWidth(50);
-            jTabAcreditacion.getColumnModel().getColumn(1).setPreferredWidth(50);
-            jTabAcreditacion.getColumnModel().getColumn(1).setMaxWidth(50);
-            jTabAcreditacion.getColumnModel().getColumn(2).setMinWidth(280);
-            jTabAcreditacion.getColumnModel().getColumn(2).setMaxWidth(280);
-            jTabAcreditacion.getColumnModel().getColumn(3).setMinWidth(100);
-            jTabAcreditacion.getColumnModel().getColumn(3).setPreferredWidth(100);
-            jTabAcreditacion.getColumnModel().getColumn(3).setMaxWidth(100);
-            jTabAcreditacion.getColumnModel().getColumn(4).setMinWidth(150);
-            jTabAcreditacion.getColumnModel().getColumn(4).setPreferredWidth(150);
-            jTabAcreditacion.getColumnModel().getColumn(4).setMaxWidth(150);
-            jTabAcreditacion.getColumnModel().getColumn(5).setMinWidth(150);
-            jTabAcreditacion.getColumnModel().getColumn(5).setPreferredWidth(150);
-            jTabAcreditacion.getColumnModel().getColumn(5).setMaxWidth(150);
+            jTabAcreditacion.getColumnModel().getColumn(1).setMinWidth(60);
+            jTabAcreditacion.getColumnModel().getColumn(1).setPreferredWidth(60);
+            jTabAcreditacion.getColumnModel().getColumn(1).setMaxWidth(60);
+            jTabAcreditacion.getColumnModel().getColumn(2).setMinWidth(210);
+            jTabAcreditacion.getColumnModel().getColumn(2).setPreferredWidth(210);
+            jTabAcreditacion.getColumnModel().getColumn(2).setMaxWidth(210);
+            jTabAcreditacion.getColumnModel().getColumn(3).setMinWidth(120);
+            jTabAcreditacion.getColumnModel().getColumn(3).setPreferredWidth(120);
+            jTabAcreditacion.getColumnModel().getColumn(3).setMaxWidth(120);
+            jTabAcreditacion.getColumnModel().getColumn(4).setMinWidth(115);
+            jTabAcreditacion.getColumnModel().getColumn(4).setPreferredWidth(115);
+            jTabAcreditacion.getColumnModel().getColumn(4).setMaxWidth(115);
+            jTabAcreditacion.getColumnModel().getColumn(5).setMinWidth(115);
+            jTabAcreditacion.getColumnModel().getColumn(5).setPreferredWidth(115);
+            jTabAcreditacion.getColumnModel().getColumn(5).setMaxWidth(115);
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
@@ -216,7 +216,7 @@ public class FormAcreditacion extends javax.swing.JFrame {
         jLabNivAcreditacion.setText("Nivel de Acceso:");
 
         jCBNivelAcceso.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jCBNivelAcceso.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "villa", "sedes", "todas las zonas" }));
+        jCBNivelAcceso.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Villa", "Sedes", "Todas las zonas" }));
         jCBNivelAcceso.addActionListener(this::jCBNivelAccesoActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -226,52 +226,50 @@ public class FormAcreditacion extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(539, 539, 539)
-                                .addComponent(jLabel1))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(273, 273, 273)
-                                .addComponent(jLabel2)))
-                        .addGap(0, 0, Short.MAX_VALUE))
+                        .addGap(539, 539, 539)
+                        .addComponent(jLabel1))
                     .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(273, 273, 273)
+                        .addComponent(jLabel2)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addContainerGap()
+                                .addComponent(jLabIdAcreditacion)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 263, Short.MAX_VALUE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jLabIdAcreditacion)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 263, Short.MAX_VALUE))
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                                .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                                .addComponent(jLabNivAcreditacion, javax.swing.GroupLayout.DEFAULT_SIZE, 127, Short.MAX_VALUE))
-                                            .addComponent(jLabel6))
-                                        .addGap(32, 32, 32)
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jTFFechaVencimiento)
-                                            .addComponent(jCBNivelAcceso, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                            .addComponent(jTFFechaEmision)))))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                .addGap(14, 14, 14)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(jButAleatorios, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(jButLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                        .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(jLabNivAcreditacion, javax.swing.GroupLayout.DEFAULT_SIZE, 127, Short.MAX_VALUE))
+                                    .addComponent(jLabel6))
+                                .addGap(32, 32, 32)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jButMostrarPorId, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jButOpciones, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(jLabIdPersona)
-                                .addGap(84, 84, 84)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jCBIdAcreditacion, 0, 215, Short.MAX_VALUE)
-                                    .addComponent(jCBIdPersona, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                        .addGap(28, 28, 28)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 819, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap())
+                                    .addComponent(jTFFechaVencimiento)
+                                    .addComponent(jCBNivelAcceso, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jTFFechaEmision)))))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addGap(14, 14, 14)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jButAleatorios, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jButLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jButMostrarPorId, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButOpciones, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabIdPersona)
+                        .addGap(84, 84, 84)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jCBIdAcreditacion, 0, 215, Short.MAX_VALUE)
+                            .addComponent(jCBIdPersona, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                .addGap(28, 28, 28)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 688, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(137, 137, 137))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -561,6 +559,8 @@ public class FormAcreditacion extends javax.swing.JFrame {
             return;
         }
         rnd.seleccionarAleatorio(this.jCBIdPersona, 1);
+        rnd.seleccionarAleatorio(this.jCBNivelAcceso, 1);
+
         String[] datos = rnd.acreditacionAleatoria();
         this.jCBNivelAcceso.setSelectedItem(datos[0]);
         this.jTFFechaEmision.setText(datos[1]);

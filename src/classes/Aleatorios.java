@@ -22,7 +22,7 @@ public class Aleatorios {
     public final String[] tiposDeporte = {"Individual", "Equipo"};
     public final String[] sexos = {"M", "F"};
     public final String[] nivelesCert = {"Nacional", "Continental", "Internacional"};
-    public final String[] nivelesAcceso = {"Villa", "sedes", "Todas las zonas"};
+    public final String[] nivelesAcceso = {"Villa", "Sedes", "Todas las zonas"};
     public final String[] categorias = {"Varonil", "Femenil", "Mixto"};
     public final String[] fases = {"Eliminatoria", "Semifinal", "Final"};
     public final String[] medallas = {"Oro", "Plata", "Bronce"};

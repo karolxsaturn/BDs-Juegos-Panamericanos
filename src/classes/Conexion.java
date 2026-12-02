@@ -964,8 +964,8 @@ public class Conexion {
     public void mostrarAcreditaciones(JTable tabla) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT a.idAcreditacion, "
-                + "CONCAT_WS(' ', p.idPersona, '-', p.primNom, p.primApe) AS persona, "
+        String sql = "SELECT a.idAcreditacion, p.idPersona, "
+                + "CONCAT_WS(' ', p.primNom, p.segNom, p.primApe, p.segApe) AS nombreCompleto, "
                 + "a.nivelAcceso, a.fechaEmision, a.fechaVencimiento "
                 + "FROM acreditacion a "
                 + "INNER JOIN persona p ON a.idPersona = p.idPersona "
@@ -974,13 +974,14 @@ public class Conexion {
             conectar();
             Statement st = conexion.createStatement();
             ResultSet rs = st.executeQuery(sql);
-            Object[] arr = new Object[5];
+            Object[] arr = new Object[6];
             while (rs.next()) {
                 arr[0] = rs.getInt("idAcreditacion");
-                arr[1] = rs.getString("persona");
-                arr[2] = rs.getString("nivelAcceso");
-                arr[3] = rs.getDate("fechaEmision");
-                arr[4] = rs.getDate("fechaVencimiento");
+                arr[1] = rs.getInt("idPersona");
+                arr[2] = rs.getString("nombreCompleto");
+                arr[3] = rs.getString("nivelAcceso");
+                arr[4] = rs.getDate("fechaEmision");
+                arr[5] = rs.getDate("fechaVencimiento");
                 modelo.addRow(arr);
             }
             rs.close();
@@ -996,8 +997,8 @@ public class Conexion {
     public void mostrarAcreditacionPorId(JTable tabla, int idAcreditacion) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT a.idAcreditacion, "
-                + "CONCAT_WS(' ', p.idPersona, '-', p.primNom, p.primApe) AS persona, "
+        String sql = "SELECT a.idAcreditacion, p.idPersona, "
+                + "CONCAT_WS(' ', p.primNom, p.segNom, p.primApe, p.segApe) AS nombreCompleto, "
                 + "a.nivelAcceso, a.fechaEmision, a.fechaVencimiento "
                 + "FROM acreditacion a "
                 + "INNER JOIN persona p ON a.idPersona = p.idPersona "
@@ -1007,13 +1008,14 @@ public class Conexion {
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setInt(1, idAcreditacion);
             ResultSet rs = ps.executeQuery();
-            Object[] arr = new Object[5];
+            Object[] arr = new Object[6];
             while (rs.next()) {
                 arr[0] = rs.getInt("idAcreditacion");
-                arr[1] = rs.getString("persona");
-                arr[2] = rs.getString("nivelAcceso");
-                arr[3] = rs.getDate("fechaEmision");
-                arr[4] = rs.getDate("fechaVencimiento");
+                arr[1] = rs.getInt("idPersona");
+                arr[2] = rs.getString("nombreCompleto");
+                arr[3] = rs.getString("nivelAcceso");
+                arr[4] = rs.getDate("fechaEmision");
+                arr[5] = rs.getDate("fechaVencimiento");
                 modelo.addRow(arr);
             }
             rs.close();
