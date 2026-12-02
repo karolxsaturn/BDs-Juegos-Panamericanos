@@ -33,21 +33,53 @@ public class FormAcreditacion extends javax.swing.JFrame {
 
     public FormAcreditacion() {
         initComponents();
+        this.setLocationRelativeTo(null);
+        this.setResizable(false);
+
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
 
-        //llenar jCBNombrePais con los 37 paises de Aleatorios
-        for (int i = 0; i < rnd.paises.length; i++) {
-            this.jCBIdPersona.addItem(rnd.paises[i][0]);
-        }
-
-        //bloquea abreviatura y subregión porque se llenan solas al elegir pais
-        this.jTFFechaEmision.setEditable(false);
-        this.jTFFechaVencimiento.setEnabled(false);
         this.jLabIdAcreditacion.setVisible(false);
         this.jCBIdAcreditacion.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
+        this.jButAleatorios.setVisible(false);
+
+        this.cnx.cargarIdsAcreditaciones(this.jCBIdAcreditacion);
+        this.cnx.cargarPersonasSinAcreditacion(this.jCBIdPersona);
+    }
+
+    private int obtenerIdPersonaSeleccionada() {
+        String item = this.jCBIdPersona.getSelectedItem() + "";
+        String num = "";
+        for (int i = 0; i < item.length(); i++) {
+            if (item.charAt(i) == ' ') {
+                break;
+            }
+            num = num + item.charAt(i);
+        }
+        return Integer.parseInt(num);
+    }
+
+    private void limpiarCampos() {
+        if (this.jCBIdAcreditacion.getItemCount() > 0) {
+            this.jCBIdAcreditacion.setSelectedIndex(0);
+        }
+        if (this.jCBIdPersona.getItemCount() > 0) {
+            this.jCBIdPersona.setSelectedIndex(0);
+        }
+        if (this.jCBNivelAcceso.getItemCount() > 0) {
+            this.jCBNivelAcceso.setSelectedIndex(0);
+        }
+        this.jTFFechaEmision.setText("");
+        this.jTFFechaVencimiento.setText("");
+    }
+
+    private void habilitarCampos(boolean estado) {
+        this.jCBIdPersona.setEnabled(estado);
+        this.jCBNivelAcceso.setEnabled(estado);
+        this.jTFFechaEmision.setEditable(estado);
+        this.jTFFechaVencimiento.setEditable(estado);
     }
 
     /**
@@ -77,7 +109,7 @@ public class FormAcreditacion extends javax.swing.JFrame {
         jCBIdPersona = new javax.swing.JComboBox<>();
         jTFFechaVencimiento = new javax.swing.JTextField();
         jLabNivAcreditacion = new javax.swing.JLabel();
-        jCBNivAcreditacion = new javax.swing.JComboBox<>();
+        jCBNivelAcceso = new javax.swing.JComboBox<>();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMenItRegresar = new javax.swing.JMenuItem();
@@ -173,9 +205,9 @@ public class FormAcreditacion extends javax.swing.JFrame {
         jLabNivAcreditacion.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabNivAcreditacion.setText("Nivel de Acceso:");
 
-        jCBNivAcreditacion.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jCBNivAcreditacion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "villa", "sedes", "todas las zonas" }));
-        jCBNivAcreditacion.addActionListener(this::jCBNivAcreditacionActionPerformed);
+        jCBNivelAcceso.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jCBNivelAcceso.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "villa", "sedes", "todas las zonas" }));
+        jCBNivelAcceso.addActionListener(this::jCBNivelAccesoActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -209,7 +241,7 @@ public class FormAcreditacion extends javax.swing.JFrame {
                                         .addGap(32, 32, 32)
                                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                             .addComponent(jTFFechaVencimiento)
-                                            .addComponent(jCBNivAcreditacion, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(jCBNivelAcceso, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                             .addComponent(jTFFechaEmision)))))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                                 .addGap(14, 14, 14)
@@ -254,7 +286,7 @@ public class FormAcreditacion extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabNivAcreditacion)
-                            .addComponent(jCBNivAcreditacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jCBNivelAcceso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel5)
@@ -353,14 +385,16 @@ public class FormAcreditacion extends javax.swing.JFrame {
         //y cambia el texto del boton
         opc = "crear";
         this.jButOpciones.setVisible(true);
+        this.jButOpciones.setText("Crear");
         this.jButAleatorios.setVisible(true);
+        this.jButMostrarPorId.setVisible(false);
         this.jLabIdAcreditacion.setVisible(false);
         this.jCBIdAcreditacion.setVisible(false);
-        this.jButOpciones.setText("Crear");
-        this.jButMostrarPorId.setVisible(false);
-        this.jCBIdPersona.setEnabled(true);
-        this.jTFFechaEmision.setEditable(false);
-        this.jTFFechaVencimiento.setEnabled(false);
+
+        this.cnx.cargarPersonasSinAcreditacion(this.jCBIdPersona);
+        this.limpiarCampos();
+        this.habilitarCampos(true);
+
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
     private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
@@ -381,36 +415,68 @@ public class FormAcreditacion extends javax.swing.JFrame {
             switch (opc) {
                 case "crear":
                     if (this.jCBIdPersona.getSelectedIndex() <= 0) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un país.");
+                        JOptionPane.showMessageDialog(this, "Seleccione una persona sin acreditación");
                         return;
                     }
-                    cnx.insertarPais(this.jCBIdPersona.getSelectedItem() + "", this.jTFFechaEmision.getText(), this.jTFFechaVencimiento.getText());
-                    cnx.cargarIdsPaises(jCBIdAcreditacion);
+                    if (this.jCBNivelAcceso.getSelectedIndex() <= 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Seleccione un nivel de acceso.");
+                        return;
+                    }
+                    if (this.jTFFechaEmision.getText().equals("") || this.jTFFechaVencimiento.getText().equals("")) {
+                        JOptionPane.showMessageDialog(rootPane, "Ingrese las fechas de emisión y vencimiento.");
+                        return;
+                    }
+                    int idPer = this.obtenerIdPersonaSeleccionada();
+                    this.cnx.insertarAcreditacion(
+                            idPer,
+                            this.jCBNivelAcceso.getSelectedItem() + "",
+                            this.jTFFechaEmision.getText(),
+                            this.jTFFechaVencimiento.getText()
+                    );
+                    this.cnx.cargarIdsAcreditaciones(this.jCBIdAcreditacion);
+                    this.cnx.cargarPersonasSinAcreditacion(this.jCBIdPersona);
+                    this.limpiarCampos();
                     break;
+
                 case "actualizar":
-                    if (this.idSeleccionado() == -1) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un país.");
+                    if (this.jCBIdAcreditacion.getSelectedIndex() <= 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Seleccione un ID de acreditación");
                         return;
                     }
-                    cnx.actualizarPais(Integer.parseInt(this.jCBIdAcreditacion.getSelectedItem() + ""), this.jCBIdPersona.getSelectedItem() + "", this.jTFFechaEmision.getText(), this.jTFFechaVencimiento.getText());
-                    cnx.cargarIdsPaises(jCBIdAcreditacion);
+                    if (this.jCBNivelAcceso.getSelectedIndex() <= 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Seleccione un nivel de acceso");
+                        return;
+                    }
+                    if (this.jTFFechaEmision.getText().equals("") || this.jTFFechaVencimiento.getText().equals("")) {
+                        JOptionPane.showMessageDialog(rootPane, "Ingrese las fechas de emisión y vencimiento");
+                        return;
+                    }
+                    int idAct = Integer.parseInt(this.jCBIdAcreditacion.getSelectedItem() + "");
+                    this.cnx.actualizarAcreditacion(
+                            idAct,
+                            this.jCBNivelAcceso.getSelectedItem() + "",
+                            this.jTFFechaEmision.getText(),
+                            this.jTFFechaVencimiento.getText()
+                    );
                     break;
+
                 case "mostrar":
-                    cnx.mostrarPaises(jTabAcreditacion);
-                    cnx.cargarIdsPaises(jCBIdAcreditacion);
+                    this.cnx.mostrarAcreditaciones(this.jTabAcreditacion);
+                    this.cnx.cargarIdsAcreditaciones(this.jCBIdAcreditacion);
                     break;
 
                 case "eliminar":
-                    int f = this.jTabAcreditacion.getSelectedRow();
-                    if (f == -1) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un país de la tabla.");
+                    if (this.jCBIdAcreditacion.getSelectedIndex() <= 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Seleccione un ID de acreditación");
+                        return;
                     }
-                    int id = Integer.parseInt(this.jTabAcreditacion.getValueAt(f, 0) + "");
-                    if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de querer eliminar el Pais seleccionado?", "Eliminar", JOptionPane.YES_NO_OPTION) == 0) {
-                        cnx.eliminarPais(id);
-                        cnx.mostrarPaises(jTabAcreditacion);
+                    int idElim = Integer.parseInt(this.jCBIdAcreditacion.getSelectedItem() + "");
+                    if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de eliminar esta acreditación?", "Eliminar", JOptionPane.YES_NO_OPTION) == 0) {
+                        this.cnx.eliminarAcreditacion(idElim);
+                        this.cnx.cargarIdsAcreditaciones(this.jCBIdAcreditacion);
+                        this.cnx.cargarPersonasSinAcreditacion(this.jCBIdPersona);
+                        this.limpiarCampos();
                     }
-                    cnx.cargarIdsPaises(jCBIdAcreditacion);
                     break;
 
                 default:
@@ -428,12 +494,16 @@ public class FormAcreditacion extends javax.swing.JFrame {
         opc = "actualizar";
         this.jButOpciones.setVisible(true);
         this.jButOpciones.setText("Guardar Cambios");
-        this.jCBIdAcreditacion.setEnabled(true);
-        cnx.cargarIdsPaises(this.jCBIdAcreditacion);
         this.jButAleatorios.setVisible(false);
+        this.jButMostrarPorId.setVisible(false);
         this.jLabIdAcreditacion.setVisible(true);
         this.jCBIdAcreditacion.setVisible(true);
-        this.jTFFechaVencimiento.setEnabled(false);
+
+        this.cnx.cargarIdsAcreditaciones(this.jCBIdAcreditacion);
+        this.limpiarCampos();
+        this.habilitarCampos(true);
+        //al actualizar, idPersona no se edita por la relación 1:1 unica
+        this.jCBIdPersona.setEnabled(false);
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
@@ -446,10 +516,10 @@ public class FormAcreditacion extends javax.swing.JFrame {
         this.jButAleatorios.setVisible(false);
         this.jLabIdAcreditacion.setVisible(true);
         this.jCBIdAcreditacion.setVisible(true);
-        cnx.cargarIdsPaises(jCBIdAcreditacion);
-        this.jCBIdPersona.setEnabled(false);
-        this.jTFFechaEmision.setEditable(false);
-        this.jTFFechaVencimiento.setEnabled(false);
+
+        this.cnx.cargarIdsAcreditaciones(this.jCBIdAcreditacion);
+        this.limpiarCampos();
+        this.habilitarCampos(false);
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
@@ -458,15 +528,14 @@ public class FormAcreditacion extends javax.swing.JFrame {
         opc = "eliminar";
         this.jButOpciones.setVisible(true);
         this.jButOpciones.setText("Eliminar");
-        this.jCBIdAcreditacion.setEnabled(true);
-        cnx.cargarIdsPaises(jCBIdAcreditacion);
         this.jButAleatorios.setVisible(false);
+        this.jButMostrarPorId.setVisible(false);
         this.jLabIdAcreditacion.setVisible(true);
         this.jCBIdAcreditacion.setVisible(true);
-        this.jCBIdPersona.setEnabled(false);
-        this.jTFFechaEmision.setEditable(false);
-        this.jTFFechaVencimiento.setEnabled(false);
-        this.jButMostrarPorId.setVisible(false);
+
+        this.cnx.cargarIdsAcreditaciones(this.jCBIdAcreditacion);
+        this.limpiarCampos();
+        this.habilitarCampos(false);
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
@@ -477,56 +546,51 @@ public class FormAcreditacion extends javax.swing.JFrame {
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
-        int f = this.jTabAcreditacion.getRowCount();
-        String[] registrados = new String[f];
-        for (int i = 0; i < f; i++) {
-            registrados[i] = this.jTabAcreditacion.getValueAt(i, 1) + "";
+        if (this.jCBIdPersona.getItemCount() <= 1) {
+            JOptionPane.showMessageDialog(rootPane, "Todas las personas registradas ya tienen acreditación.");
+            return;
         }
-
-        String[] datosPais = rnd.paisAleatorio(registrados);
-        if (datosPais != null) {
-            //se llena abreviatura y subregión solo
-            this.jCBIdPersona.setSelectedItem(datosPais[0]);
-        }
+        rnd.seleccionarAleatorio(this.jCBIdPersona, 1);
+        String[] datos = rnd.acreditacionAleatoria();
+        this.jCBNivelAcceso.setSelectedItem(datos[0]);
+        this.jTFFechaEmision.setText(datos[1]);
+        this.jTFFechaVencimiento.setText(datos[2]);
     }//GEN-LAST:event_jButAleatoriosActionPerformed
 
     private void jButMostrarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButMostrarPorIdActionPerformed
-        int id = this.idSeleccionado();
-        if (id == -1) {
-            JOptionPane.showMessageDialog(rootPane, "Para continuar seleccione un país.");
-            return;
+        int idx = this.jCBIdAcreditacion.getSelectedIndex();
+        if (idx > 0) {
+            int id = Integer.parseInt(this.jCBIdAcreditacion.getSelectedItem() + "");
+            this.cnx.mostrarAcreditacionPorId(this.jTabAcreditacion, id);
+        } else {
+            JOptionPane.showMessageDialog(rootPane, "Seleccione un ID de acreditación.");
         }
-        this.jCBIdAcreditacion.setEnabled(true);
-        cnx.mostrarPaisPorId(jTabAcreditacion, Integer.parseInt(this.jCBIdAcreditacion.getSelectedItem() + ""));
     }//GEN-LAST:event_jButMostrarPorIdActionPerformed
 
     private void jCBIdAcreditacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdAcreditacionActionPerformed
         //se hace un evento del combo para que al seleccionar un id se coloque en los campos de texto
-        if (!opc.equals("actualizar") && !opc.equals("eliminar")) {
-            return;
-        }
+        int idx = this.jCBIdAcreditacion.getSelectedIndex();
+        if (idx > 0 && !opc.equals("crear")) {
+            int id = Integer.parseInt(this.jCBIdAcreditacion.getSelectedItem() + "");
+            String[] a = this.cnx.obtenerAcreditacion(id);
+            if (a != null) {
+                //muestra temporalmente la persona dueña de esa acreditación
+                while (this.jCBIdPersona.getItemCount() > 1) {
+                    this.jCBIdPersona.removeItemAt(1);
+                }
+                this.jCBIdPersona.addItem(a[0]);
+                this.jCBIdPersona.setSelectedIndex(1);
 
-        //limpia los campos de texto 
-        int id = idSeleccionado();
-        if (id == -1) {
-            this.jCBIdPersona.setSelectedIndex(0);
-            this.jTFFechaEmision.setText("");
-            this.jTFFechaVencimiento.setText("");
-            return;
-        }
-
-        //llena los campos de texto
-        String[] p = cnx.obtenerPais(id);
-        if (p != null) {
-            this.jCBIdPersona.setSelectedItem(p[0]);
-            this.jTFFechaEmision.setText(p[1]);
-            this.jTFFechaVencimiento.setText(p[2]);
+                this.jCBNivelAcceso.setSelectedItem(a[1]);
+                this.jTFFechaEmision.setText(a[2]);
+                this.jTFFechaVencimiento.setText(a[3]);
+            }
         }
 
     }//GEN-LAST:event_jCBIdAcreditacionActionPerformed
 
     private void jCBIdPersonaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdPersonaActionPerformed
-        //llena abreviatura y subregión solas
+        //
         int idx = this.jCBIdPersona.getSelectedIndex();
         if (idx > 0) {
             this.jTFFechaEmision.setText(rnd.paises[idx - 1][1]);
@@ -538,9 +602,9 @@ public class FormAcreditacion extends javax.swing.JFrame {
 
     }//GEN-LAST:event_jCBIdPersonaActionPerformed
 
-    private void jCBNivAcreditacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBNivAcreditacionActionPerformed
+    private void jCBNivelAccesoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBNivelAccesoActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jCBNivAcreditacionActionPerformed
+    }//GEN-LAST:event_jCBNivelAccesoActionPerformed
     // obtiene el id de una entidad desde el combo box para poder hacer validaciones
     // para saber si seleccionó algo y si no salta un mensaje de que seleccione
     private int idSeleccionado() {
@@ -576,7 +640,7 @@ public class FormAcreditacion extends javax.swing.JFrame {
     private javax.swing.JButton jButOpciones;
     private javax.swing.JComboBox<String> jCBIdAcreditacion;
     private javax.swing.JComboBox<String> jCBIdPersona;
-    private javax.swing.JComboBox<String> jCBNivAcreditacion;
+    private javax.swing.JComboBox<String> jCBNivelAcceso;
     private javax.swing.JLabel jLabIdAcreditacion;
     private javax.swing.JLabel jLabIdPersona;
     private javax.swing.JLabel jLabNivAcreditacion;
