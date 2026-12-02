@@ -7,6 +7,7 @@ package forms;
 import classes.Aleatorios;
 import classes.Conexion;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -30,16 +31,19 @@ public class FormSede extends javax.swing.JFrame {
 
     //objeto de la clase aleatorios
     private Aleatorios rnd;
+    
+    //modelo de la tabla
+    private DefaultTableModel modelo;
 
     public FormSede() {
         initComponents();
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
+        this.modelo = (DefaultTableModel) this.jTableSedes.getModel();
         this.jLabel11.setVisible(false);
         this.jCBIdSede.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
-
     }
 
     /**
@@ -419,6 +423,7 @@ public class FormSede extends javax.swing.JFrame {
         this.jTFSegNomb.setEditable(true);
         this.jTFPrimApe.setEditable(true);
         this.jTFSegApe.setEditable(true);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
     private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
@@ -490,13 +495,14 @@ public class FormSede extends javax.swing.JFrame {
         this.jCBIdSede.setEnabled(true);
         cnx.cargarIdsSedes(this.jCBIdSede);
         this.jLabel11.setVisible(true);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
         //si el usuario selecciona la opcion "Mostrar" del menú se le asigna ese valor a opc
         //y cambia el texto del boton, ademas de que oculta el boton aleatorios porque ya no se necesita
         opc = "mostrar";
-        this.jButOpciones.setText("Mostrar");
+        this.jButOpciones.setText("Mostrar Todos");
         this.jButOpciones.setVisible(true);
         this.jButMostrarPorId.setVisible(true);
         this.jButAleatorios.setVisible(false);
@@ -509,6 +515,7 @@ public class FormSede extends javax.swing.JFrame {
         this.jTFSegNomb.setEditable(false);
         this.jTFPrimApe.setEditable(false);
         this.jTFSegApe.setEditable(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
@@ -528,6 +535,7 @@ public class FormSede extends javax.swing.JFrame {
         this.jTFSegNomb.setEditable(false);
         this.jTFPrimApe.setEditable(false);
         this.jTFSegApe.setEditable(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
@@ -538,6 +546,8 @@ public class FormSede extends javax.swing.JFrame {
         this.jTFSegNomb.setText("");
         this.jTFPrimApe.setText("");
         this.jTFSegApe.setText("");
+        this.jCBIdSede.setSelectedIndex(0);
+        modelo.setRowCount(0);
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed

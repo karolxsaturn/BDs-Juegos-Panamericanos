@@ -7,6 +7,7 @@ package forms;
 import classes.Aleatorios;
 import classes.Conexion;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -31,10 +32,15 @@ public class FormPais extends javax.swing.JFrame {
     //objeto de la clase aleatorios
     private Aleatorios rnd;
 
+    //modelo de la tabla
+    private DefaultTableModel modelo;
+
+
     public FormPais() {
         initComponents();
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
+        this.modelo = (DefaultTableModel) this.jTablePais.getModel();
 
         //llenar jCBNombrePais con los 37 paises de Aleatorios
         for (int i = 0; i < rnd.paises.length; i++) {
@@ -366,6 +372,7 @@ public class FormPais extends javax.swing.JFrame {
         this.jCBNombrePais.setEnabled(true);
         this.jTFAbreviatura.setEditable(false);
         this.jTFSubregion.setEnabled(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
     private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
@@ -435,11 +442,15 @@ public class FormPais extends javax.swing.JFrame {
         this.jButOpciones.setVisible(true);
         this.jButOpciones.setText("Guardar Cambios");
         this.jCBIdPais.setEnabled(true);
+        this.jTFSubregion.setEnabled(true);
+        this.jTFSubregion.setEnabled(true);
         cnx.cargarIdsPaises(this.jCBIdPais);
         this.jButAleatorios.setVisible(false);
         this.jLabelSeleccionar.setVisible(true);
         this.jCBIdPais.setVisible(true);
         this.jTFSubregion.setEnabled(false);
+        this.jButMostrarPorId.setVisible(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
@@ -456,6 +467,7 @@ public class FormPais extends javax.swing.JFrame {
         this.jCBNombrePais.setEnabled(false);
         this.jTFAbreviatura.setEditable(false);
         this.jTFSubregion.setEnabled(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
@@ -473,13 +485,16 @@ public class FormPais extends javax.swing.JFrame {
         this.jTFAbreviatura.setEditable(false);
         this.jTFSubregion.setEnabled(false);
         this.jButMostrarPorId.setVisible(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
         //limpia los componentes donde el usuario ingresa los datos
         this.jCBNombrePais.setSelectedIndex(0);
+        this.jCBIdPais.setSelectedIndex(0);
         this.jTFAbreviatura.setText("");
         this.jTFSubregion.setText("");
+        modelo.setRowCount(0);
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed

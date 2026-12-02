@@ -7,6 +7,7 @@ package forms;
 import classes.Aleatorios;
 import classes.Conexion;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -30,14 +31,15 @@ public class FormPersona extends javax.swing.JFrame {
 
     //objeto de la clase aleatorios
     private Aleatorios rnd;
+    
+    //modelo de la tabla
+    private DefaultTableModel modelo;
 
     public FormPersona() {
         initComponents();
-        this.setLocationRelativeTo(null);
-        this.setResizable(false);
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
-
+        this.modelo = (DefaultTableModel) this.jTablePersona.getModel();
         this.jLabIdPersona.setVisible(false);
         this.jCBIdPersona.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
@@ -642,6 +644,7 @@ public class FormPersona extends javax.swing.JFrame {
         cnx.cargarIdsPersonas(this.jCBIdPersona);
         cnx.cargarPaisesConNombre(this.jCBIdPais);
         habilitarCampos(true);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
@@ -656,6 +659,7 @@ public class FormPersona extends javax.swing.JFrame {
         this.jCBIdPersona.setVisible(true);
         cnx.cargarIdsPersonas(this.jCBIdPersona);
         habilitarCampos(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
@@ -670,11 +674,11 @@ public class FormPersona extends javax.swing.JFrame {
         this.jCBIdPersona.setVisible(true);
         cnx.cargarIdsPersonas(this.jCBIdPersona);
         habilitarCampos(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
         //limpia los componentes donde el usuario ingresa los datos
-
         this.jTFPrimNombPersona.setText("");
         this.jTFSegNombrePersona.setText("");
         this.jTFPrimApePersona.setText("");
@@ -691,7 +695,8 @@ public class FormPersona extends javax.swing.JFrame {
         this.jTFTelefono2.setText("");
         this.jTFIdioma1.setText("");
         this.jTFIdioma2.setText("");
-
+        this.jCBIdPersona.setSelectedIndex(0);
+        modelo.setRowCount(0);
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed

@@ -31,6 +31,9 @@ public class FormDeporte extends javax.swing.JFrame {
 
     //objeto de la clase aleatorios
     private Aleatorios rnd;
+    
+    //modelo de la tabla
+    private DefaultTableModel modelo;
 
     
     public FormDeporte() {
@@ -40,6 +43,7 @@ public class FormDeporte extends javax.swing.JFrame {
         this.setResizable(false);
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
+        this.modelo = (DefaultTableModel) this.jTabDeporte.getModel();
 
         //ocultar controles de ID y botones de accion hasta elegir opcion
         this.jLabIDeporte.setVisible(false);
@@ -344,7 +348,7 @@ public class FormDeporte extends javax.swing.JFrame {
         this.jButMostrarPorId.setVisible(false);
         this.jLabIDeporte.setVisible(false);
         this.jCBIdDeporte.setVisible(false);
-
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
     private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
@@ -361,7 +365,7 @@ public class FormDeporte extends javax.swing.JFrame {
 
     private void jButOpcionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButOpcionesActionPerformed
         //aqui se evalua el valor de la variable opc, para mandar llamar el metodo correspondiente
-
+        try{
         int idx = this.jCBIdDeporte.getSelectedIndex();
 
         switch (opc) {
@@ -394,6 +398,9 @@ public class FormDeporte extends javax.swing.JFrame {
 
         this.cnx.mostrarDeportes(this.jTabDeporte);
         this.cnx.llenarComboDeportes(this.jCBIdDeporte);
+        }catch(Exception ex){
+            JOptionPane.showMessageDialog(rootPane, "Lo sentimos hubo un error inesperado");
+        }
 
     }//GEN-LAST:event_jButOpcionesActionPerformed
 
@@ -408,7 +415,8 @@ public class FormDeporte extends javax.swing.JFrame {
         this.jLabIDeporte.setVisible(true);
         this.jCBIdDeporte.setVisible(true);
         this.jCBIdDeporte.setEnabled(true);
-
+        this.jButAleatorios.setVisible(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
@@ -422,7 +430,7 @@ public class FormDeporte extends javax.swing.JFrame {
         this.jLabIDeporte.setVisible(true);
         this.jCBIdDeporte.setVisible(true);
         this.jCBIdDeporte.setEnabled(true);
-
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
@@ -436,7 +444,7 @@ public class FormDeporte extends javax.swing.JFrame {
         this.jLabIDeporte.setVisible(true);
         this.jCBIdDeporte.setVisible(true);
         this.jCBIdDeporte.setEnabled(true);
-
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
@@ -444,6 +452,8 @@ public class FormDeporte extends javax.swing.JFrame {
         this.jTFNombreDeporte.setText("");
         this.jTFDescripcionDeporte.setText("");
         this.jCBTipoDeporte.setSelectedIndex(0);
+        this.jCBIdDeporte.setSelectedIndex(0);
+        this.modelo.setRowCount(0);
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
