@@ -343,6 +343,20 @@ public class Aleatorios {
         return new String[]{"" + entero(1, 35), elegir(certificacionesJuez)};
     }
 
+    //genera los atributos propios de entrenador 
+    public String[] entrenadorAleatorio() {
+        return new String[]{nivelCertificacion()};
+    }
+
+    //selecciona el jefe en el combo de entrenadores
+    //el indice 0 es la opcion "sin jefe" (NULL), por eso el jefe real empieza en el indice 1
+    public void seleccionarJefeAleatorio(JComboBox<String> combo) {
+        combo.setSelectedIndex(0);
+        if (combo.getItemCount() > 1 && entero(1, 100) <= 60) {
+            seleccionarAleatorio(combo, 1);
+        }
+    }
+
     //ACREDITACION relación 1:1 con PERSONA
     //genera nivel de acceso, fecha de emision y fecha de vencimiento
     public String[] acreditacionAleatoria() {

@@ -35,6 +35,10 @@ public class FormEntrenador extends javax.swing.JFrame {
         initComponents();
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
+
+        this.setLocationRelativeTo(null);
+        this.setResizable(false);
+
         this.jLabEntrenador.setVisible(false);
         this.jCBIdEntrenador.setVisible(false);
         this.jLabPersona.setVisible(false);
@@ -57,7 +61,6 @@ public class FormEntrenador extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabNvlCertificacion = new javax.swing.JLabel();
-        jTFNvlCert = new javax.swing.JTextField();
         jButAleatorios = new javax.swing.JButton();
         jButOpciones = new javax.swing.JButton();
         jButLimpiar = new javax.swing.JButton();
@@ -70,6 +73,7 @@ public class FormEntrenador extends javax.swing.JFrame {
         jCBIdEntrenador = new javax.swing.JComboBox<>();
         jLabPersona = new javax.swing.JLabel();
         jTFPersona = new javax.swing.JTextField();
+        jCBNivCert = new javax.swing.JComboBox<>();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMenItRegresar = new javax.swing.JMenuItem();
@@ -87,48 +91,35 @@ public class FormEntrenador extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("Entrenador");
 
         jLabel2.setFont(new java.awt.Font("Comic Sans MS", 0, 24)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Seleccione un apartado del menú Opciones para comenzar.");
 
         jLabNvlCertificacion.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabNvlCertificacion.setForeground(new java.awt.Color(0, 0, 0));
         jLabNvlCertificacion.setText("Nivel de Certificacion:");
 
-        jTFNvlCert.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jTFNvlCert.setForeground(new java.awt.Color(0, 0, 0));
-        jTFNvlCert.addActionListener(this::jTFNvlCertActionPerformed);
-
         jButAleatorios.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jButAleatorios.setForeground(new java.awt.Color(0, 0, 0));
         jButAleatorios.setText("Aleatorios");
         jButAleatorios.addActionListener(this::jButAleatoriosActionPerformed);
 
         jButOpciones.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jButOpciones.setForeground(new java.awt.Color(0, 0, 0));
         jButOpciones.setText("Eliga una opción");
         jButOpciones.addActionListener(this::jButOpcionesActionPerformed);
 
         jButLimpiar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jButLimpiar.setForeground(new java.awt.Color(0, 0, 0));
         jButLimpiar.setText("Limpiar");
         jButLimpiar.addActionListener(this::jButLimpiarActionPerformed);
 
         jCBIdPersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jCBIdPersona.setForeground(new java.awt.Color(0, 0, 0));
         jCBIdPersona.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
         jCBIdPersona.addActionListener(this::jCBIdPersonaActionPerformed);
 
         jButMostrarPorId.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jButMostrarPorId.setForeground(new java.awt.Color(0, 0, 0));
         jButMostrarPorId.setText("Mostrar por ID");
         jButMostrarPorId.addActionListener(this::jButMostrarPorIdActionPerformed);
 
         jLabSelPersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabSelPersona.setForeground(new java.awt.Color(0, 0, 0));
         jLabSelPersona.setText(" Seleccione una Persona: ");
 
         jTableEntrenador.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
@@ -170,20 +161,20 @@ public class FormEntrenador extends javax.swing.JFrame {
         }
 
         jLabEntrenador.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabEntrenador.setForeground(new java.awt.Color(0, 0, 0));
         jLabEntrenador.setText(" Seleccione un Entrenador: ");
 
         jCBIdEntrenador.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jCBIdEntrenador.setForeground(new java.awt.Color(0, 0, 0));
         jCBIdEntrenador.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
         jCBIdEntrenador.addActionListener(this::jCBIdEntrenadorActionPerformed);
 
         jLabPersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabPersona.setForeground(new java.awt.Color(0, 0, 0));
         jLabPersona.setText("Persona:");
 
         jTFPersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jTFPersona.setForeground(new java.awt.Color(0, 0, 0));
+
+        jCBNivCert.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jCBNivCert.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Nacional", "Continental", "Internacional" }));
+        jCBNivCert.addActionListener(this::jCBNivCertActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -211,9 +202,9 @@ public class FormEntrenador extends javax.swing.JFrame {
                                 .addComponent(jLabNvlCertificacion)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jTFNvlCert, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jCBIdEntrenador, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 208, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jCBIdPersona, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 208, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addComponent(jCBIdPersona, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 208, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jCBNivCert, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 208, javax.swing.GroupLayout.PREFERRED_SIZE)))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                                 .addComponent(jLabPersona)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -227,7 +218,7 @@ public class FormEntrenador extends javax.swing.JFrame {
                         .addGap(282, 282, 282)
                         .addComponent(jLabel2))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(460, 460, 460)
+                        .addGap(510, 510, 510)
                         .addComponent(jLabel1)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -250,7 +241,7 @@ public class FormEntrenador extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabNvlCertificacion)
-                            .addComponent(jTFNvlCert, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jCBNivCert, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabPersona)
@@ -273,13 +264,11 @@ public class FormEntrenador extends javax.swing.JFrame {
         jMenuBar1.setToolTipText("");
 
         jMenu1.setBackground(new java.awt.Color(181, 199, 223));
-        jMenu1.setForeground(new java.awt.Color(0, 0, 0));
         jMenu1.setText("Menú");
         jMenu1.setFont(new java.awt.Font("Comic Sans MS", 0, 18)); // NOI18N
 
         jMenItRegresar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItRegresar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItRegresar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItRegresar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/menu.png"))); // NOI18N
         jMenItRegresar.setText("Regresar al menú");
         jMenItRegresar.addActionListener(this::jMenItRegresarActionPerformed);
@@ -287,7 +276,6 @@ public class FormEntrenador extends javax.swing.JFrame {
 
         jMenItSalir.setBackground(new java.awt.Color(204, 204, 255));
         jMenItSalir.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItSalir.setForeground(new java.awt.Color(0, 0, 0));
         jMenItSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/salir.png"))); // NOI18N
         jMenItSalir.setText("Salir del programa");
         jMenItSalir.addActionListener(this::jMenItSalirActionPerformed);
@@ -296,13 +284,11 @@ public class FormEntrenador extends javax.swing.JFrame {
         jMenuBar1.add(jMenu1);
 
         jMenu2.setBackground(new java.awt.Color(181, 199, 223));
-        jMenu2.setForeground(new java.awt.Color(0, 0, 0));
         jMenu2.setText("Opciones");
         jMenu2.setFont(new java.awt.Font("Comic Sans MS", 0, 18)); // NOI18N
 
         jMenItCrear.setBackground(new java.awt.Color(204, 204, 255));
         jMenItCrear.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItCrear.setForeground(new java.awt.Color(0, 0, 0));
         jMenItCrear.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/usuario.png"))); // NOI18N
         jMenItCrear.setText("Crear");
         jMenItCrear.addActionListener(this::jMenItCrearActionPerformed);
@@ -310,7 +296,6 @@ public class FormEntrenador extends javax.swing.JFrame {
 
         jMenItActualizar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItActualizar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItActualizar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/actualizar.png"))); // NOI18N
         jMenItActualizar.setText("Actualizar");
         jMenItActualizar.addActionListener(this::jMenItActualizarActionPerformed);
@@ -318,7 +303,6 @@ public class FormEntrenador extends javax.swing.JFrame {
 
         jMenItMostrar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItMostrar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItMostrar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItMostrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/visualizar.png"))); // NOI18N
         jMenItMostrar.setText("Mostrar");
         jMenItMostrar.addActionListener(this::jMenItMostrarActionPerformed);
@@ -326,7 +310,6 @@ public class FormEntrenador extends javax.swing.JFrame {
 
         jMenItEliminar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItEliminar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItEliminar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/eliminar.png"))); // NOI18N
         jMenItEliminar.setText("Eliminar");
         jMenItEliminar.addActionListener(this::jMenItEliminarActionPerformed);
@@ -371,7 +354,7 @@ public class FormEntrenador extends javax.swing.JFrame {
         this.jCBIdEntrenador.setEnabled(true);
         this.jLabPersona.setVisible(false);
         this.jTFPersona.setVisible(false);
-        this.jTFNvlCert.setEditable(true);
+        this.jCBNivCert.setEnabled(true);
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
     private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
@@ -393,39 +376,42 @@ public class FormEntrenador extends javax.swing.JFrame {
                 case "crear":
                     int idP = this.idPersonaSeleccionada();
                     if (idP == -1) {
-                        JOptionPane.showMessageDialog(this, "Seleccione una persona.");
+                        JOptionPane.showMessageDialog(this, "Seleccione una persona");
                         return;
                     }
-                    if (this.jTFNvlCert.getText().equals("")) {
-                        JOptionPane.showMessageDialog(this, "Ingrese el nivel de certificación.");
+                    if (this.jCBNivCert.getSelectedIndex() <= 0) {
+                        JOptionPane.showMessageDialog(this, "Ingrese el nivel de certificación");
                         return;
                     }
                     // cnx.insertarEntrenador(idP, this.jTFNvlCert.getText(), this.idJefeSeleccionado());
                     cnx.cargarPersonasSinEntrenador(jCBIdPersona);
                     cnx.cargarJefesCombo(jCBIdEntrenador, -1);
                     break;
+
                 case "actualizar":
                     int idAct = this.idSeleccionado();
                     if (idAct == -1) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un entrenador.");
+                        JOptionPane.showMessageDialog(this, "Seleccione un entrenador");
                         return;
                     }
-                    if (this.jTFNvlCert.getText().equals("")) {
-                        JOptionPane.showMessageDialog(this, "Ingrese el nivel de certificación.");
+                    if (this.jCBNivCert.getSelectedIndex() <= 0) {
+                        JOptionPane.showMessageDialog(this, "Ingrese el nivel de certificación");
                         return;
                     }
                     //   cnx.actualizarEntrenador(idAct, this.jTFNvlCert.getText(), this.idJefeSeleccionado());
                     cnx.cargarIdsEntrenadores(jCBIdEntrenador);
                     cnx.cargarJefesCombo(jCBIdPersona, -1);
                     break;
+
                 case "mostrar":
                     cnx.mostrarEntrenadores(jTableEntrenador);
                     cnx.cargarIdsEntrenadores(jCBIdEntrenador);
                     break;
+
                 case "eliminar":
                     int idEli = this.idSeleccionado();
                     if (idEli == -1) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un entrenador.");
+                        JOptionPane.showMessageDialog(this, "Seleccione un entrenador");
                         return;
                     }
                     if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de eliminar al entrenador? Sus subordinados quedarán sin jefe.", "Eliminar", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
@@ -465,7 +451,7 @@ public class FormEntrenador extends javax.swing.JFrame {
         this.jLabPersona.setVisible(true);
         this.jTFPersona.setVisible(true);
         this.jTFPersona.setEditable(false);
-        this.jTFNvlCert.setEditable(true);
+        this.jCBNivCert.setEditable(true);
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
@@ -485,7 +471,7 @@ public class FormEntrenador extends javax.swing.JFrame {
         this.jCBIdEntrenador.setEnabled(true);
         this.jLabPersona.setVisible(false);
         this.jTFPersona.setVisible(false);
-        this.jTFNvlCert.setEditable(false);
+        this.jCBNivCert.setEnabled(false);
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
@@ -509,7 +495,7 @@ public class FormEntrenador extends javax.swing.JFrame {
         this.jLabPersona.setVisible(true);
         this.jTFPersona.setVisible(true);
         this.jTFPersona.setEditable(false);
-        this.jTFNvlCert.setEditable(false);
+        this.jCBNivCert.setEnabled(false);
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
@@ -520,41 +506,27 @@ public class FormEntrenador extends javax.swing.JFrame {
         if (jCBIdEntrenador.getItemCount() > 0) {
             this.jCBIdEntrenador.setSelectedIndex(0);
         }
-        this.jTFNvlCert.setText("");
+        this.jCBNivCert.setSelectedIndex(0);
         this.jTFPersona.setText("");
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
-//        String datosEntrenador[] = rnd.();
-//        this.jTFNvlCert.setText(datosAtleta[0]);
-//        rnd.seleccionarAleatorio(jCBIdPersona, 1);
+
+        String[] datosEntrenador = rnd.entrenadorAleatorio();
+        this.seleccionarNivel(datosEntrenador[0]);
+        rnd.seleccionarAleatorio(jCBIdPersona, 1);
+        rnd.seleccionarJefeAleatorio(jCBIdEntrenador);
+
     }//GEN-LAST:event_jButAleatoriosActionPerformed
 
     private void jCBIdPersonaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdPersonaActionPerformed
-        //se hace un evento del combo para que al seleccionar un id se coloque en los campos de texto
-        if (!opc.equals("actualizar") && !opc.equals("eliminar")) {
-            return;
-        }
 
-        //limpia los campos de texto
-        int id = idSeleccionado();
-        if (id == -1) {
-            this.jTFNvlCert.setText("");
-            return;
-        }
-
-        //llena los campos de texto
-        String[] s = cnx.obtenerSede(id);
-        if (s != null) {
-            this.jTFNvlCert.setText(s[0]);
-
-        }
     }//GEN-LAST:event_jCBIdPersonaActionPerformed
 
     private void jButMostrarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButMostrarPorIdActionPerformed
         int id = this.idSeleccionado();
         if (id == -1) {
-            JOptionPane.showMessageDialog(rootPane, "Para continuar seleccione un atleta.");
+            JOptionPane.showMessageDialog(rootPane, "Para continuar seleccione un entrenador");
             return;
         }
         cnx.mostrarEntrenadorPorId(jTableEntrenador, id);
@@ -567,7 +539,7 @@ public class FormEntrenador extends javax.swing.JFrame {
         int id = idSeleccionado();
         if (id == -1) {
             this.jTFPersona.setText("");
-            this.jTFNvlCert.setText("");
+            this.jCBNivCert.setSelectedIndex(0);
             if (comboJefe().getItemCount() > 0) {
                 comboJefe().setSelectedIndex(0);
             }
@@ -576,94 +548,104 @@ public class FormEntrenador extends javax.swing.JFrame {
         String[] e = cnx.obtenerEntrenador(id);
         if (e != null) {
             this.jTFPersona.setText(e[0]);
-            this.jTFNvlCert.setText(e[1]);
+            this.seleccionarNivel(e[1]);
             cnx.cargarJefesCombo(comboJefe(), id);
             this.seleccionarJefe(e[2]);
         }
     }//GEN-LAST:event_jCBIdEntrenadorActionPerformed
 
-    private void jTFNvlCertActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTFNvlCertActionPerformed
+    private void jCBNivCertActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBNivCertActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTFNvlCertActionPerformed
+    }//GEN-LAST:event_jCBNivCertActionPerformed
 
-        // obtiene el id de la entidad desde el combo box para poder hacer validaciones
-        // para saber si seleccionó algo y si no salta un mensaje de que seleccione 
-        private int idSeleccionado() {
-            if (jCBIdEntrenador.getSelectedIndex() <= 0) {
-                return -1;
-            }
-            return Integer.parseInt(jCBIdEntrenador.getSelectedItem() + "");
+    // obtiene el id de la entidad desde el combo box para poder hacer validaciones
+    // para saber si seleccionó algo y si no salta un mensaje de que seleccione 
+    private int idSeleccionado() {
+        if (jCBIdEntrenador.getSelectedIndex() <= 0) {
+            return -1;
         }
+        return Integer.parseInt(jCBIdEntrenador.getSelectedItem() + "");
+    }
 
-        // obtiene el número que está al inicio de un texto como "3 - Juan Pérez"
-        private int extraerId(String texto) {
-            int id = 0;
-            for (int i = 0; i < texto.length(); i++) {
-                char c = texto.charAt(i);
-                if (c < '0' || c > '9') {
-                    break;   // se detiene en el espacio antes del " - "
-                }
-                id = id * 10 + (c - '0');
+    // obtiene el numero que esta al inicio de un texto como "3 - Juan Pérez"
+    private int extraerId(String texto) {
+        int id = 0;
+        for (int i = 0; i < texto.length(); i++) {
+            char c = texto.charAt(i);
+            if (c < '0' || c > '9') {
+                break;   // se detiene en el espacio antes del " - "
             }
-            return id;
+            id = id * 10 + (c - '0');
         }
+        return id;
+    }
 
-        private int idPersonaSeleccionada() {
-            if (jCBIdPersona.getSelectedIndex() <= 0) {
-                return -1;
-            }
-            return extraerId(jCBIdPersona.getSelectedItem() + "");
+    private int idPersonaSeleccionada() {
+        if (jCBIdPersona.getSelectedIndex() <= 0) {
+            return -1;
         }
-        //regresa el combo que en este momento funciona como combo de jefe
+        return extraerId(jCBIdPersona.getSelectedItem() + "");
+    }
 
-        private javax.swing.JComboBox<String> comboJefe() {
-            if (opc.equals("crear")) {
-                return jCBIdEntrenador;
-            }
-            return jCBIdPersona;
+    //regresa el combo que en este momento funciona como combo de jefe
+    private javax.swing.JComboBox<String> comboJefe() {
+        if (opc.equals("crear")) {
+            return jCBIdEntrenador;
         }
+        return jCBIdPersona;
+    }
 
-        //regresa -1 si está en "Sin jefe" (eso se guarda como NULL)
-        private int idJefeSeleccionado() {
-            if (comboJefe().getSelectedIndex() <= 0) {
-                return -1;
-            }
-            return extraerId(comboJefe().getSelectedItem() + "");
+    //regresa -1 si está en "Sin jefe" (eso se guarda como NULL)
+    private int idJefeSeleccionado() {
+        if (comboJefe().getSelectedIndex() <= 0) {
+            return -1;
         }
+        return extraerId(comboJefe().getSelectedItem() + "");
+    }
 
-        //selecciona en el combo de jefe al que tenga ese id (null = "Sin jefe")
-        private void seleccionarJefe(String idJefe) {
-            if (idJefe == null) {
-                comboJefe().setSelectedIndex(0);
+    //selecciona en el combo de jefe al que tenga ese id (null = "Sin jefe")
+    private void seleccionarJefe(String idJefe) {
+        if (idJefe == null) {
+            comboJefe().setSelectedIndex(0);
+            return;
+        }
+        int id = Integer.parseInt(idJefe);
+        for (int i = 1; i < comboJefe().getItemCount(); i++) {
+            if (extraerId(comboJefe().getItemAt(i)) == id) {
+                comboJefe().setSelectedIndex(i);
                 return;
             }
-            int id = Integer.parseInt(idJefe);
-            for (int i = 1; i < comboJefe().getItemCount(); i++) {
-                if (extraerId(comboJefe().getItemAt(i)) == id) {
-                    comboJefe().setSelectedIndex(i);
-                    return;
-                }
+        }
+    }
+
+    private void seleccionarNivel(String nivel) {
+        this.jCBNivCert.setSelectedIndex(0);
+        for (int i = 1; i < jCBNivCert.getItemCount(); i++) {
+            if (jCBNivCert.getItemAt(i).equalsIgnoreCase(nivel)) {
+                jCBNivCert.setSelectedIndex(i);
+                return;
             }
         }
+    }
 
-        /**
-         * @param args the command line arguments
-         */
-        public static void main(String args[]) {
-            /* Set the Nimbus look and feel */
-            //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-            /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-             */
-            try {
-                javax.swing.UIManager.setLookAndFeel(javax.swing.UIManager.getCrossPlatformLookAndFeelClassName());
-            } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-                logger.log(java.util.logging.Level.SEVERE, null, ex);
-            }//</editor-fold>
+         */
+        try {
+            javax.swing.UIManager.setLookAndFeel(javax.swing.UIManager.getCrossPlatformLookAndFeelClassName());
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }//</editor-fold>
 
-            /* Create and display the form */
-            java.awt.EventQueue.invokeLater(() -> new FormEntrenador().setVisible(true));
-        }
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(() -> new FormEntrenador().setVisible(true));
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButAleatorios;
@@ -672,6 +654,7 @@ public class FormEntrenador extends javax.swing.JFrame {
     private javax.swing.JButton jButOpciones;
     private javax.swing.JComboBox<String> jCBIdEntrenador;
     private javax.swing.JComboBox<String> jCBIdPersona;
+    private javax.swing.JComboBox<String> jCBNivCert;
     private javax.swing.JLabel jLabEntrenador;
     private javax.swing.JLabel jLabNvlCertificacion;
     private javax.swing.JLabel jLabPersona;
@@ -689,7 +672,6 @@ public class FormEntrenador extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextField jTFNvlCert;
     private javax.swing.JTextField jTFPersona;
     private javax.swing.JTable jTableEntrenador;
     // End of variables declaration//GEN-END:variables
