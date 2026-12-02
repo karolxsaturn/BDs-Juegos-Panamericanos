@@ -145,11 +145,11 @@ public class FormPersona extends javax.swing.JFrame {
 
             },
             new String [] {
-                "ID Per", "Prim Nombre", "Seg Nombre", "Prim Apellido", "Seg Apellido", "Fecha Nac", "Pais", "Sexo", "Nacionalidad", "Teléfonos", "Idiomas"
+                "ID Per", "Nombre Completo", "Fecha Nac", "Pais", "Sexo", "Nacionalidad", "Teléfonos", "Idiomas"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, false, false, false, false
+                false, false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -164,36 +164,27 @@ public class FormPersona extends javax.swing.JFrame {
             jTablePersona.getColumnModel().getColumn(0).setMinWidth(45);
             jTablePersona.getColumnModel().getColumn(0).setPreferredWidth(45);
             jTablePersona.getColumnModel().getColumn(0).setMaxWidth(45);
-            jTablePersona.getColumnModel().getColumn(1).setMinWidth(95);
-            jTablePersona.getColumnModel().getColumn(1).setPreferredWidth(95);
-            jTablePersona.getColumnModel().getColumn(1).setMaxWidth(110);
+            jTablePersona.getColumnModel().getColumn(1).setMinWidth(210);
+            jTablePersona.getColumnModel().getColumn(1).setPreferredWidth(210);
+            jTablePersona.getColumnModel().getColumn(1).setMaxWidth(210);
             jTablePersona.getColumnModel().getColumn(2).setMinWidth(95);
             jTablePersona.getColumnModel().getColumn(2).setPreferredWidth(95);
-            jTablePersona.getColumnModel().getColumn(2).setMaxWidth(110);
-            jTablePersona.getColumnModel().getColumn(3).setMinWidth(95);
-            jTablePersona.getColumnModel().getColumn(3).setPreferredWidth(95);
-            jTablePersona.getColumnModel().getColumn(3).setMaxWidth(110);
-            jTablePersona.getColumnModel().getColumn(4).setMinWidth(95);
-            jTablePersona.getColumnModel().getColumn(4).setPreferredWidth(95);
-            jTablePersona.getColumnModel().getColumn(4).setMaxWidth(110);
-            jTablePersona.getColumnModel().getColumn(5).setMinWidth(95);
-            jTablePersona.getColumnModel().getColumn(5).setPreferredWidth(95);
-            jTablePersona.getColumnModel().getColumn(5).setMaxWidth(105);
-            jTablePersona.getColumnModel().getColumn(6).setMinWidth(140);
-            jTablePersona.getColumnModel().getColumn(6).setPreferredWidth(140);
-            jTablePersona.getColumnModel().getColumn(6).setMaxWidth(150);
-            jTablePersona.getColumnModel().getColumn(7).setMinWidth(50);
-            jTablePersona.getColumnModel().getColumn(7).setPreferredWidth(50);
-            jTablePersona.getColumnModel().getColumn(7).setMaxWidth(50);
-            jTablePersona.getColumnModel().getColumn(8).setMinWidth(120);
-            jTablePersona.getColumnModel().getColumn(8).setPreferredWidth(120);
-            jTablePersona.getColumnModel().getColumn(8).setMaxWidth(140);
-            jTablePersona.getColumnModel().getColumn(9).setMinWidth(200);
-            jTablePersona.getColumnModel().getColumn(9).setPreferredWidth(200);
-            jTablePersona.getColumnModel().getColumn(9).setMaxWidth(200);
-            jTablePersona.getColumnModel().getColumn(10).setMinWidth(185);
-            jTablePersona.getColumnModel().getColumn(10).setPreferredWidth(185);
-            jTablePersona.getColumnModel().getColumn(10).setMaxWidth(185);
+            jTablePersona.getColumnModel().getColumn(2).setMaxWidth(105);
+            jTablePersona.getColumnModel().getColumn(3).setMinWidth(140);
+            jTablePersona.getColumnModel().getColumn(3).setPreferredWidth(140);
+            jTablePersona.getColumnModel().getColumn(3).setMaxWidth(150);
+            jTablePersona.getColumnModel().getColumn(4).setMinWidth(35);
+            jTablePersona.getColumnModel().getColumn(4).setPreferredWidth(35);
+            jTablePersona.getColumnModel().getColumn(4).setMaxWidth(35);
+            jTablePersona.getColumnModel().getColumn(5).setMinWidth(120);
+            jTablePersona.getColumnModel().getColumn(5).setPreferredWidth(120);
+            jTablePersona.getColumnModel().getColumn(5).setMaxWidth(140);
+            jTablePersona.getColumnModel().getColumn(6).setMinWidth(200);
+            jTablePersona.getColumnModel().getColumn(6).setPreferredWidth(200);
+            jTablePersona.getColumnModel().getColumn(6).setMaxWidth(200);
+            jTablePersona.getColumnModel().getColumn(7).setMinWidth(185);
+            jTablePersona.getColumnModel().getColumn(7).setPreferredWidth(185);
+            jTablePersona.getColumnModel().getColumn(7).setMaxWidth(185);
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N

@@ -474,7 +474,7 @@ public class Conexion {
             desconectar();
         }
     }
-    
+
     //pasar el id de las sedes al combobox
     public void cargarIdsSedes(JComboBox<String> combo) {
         String sql = "select idSede from sede order by idSede";
@@ -498,7 +498,7 @@ public class Conexion {
             desconectar();
         }
     }
-    
+
     //metodo para eliminar sedes
     public void eliminarSede(int idSede) {
         String sql = "delete from sede where idSede = ?";
@@ -539,7 +539,7 @@ public class Conexion {
             ResultSet rs = ps.executeQuery();
 
             if (rs.next()) {
-                datos = new String[]{rs.getString("nombSede"), rs.getString("presupuesto"), rs.getString("primNom"), rs.getString("segNom"), rs.getString("primApe"),rs.getString("SegApe")};
+                datos = new String[]{rs.getString("nombSede"), rs.getString("presupuesto"), rs.getString("primNom"), rs.getString("segNom"), rs.getString("primApe"), rs.getString("SegApe")};
             }
             rs.close();
             ps.close();
@@ -550,7 +550,7 @@ public class Conexion {
         }
         return datos;
     }
-    
+
     //metodo para crear persona
     public void insertarPersona(String primNom, String segNom, String primApe, String segApe,
             String fechaNac, String sexo, int idPais, String nacionalidad,
@@ -737,8 +737,9 @@ public class Conexion {
     public void mostrarPersonas(JTable tabla) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT p.idPersona, p.primNom, p.segNom, p.primApe, p.segApe, p.fechaNac, "
-                + "pa.nombre AS pais, p.sexo, p.nacionalidad, "
+        String sql = "SELECT p.idPersona,"
+                + "CONCAT_WS(' ', p.primNom, p.segNom, p.primApe, p.segApe) AS nombreCompleto, "
+                + " p.fechaNac, pa.nombre AS pais, p.sexo, p.nacionalidad, "
                 + "GROUP_CONCAT(DISTINCT pt.telefono SEPARATOR ', ') AS telefonos, "
                 + "GROUP_CONCAT(DISTINCT pi.idioma SEPARATOR ', ') AS idiomas "
                 + "FROM persona p "
@@ -750,19 +751,16 @@ public class Conexion {
             conectar();
             Statement st = conexion.createStatement();
             ResultSet rs = st.executeQuery(sql);
-            Object[] arr = new Object[11];
+            Object[] arr = new Object[8];
             while (rs.next()) {
                 arr[0] = rs.getInt("idPersona");
-                arr[1] = rs.getString("primNom");
-                arr[2] = rs.getString("segNom");
-                arr[3] = rs.getString("primApe");
-                arr[4] = rs.getString("segApe");
-                arr[5] = rs.getDate("fechaNac");
-                arr[6] = rs.getString("pais");
-                arr[7] = rs.getString("sexo");
-                arr[8] = rs.getString("nacionalidad");
-                arr[9] = rs.getString("telefonos");
-                arr[10] = rs.getString("idiomas");
+                arr[1] = rs.getString("nombreCompleto");
+                arr[2] = rs.getDate("fechaNac");
+                arr[3] = rs.getString("pais");
+                arr[4] = rs.getString("sexo");
+                arr[5] = rs.getString("nacionalidad");
+                arr[6] = rs.getString("telefonos");
+                arr[7] = rs.getString("idiomas");
                 modelo.addRow(arr);
             }
             rs.close();
@@ -779,8 +777,9 @@ public class Conexion {
     public void mostrarPersonaPorId(JTable tabla, int idPersona) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT p.idPersona, p.primNom, p.segNom, p.primApe, p.segApe, p.fechaNac, "
-                + "pa.nombre AS pais, p.sexo, p.nacionalidad, "
+        String sql = "SELECT p.idPersona,"
+                + "CONCAT_WS(' ', p.primNom, p.segNom, p.primApe, p.segApe) AS nombreCompleto, "
+                + "p.fechaNac, pa.nombre AS pais, p.sexo, p.nacionalidad, "
                 + "GROUP_CONCAT(DISTINCT pt.telefono SEPARATOR ', ') AS telefonos, "
                 + "GROUP_CONCAT(DISTINCT pi.idioma SEPARATOR ', ') AS idiomas "
                 + "FROM persona p "
@@ -794,19 +793,16 @@ public class Conexion {
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setInt(1, idPersona);
             ResultSet rs = ps.executeQuery();
-            Object[] arr = new Object[11];
+            Object[] arr = new Object[8];
             while (rs.next()) {
                 arr[0] = rs.getInt("idPersona");
-                arr[1] = rs.getString("primNom");
-                arr[2] = rs.getString("segNom");
-                arr[3] = rs.getString("primApe");
-                arr[4] = rs.getString("segApe");
-                arr[5] = rs.getDate("fechaNac");
-                arr[6] = rs.getString("pais");
-                arr[7] = rs.getString("sexo");
-                arr[8] = rs.getString("nacionalidad");
-                arr[9] = rs.getString("telefonos");
-                arr[10] = rs.getString("idiomas");
+                arr[1] = rs.getString("nombreCompleto");
+                arr[2] = rs.getDate("fechaNac");
+                arr[3] = rs.getString("pais");
+                arr[4] = rs.getString("sexo");
+                arr[5] = rs.getString("nacionalidad");
+                arr[6] = rs.getString("telefonos");
+                arr[7] = rs.getString("idiomas");
                 modelo.addRow(arr);
             }
             rs.close();
