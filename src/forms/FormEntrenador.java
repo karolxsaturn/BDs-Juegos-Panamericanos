@@ -7,6 +7,7 @@ package forms;
 import classes.Aleatorios;
 import classes.Conexion;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -30,11 +31,15 @@ public class FormEntrenador extends javax.swing.JFrame {
 
     //objeto de la clase aleatorios
     private Aleatorios rnd;
+    
+    //modelo de la tabla
+    private DefaultTableModel modelo;
 
     public FormEntrenador() {
         initComponents();
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
+        this.modelo = (DefaultTableModel) this.jTableEntrenador.getModel();
 
         this.setLocationRelativeTo(null);
         this.setResizable(false);
@@ -349,7 +354,7 @@ public class FormEntrenador extends javax.swing.JFrame {
         this.jButOpciones.setVisible(true);
         this.jButAleatorios.setVisible(true);
         this.jButMostrarPorId.setVisible(false);
-        cnx.cargarPersonasSinEntrenador(jCBIdPersona);
+        cnx.cargarPersonasSinRol(jCBIdPersona);
         cnx.cargarJefesCombo(jCBIdEntrenador, -1);
         this.jLabSelPersona.setText(" Seleccione una Persona: ");
         this.jLabEntrenador.setText(" Entrenador jefe: ");
@@ -362,6 +367,7 @@ public class FormEntrenador extends javax.swing.JFrame {
         this.jLabPersona.setVisible(false);
         this.jTFPersona.setVisible(false);
         this.jCBNivCert.setEnabled(true);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
     private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
@@ -391,7 +397,7 @@ public class FormEntrenador extends javax.swing.JFrame {
                         return;
                     }
                     cnx.insertarEntrenador(idP, this.jCBNivCert.getSelectedItem() + "", this.idJefeSeleccionado());
-                    cnx.cargarPersonasSinEntrenador(jCBIdPersona);
+                    cnx.cargarPersonasSinRol(jCBIdPersona);
                     cnx.cargarJefesCombo(jCBIdEntrenador, -1);
                     break;
 
@@ -459,6 +465,7 @@ public class FormEntrenador extends javax.swing.JFrame {
         this.jTFPersona.setVisible(true);
         this.jTFPersona.setEditable(false);
         this.jCBNivCert.setEditable(true);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
@@ -479,6 +486,7 @@ public class FormEntrenador extends javax.swing.JFrame {
         this.jLabPersona.setVisible(false);
         this.jTFPersona.setVisible(false);
         this.jCBNivCert.setEnabled(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
@@ -503,6 +511,7 @@ public class FormEntrenador extends javax.swing.JFrame {
         this.jTFPersona.setVisible(true);
         this.jTFPersona.setEditable(false);
         this.jCBNivCert.setEnabled(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
@@ -515,6 +524,7 @@ public class FormEntrenador extends javax.swing.JFrame {
         }
         this.jCBNivCert.setSelectedIndex(0);
         this.jTFPersona.setText("");
+        this.modelo.setRowCount(0);
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed

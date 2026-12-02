@@ -952,32 +952,35 @@ public class Conexion {
         return datos;
     }
 
-    //llena el combo con las personas que aún no son atletas
-    public void cargarPersonasSinAtleta(JComboBox<String> combo) {
-        String sql = "select p.idPersona, "
-                + "concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre "
-                + "from persona p "
-                + "where p.idPersona not in (select idPersona from atleta) "
-                + "order by p.idPersona";
+    //llena el combo con las personas que aún no tienen rol
+    //llena el combo con las personas que aún no tienen ningún rol (atleta, entrenador ni juez): "3 - Juan Pérez"
+    public void cargarPersonasSinRol(JComboBox<String> combo) {
+    String sql = "select p.idPersona, "
+               + "concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre "
+               + "from persona p "
+               + "where p.idPersona not in (select idPersona from atleta) "
+               + "and p.idPersona not in (select idPersona from entrenador) "
+               + "and p.idPersona not in (select idPersona from juez) "
+               + "order by p.idPersona";
 
-        try {
-            conectar();
-            PreparedStatement ps = conexion.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();
+    try {
+        conectar();
+        PreparedStatement ps = conexion.prepareStatement(sql);
+        ResultSet rs = ps.executeQuery();
 
-            combo.removeAllItems();
-            combo.addItem("Seleccione aquí");
-            while (rs.next()) {
-                combo.addItem(rs.getInt("idPersona") + " - " + rs.getString("nombre"));
-            }
-            rs.close();
-            ps.close();
-        } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Error al cargar las personas: " + ex.getMessage());
-        } finally {
-            desconectar();
+        combo.removeAllItems();
+        combo.addItem("Seleccione aquí");
+        while (rs.next()) {
+            combo.addItem(rs.getInt("idPersona") + " - " + rs.getString("nombre"));
         }
+        rs.close();
+        ps.close();
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(null, "Error al cargar las personas: " + ex.getMessage());
+    } finally {
+        desconectar();
     }
+}
 
     //metodo para crear un atleta
     public void insertarAtleta(int idPersona, String estatura, String peso) {
@@ -1026,7 +1029,7 @@ public class Conexion {
         }
     }
 
-    //obtiene los datos de un atleta por su id: {nombre, estatura, peso}
+    //obtiene los datos de un atleta por su id
     public String[] obtenerAtleta(int idAtleta) {
         String sql = "select concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, a.estatura, a.peso from atleta a inner join persona p on a.idPersona = p.idPersona where a.idAtleta = ?";
         String[] datos = null;
@@ -1150,29 +1153,6 @@ public class Conexion {
 
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(null, "Error al eliminar el atleta: " + ex.getMessage());
-        } finally {
-            desconectar();
-        }
-    }
-
-    //llena el combo con las personas que aún no son jueces
-    public void cargarPersonasSinJuez(JComboBox<String> combo) {
-        String sql = "select p.idPersona, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre from persona p where p.idPersona not in (select idPersona from juez) order by p.idPersona";
-
-        try {
-            conectar();
-            PreparedStatement ps = conexion.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();
-
-            combo.removeAllItems();
-            combo.addItem("Seleccione aquí");
-            while (rs.next()) {
-                combo.addItem(rs.getInt("idPersona") + " - " + rs.getString("nombre"));
-            }
-            rs.close();
-            ps.close();
-        } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Error al cargar las personas: " + ex.getMessage());
         } finally {
             desconectar();
         }
@@ -1369,29 +1349,6 @@ public class Conexion {
             } else {
                 JOptionPane.showMessageDialog(null, "Error al eliminar el juez: " + ex.getMessage());
             }
-        } finally {
-            desconectar();
-        }
-    }
-
-    //llena el combo con las personas que aún no son entrenadores
-    public void cargarPersonasSinEntrenador(JComboBox<String> combo) {
-        String sql = "select p.idPersona, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre from persona p where p.idPersona not in (select idPersona from entrenador) order by p.idPersona";
-
-        try {
-            conectar();
-            PreparedStatement ps = conexion.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();
-
-            combo.removeAllItems();
-            combo.addItem("Seleccione aquí");
-            while (rs.next()) {
-                combo.addItem(rs.getInt("idPersona") + " - " + rs.getString("nombre"));
-            }
-            rs.close();
-            ps.close();
-        } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Error al cargar las personas: " + ex.getMessage());
         } finally {
             desconectar();
         }

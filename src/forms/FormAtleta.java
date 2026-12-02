@@ -7,6 +7,7 @@ package forms;
 import classes.Aleatorios;
 import classes.Conexion;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -30,11 +31,15 @@ public class FormAtleta extends javax.swing.JFrame {
 
     //objeto de la clase aleatorios
     private Aleatorios rnd;
+    
+    //modelo de la tabla
+    private DefaultTableModel modelo;
 
     public FormAtleta() {
         initComponents();
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
+        this.modelo = (DefaultTableModel) this.jTableAtletas.getModel();
         this.jLabelAlt.setVisible(false);
         this.jCBIdAtleta.setVisible(false);
         this.jLabel8.setVisible(false);
@@ -377,7 +382,7 @@ public class FormAtleta extends javax.swing.JFrame {
         this.jButOpciones.setText("Crear");
         this.jButOpciones.setVisible(true);
         this.jButAleatorios.setVisible(true);
-        cnx.cargarPersonasSinAtleta(jCBIdPersona);
+        cnx.cargarPersonasSinRol(jCBIdPersona);
         this.jLabel8.setVisible(false);
         this.jTFPersona.setVisible(false);
         this.jCBIdAtleta.setVisible(false);
@@ -386,6 +391,7 @@ public class FormAtleta extends javax.swing.JFrame {
         this.jTFPeso.setEditable(true);
         this.jButMostrarPorId.setVisible(false);
         this.jLabelAlt.setVisible(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
     private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
@@ -411,7 +417,7 @@ public class FormAtleta extends javax.swing.JFrame {
                         return;
                     }
                     cnx.insertarAtleta(idP, this.jTFEstatura.getText(), this.jTFPeso.getText());
-                    cnx.cargarPersonasSinAtleta(jCBIdPersona);
+                    cnx.cargarPersonasSinRol(jCBIdPersona);
                     cnx.mostrarAtletas(jTableAtletas);
                     break;
                 case "actualizar":
@@ -466,6 +472,7 @@ public class FormAtleta extends javax.swing.JFrame {
         this.jLabel8.setVisible(true);
         cnx.cargarIdsAtletas(this.jCBIdAtleta);
         this.jButMostrarPorId.setVisible(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
@@ -484,6 +491,7 @@ public class FormAtleta extends javax.swing.JFrame {
         this.jTFEstatura.setEditable(false);
         this.jTFPeso.setEditable(false);
         cnx.cargarIdsAtletas(this.jCBIdAtleta);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
@@ -503,6 +511,7 @@ public class FormAtleta extends javax.swing.JFrame {
         this.jTFPeso.setEditable(false);
         this.jCBIdPersona.setVisible(false);
         cnx.cargarIdsAtletas(this.jCBIdAtleta);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
@@ -511,6 +520,7 @@ public class FormAtleta extends javax.swing.JFrame {
         this.jCBIdAtleta.setSelectedIndex(0);
         this.jTFEstatura.setText("");
         this.jTFPeso.setText("");
+        this.modelo.setRowCount(0);
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed

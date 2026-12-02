@@ -7,6 +7,7 @@ package forms;
 import classes.Aleatorios;
 import classes.Conexion;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -30,12 +31,13 @@ public class FormAcreditacion extends javax.swing.JFrame {
 
     //objeto de la clase aleatorios
     private Aleatorios rnd;
+    
+    //modelo de la tabla 
+    private DefaultTableModel modelo;
 
     public FormAcreditacion() {
         initComponents();
-        this.setLocationRelativeTo(null);
-        this.setResizable(false);
-
+        this.modelo = (DefaultTableModel) this.jTabAcreditacion.getModel();
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
 
@@ -401,7 +403,7 @@ public class FormAcreditacion extends javax.swing.JFrame {
         this.cnx.cargarPersonasSinAcreditacion(this.jCBIdPersona);
         this.limpiarCampos();
         this.habilitarCampos(true);
-
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
     private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
@@ -511,6 +513,7 @@ public class FormAcreditacion extends javax.swing.JFrame {
         this.habilitarCampos(true);
         //al actualizar, idPersona no se edita por la relación 1:1 unica
         this.jCBIdPersona.setEnabled(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
@@ -527,6 +530,7 @@ public class FormAcreditacion extends javax.swing.JFrame {
         this.cnx.cargarIdsAcreditaciones(this.jCBIdAcreditacion);
         this.limpiarCampos();
         this.habilitarCampos(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
@@ -539,10 +543,10 @@ public class FormAcreditacion extends javax.swing.JFrame {
         this.jButMostrarPorId.setVisible(false);
         this.jLabIdAcreditacion.setVisible(true);
         this.jCBIdAcreditacion.setVisible(true);
-
         this.cnx.cargarIdsAcreditaciones(this.jCBIdAcreditacion);
         this.limpiarCampos();
         this.habilitarCampos(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
@@ -550,6 +554,7 @@ public class FormAcreditacion extends javax.swing.JFrame {
         this.jCBIdPersona.setSelectedIndex(0);
         this.jTFFechaEmision.setText("");
         this.jTFFechaVencimiento.setText("");
+        this.modelo.setRowCount(0);
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed

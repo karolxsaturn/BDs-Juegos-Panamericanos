@@ -7,6 +7,7 @@ package forms;
 import classes.Aleatorios;
 import classes.Conexion;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -30,12 +31,16 @@ public class FormJuez extends javax.swing.JFrame {
 
     //objeto de la clase aleatorios
     private Aleatorios rnd;
+    
+    //modelo de la tabla
+    private DefaultTableModel modelo;
 
     public FormJuez() {
         initComponents();
         
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
+        this.modelo=(DefaultTableModel) this.jTabJuez.getModel();
         this.jLabelJuez.setVisible(false);
         this.jCBIdJuez.setVisible(false);
         this.jButOpciones.setVisible(false);
@@ -396,7 +401,7 @@ public class FormJuez extends javax.swing.JFrame {
         this.jButOpciones.setVisible(true);
         this.jButAleatorios.setVisible(true);
         this.jButMostrarPorId.setVisible(false);
-        cnx.cargarPersonasSinJuez(jCBIdPersona);
+        cnx.cargarPersonasSinRol(jCBIdPersona);
         cnx.cargarDeportesCombo(jCBIdDeporte);
         this.jLabelSelePersona.setVisible(true);
         this.jCBIdPersona.setVisible(true);
@@ -410,6 +415,7 @@ public class FormJuez extends javax.swing.JFrame {
         this.jTFPersona.setVisible(false);
         this.jTFAniosExp.setEditable(true);
         this.jTFCertificacion.setEditable(true);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
     private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
@@ -451,7 +457,7 @@ public class FormJuez extends javax.swing.JFrame {
                         return;
                     }
                     cnx.insertarJuez(idP, anios, this.jTFCertificacion.getText(), idDep);
-                    cnx.cargarPersonasSinJuez(jCBIdPersona);
+                    cnx.cargarPersonasSinRol(jCBIdPersona);
                     break;
 
                 case "actualizar":
@@ -527,6 +533,7 @@ public class FormJuez extends javax.swing.JFrame {
         this.jTFPersona.setEditable(false);
         this.jTFAniosExp.setEditable(true);
         this.jTFCertificacion.setEditable(true);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
@@ -548,6 +555,7 @@ public class FormJuez extends javax.swing.JFrame {
         this.jCBIdJuez.setVisible(true);
         this.jTFAniosExp.setEditable(false);
         this.jTFCertificacion.setEditable(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
@@ -572,6 +580,7 @@ public class FormJuez extends javax.swing.JFrame {
         this.jTFPersona.setEditable(false);
         this.jTFAniosExp.setEditable(false);
         this.jTFCertificacion.setEditable(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
@@ -582,6 +591,7 @@ public class FormJuez extends javax.swing.JFrame {
         this.jTFAniosExp.setText("");
         this.jTFCertificacion.setText("");
         this.jTFPersona.setText("");
+        modelo.setRowCount(0);
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
