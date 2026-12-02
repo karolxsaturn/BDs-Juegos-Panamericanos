@@ -455,6 +455,7 @@ public class FormPrueba extends javax.swing.JFrame {
                             this.jCBCategoria.getSelectedItem() + "",
                             this.jCBUnidad.getSelectedItem() + ""
                     );
+                    this.cnx.mostrarPruebas(this.jTabPrueba);
                     this.cnx.cargarNumsPrueba(this.jCBNumPrueba);
                     this.limpiarCampos();
                     break;
