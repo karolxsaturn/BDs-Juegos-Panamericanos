@@ -164,13 +164,31 @@ public class FormMenu extends javax.swing.JFrame {
                     this.jCBMenu.setSelectedIndex(0);
                     break;
 
+                case "Atleta":
+                    FormAtleta frmAtl = new FormAtleta();
+                    frmAtl.setVisible(true);
+                    this.jCBMenu.setSelectedIndex(0);
+                    break;
+                    
+                case "Entrenador":
+                    FormEntrenador frmEtr = new FormEntrenador();
+                    frmEtr.setVisible(true);
+                    this.jCBMenu.setSelectedIndex(0);
+                    break;
+                    
+                case "Juez":
+                    FormJuez frmJz = new FormJuez();
+                    frmJz.setVisible(true);
+                    this.jCBMenu.setSelectedIndex(0);
+                    break;
+
                 case "Acreditacion":
                     FormAcreditacion frmAcrd = new FormAcreditacion();
                     frmAcrd.setVisible(true);
                     this.jCBMenu.setSelectedIndex(0);
                     break;
-                    
-                    case "Prueba":
+
+                case "Prueba":
                     FormPrueba frmPrb = new FormPrueba();
                     frmPrb.setVisible(true);
                     this.jCBMenu.setSelectedIndex(0);
