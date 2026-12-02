@@ -228,6 +228,7 @@ public class Conexion {
         return datos;
     }
 
+    //lena un comobox con los paises que ya estan en la tabla
     public void cargarPaisesConNombre(JComboBox<String> combo) {
         String sql = "SELECT nombre FROM pais ORDER BY idPais";
         try {
@@ -251,6 +252,7 @@ public class Conexion {
         }
     }
 
+    //busca un pais por su nombre y da su id 
     public int obtenerIdPaisPorNombre(String nombrePais) {
         String sql = "SELECT idPais FROM pais WHERE nombre = ?";
         int id = -1;
@@ -549,6 +551,50 @@ public class Conexion {
             desconectar();
         }
         return datos;
+    }
+
+    //actualizar una sede 
+    public void actualizarSede(int idSede, String nombSede, double presupuesto, String primNom,
+            String segNom, String primApe, String segApe) {
+        String sql = "update sede set nombSede = ?, presupuesto = ?, primNom = ?, segNom = ?, "
+                + "primApe = ?, segApe = ? where idSede = ?";
+
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setString(1, nombSede);
+            ps.setDouble(2, presupuesto);
+            ps.setString(3, primNom);
+
+            // segNom y segApe son opcionales: si vienen vacíos se guarda null
+            if (segNom == null || segNom.trim().isEmpty()) {
+                ps.setNull(4, java.sql.Types.VARCHAR);
+            } else {
+                ps.setString(4, segNom);
+            }
+
+            ps.setString(5, primApe);
+
+            if (segApe == null || segApe.trim().isEmpty()) {
+                ps.setNull(6, java.sql.Types.VARCHAR);
+            } else {
+                ps.setString(6, segApe);
+            }
+
+            ps.setInt(7, idSede);
+            int filas = ps.executeUpdate();
+
+            if (filas > 0) {
+                JOptionPane.showMessageDialog(null, "Sede actualizada exitosamente.");
+            } else {
+                JOptionPane.showMessageDialog(null, "No se encontró la sede.");
+            }
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al actualizar la sede: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
     }
 
     //metodo para crear persona

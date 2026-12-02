@@ -406,16 +406,16 @@ public class FormPais extends javax.swing.JFrame {
                     break;
 
                 case "eliminar":
-                    int f = this.jTablePais.getSelectedRow();
-                    if (f == -1) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un país de la tabla.");
+                    int idEli = this.idSeleccionado();
+                    if (idEli == -1) {
+                        JOptionPane.showMessageDialog(this, "Seleccione un país.");
+                        return;
                     }
-                    int id = Integer.parseInt(this.jTablePais.getValueAt(f, 0) + "");
-                    if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de querer eliminar el Pais seleccionado?", "Eliminar", JOptionPane.YES_NO_OPTION) == 0) {
-                        cnx.eliminarPais(id);
+                    if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de querer eliminar el país seleccionado?", "Eliminar", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+                        cnx.eliminarPais(idEli);
                         cnx.mostrarPaises(jTablePais);
+                        cnx.cargarIdsPaises(jCBIdPais);
                     }
-                    cnx.cargarIdsPaises(jCBIdPais);
                     break;
 
                 default:
