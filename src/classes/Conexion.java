@@ -1104,4 +1104,131 @@ public class Conexion {
         return datos;
     }
 
+    //PRUEBA
+    public void cargarDeportesCombo(JComboBox<String> combo) {
+        String sql = "SELECT idDeporte, nombre FROM deporte ORDER BY idDeporte";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            while (combo.getItemCount() > 1) {
+                combo.removeItemAt(1);
+            }
+
+            while (rs.next()) {
+                combo.addItem(rs.getInt("idDeporte") + " - " + rs.getString("nombre"));
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar deportes: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void cargarNumsPrueba(JComboBox<String> combo) {
+        String sql = "SELECT numPrueba FROM prueba ORDER BY numPrueba";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            while (combo.getItemCount() > 1) {
+                combo.removeItemAt(1);
+            }
+
+            while (rs.next()) {
+                combo.addItem(rs.getInt("numPrueba") + "");
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar números de prueba: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void insertarPrueba(int idDeporte, String nombre, String categoria, String unidad) {
+        String sql = "INSERT INTO prueba (idDeporte, nombre, categoria, unidad) VALUES (?, ?, ?, ?)";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idDeporte);
+            ps.setString(2, nombre);
+            ps.setString(3, categoria);
+            ps.setString(4, unidad);
+            ps.executeUpdate();
+            ps.close();
+            JOptionPane.showMessageDialog(null, "Prueba registrada correctamente.");
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al insertar prueba: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void mostrarPruebas(JTable tabla) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "SELECT pr.numPrueba, d.nombre AS deporte, pr.nombre, pr.categoria, pr.unidad "
+                + "FROM prueba pr INNER JOIN deporte d ON pr.idDeporte = d.idDeporte "
+                + "ORDER BY pr.numPrueba";
+        try {
+            conectar();
+            Statement st = conexion.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+            Object[] arr = new Object[6];
+            while (rs.next()) {
+                arr[0] = rs.getInt("numPrueba");
+                arr[1] = rs.getInt("idDeporte");
+                arr[2] = rs.getString("deporte");
+                arr[3] = rs.getString("nombre");
+                arr[4] = rs.getString("categoria");
+                arr[5] = rs.getString("unidad");
+                modelo.addRow(arr);
+            }
+            rs.close();
+            st.close();
+            tabla.setModel(modelo);
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al mostrar pruebas: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void mostrarPruebaPorId(JTable tabla, int numPrueba) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "SELECT pr.numPrueba, d.nombre AS deporte, pr.nombre, pr.categoria, pr.unidad "
+                + "FROM prueba pr INNER JOIN deporte d ON pr.idDeporte = d.idDeporte "
+                + "WHERE pr.numPrueba = ?";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, numPrueba);
+            ResultSet rs = ps.executeQuery();
+            Object[] arr = new Object[5];
+            if (rs.next()) {
+                arr[0] = rs.getInt("numPrueba");
+                arr[1] = rs.getInt("idDeporte");
+                arr[2] = rs.getString("deporte");
+                arr[3] = rs.getString("nombre");
+                arr[4] = rs.getString("categoria");
+                arr[5] = rs.getString("unidad");
+                modelo.addRow(arr);
+            }
+            rs.close();
+            ps.close();
+            tabla.setModel(modelo);
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al buscar prueba: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
 }

@@ -10,7 +10,7 @@ import javax.swing.JOptionPane;
 
 /**
  *
- * @author Karol
+ * @author Andre
  */
 public class FormAcreditacion extends javax.swing.JFrame {
 

@@ -92,19 +92,19 @@ public class Aleatorios {
     };
 
     private final String[][] pruebas = {
-        {"100 metros planos", "segundos"},
-        {"400 metros con vallas", "segundos"},
-        {"200 metros libres", "segundos"},
-        {"Salto de longitud", "metros"},
-        {"Salto de altura", "metros"},
-        {"Lanzamiento de jabalina", "metros"},
-        {"Lanzamiento de bala", "metros"},
+        {"100 metros planos", "Segundos"},
+        {"400 metros con vallas", "Segundos"},
+        {"200 metros libres", "Segundos"},
+        {"Salto de longitud", "Metros"},
+        {"Salto de altura", "Metros"},
+        {"Lanzamiento de jabalina", "Metros"},
+        {"Lanzamiento de bala", "Metros"},
         {"Maratón", "minutos"},
-        {"Contrarreloj individual", "minutos"},
+        {"Contrarreloj individual", "Minutos"},
         {"Levantamiento de arranque", "kg"},
-        {"Rutina individual", "puntos"},
-        {"Combate individual", "puntos"},
-        {"Partido por equipos", "puntos"}
+        {"Rutina individual", "Puntos"},
+        {"Combate individual", "Puntos"},
+        {"Partido por equipos", "Puntos"}
     };
 
     private final String[] nombresM = {"Juan", "Carlos", "Luis", "Miguel", "José", "Andrés", "Diego",
