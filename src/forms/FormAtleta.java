@@ -534,7 +534,7 @@ public class FormAtleta extends javax.swing.JFrame {
     }//GEN-LAST:event_jButMostrarPorIdActionPerformed
 
     private void jCBIdAtletaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdAtletaActionPerformed
-        if (!opc.equals("actualizar")) {
+        if (!opc.equals("actualizar")&&!opc.equals("eliminar")) {
             return;
         }
 
