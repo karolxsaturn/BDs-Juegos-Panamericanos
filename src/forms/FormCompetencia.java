@@ -39,28 +39,43 @@ public class FormCompetencia extends javax.swing.JFrame {
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
 
-        //solo lleva crear y mostrar
-        this.jMenItActualizar.setEnabled(false);
-        this.jMenItEliminar.setEnabled(false);
-
         this.jLabIdCompetencia.setVisible(false);
         this.jCBIdCompetencia.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
         this.jButAleatorios.setVisible(false);
 
-        this.cnx.cargarDeportesCombo(this.jCBPrueba);
-        this.cnx.cargarNumsPrueba(this.jCBIdCompetencia);
+        this.cnx.cargarIdsCompetencias(this.jCBIdCompetencia);
+        this.cnx.cargarPruebasCombo(this.jCBPrueba);
+        this.cnx.cargarInstalacionesCombo(this.jCBInstalacion);
+        this.cnx.cargarJuecesCombo(this.jCBIdJuez);
     }
 
-    private int obtenerIdDeporteSeleccionado() {
-        String item = this.jCBPrueba.getSelectedItem() + "";
+    //extrae el primer numero antes del primer espacio 
+    private int obtenerPrimerId(String item) {
         String num = "";
         for (int i = 0; i < item.length(); i++) {
             if (item.charAt(i) == ' ') {
                 break;
             }
             num = num + item.charAt(i);
+        }
+        return Integer.parseInt(num);
+    }
+
+    // Extrae el segundo número entre  -  y  - 
+    private int obtenerSegundoId(String item) {
+        String num = "";
+        int guiones = 0;
+        for (int i = 0; i < item.length(); i++) {
+            char c = item.charAt(i);
+            if (c == '-') {
+                guiones++;
+            } else if (guiones == 1 && c != ' ') {
+                num = num + c;
+            } else if (guiones == 2) {
+                break;
+            }
         }
         return Integer.parseInt(num);
     }
@@ -72,20 +87,24 @@ public class FormCompetencia extends javax.swing.JFrame {
         if (this.jCBPrueba.getItemCount() > 0) {
             this.jCBPrueba.setSelectedIndex(0);
         }
-        this.jTFFechaCompetencia.setText("");
         if (this.jCBInstalacion.getItemCount() > 0) {
             this.jCBInstalacion.setSelectedIndex(0);
         }
         if (this.jCBIdJuez.getItemCount() > 0) {
             this.jCBIdJuez.setSelectedIndex(0);
         }
+        if (this.jCBFase.getItemCount() > 0) {
+            this.jCBFase.setSelectedIndex(0);
+        }
+        this.jTFFecha.setText("");
     }
 
     private void habilitarCampos(boolean estado) {
         this.jCBPrueba.setEnabled(estado);
         this.jCBInstalacion.setEnabled(estado);
-        this.jTFFechaCompetencia.setEditable(estado);
         this.jCBIdJuez.setEnabled(estado);
+        this.jCBFase.setEnabled(estado);
+        this.jTFFecha.setEditable(estado);
     }
 
     /**
@@ -104,7 +123,7 @@ public class FormCompetencia extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jLabPrueba = new javax.swing.JLabel();
         jLabFechaCompe = new javax.swing.JLabel();
-        jTFFechaCompetencia = new javax.swing.JTextField();
+        jTFFecha = new javax.swing.JTextField();
         jLabIdJuez = new javax.swing.JLabel();
         jButAleatorios = new javax.swing.JButton();
         jButOpciones = new javax.swing.JButton();
@@ -187,7 +206,7 @@ public class FormCompetencia extends javax.swing.JFrame {
         jLabFechaCompe.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabFechaCompe.setText("Fecha:");
 
-        jTFFechaCompetencia.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jTFFecha.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
         jLabIdJuez.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabIdJuez.setText("ID Juez:");
@@ -270,7 +289,7 @@ public class FormCompetencia extends javax.swing.JFrame {
                                 .addGap(44, 44, 44)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jCBIdJuez, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(jTFFechaCompetencia)))))
+                                    .addComponent(jTFFecha)))))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addGap(14, 14, 14)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -330,7 +349,7 @@ public class FormCompetencia extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabFechaCompe)
-                            .addComponent(jTFFechaCompetencia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jTFFecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jButLimpiar)
@@ -427,7 +446,9 @@ public class FormCompetencia extends javax.swing.JFrame {
         this.jLabIdCompetencia.setVisible(false);
         this.jCBIdCompetencia.setVisible(false);
 
-        this.cnx.cargarDeportesCombo(this.jCBPrueba);
+        this.cnx.cargarPruebasCombo(this.jCBPrueba);
+        this.cnx.cargarInstalacionesCombo(this.jCBInstalacion);
+        this.cnx.cargarJuecesCombo(this.jCBIdJuez);
         this.limpiarCampos();
         this.habilitarCampos(true);
 
@@ -451,41 +472,98 @@ public class FormCompetencia extends javax.swing.JFrame {
             switch (opc) {
                 case "crear":
                     if (this.jCBPrueba.getSelectedIndex() <= 0) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un deporte");
+                        JOptionPane.showMessageDialog(rootPane, "Seleccione una prueba");
                         return;
                     }
                     if (this.jCBInstalacion.getSelectedIndex() <= 0) {
-                        JOptionPane.showMessageDialog(rootPane, "Ingrese el nombre de la prueba.");
-                        return;
-                    }
-                    if (this.jTFFechaCompetencia.getText().trim().isEmpty()) {
-                        JOptionPane.showMessageDialog(rootPane, "Ingrese el nombre de la prueba.");
+                        JOptionPane.showMessageDialog(rootPane, "Seleccione una instalación");
                         return;
                     }
                     if (this.jCBIdJuez.getSelectedIndex() <= 0) {
-                        JOptionPane.showMessageDialog(rootPane, "Seleccione una unidad.");
+                        JOptionPane.showMessageDialog(rootPane, "Seleccione un juez");
+                        return;
+                    }
+                    if (this.jCBFase.getSelectedIndex() <= 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Seleccione una fase");
+                        return;
+                    }
+                    if (this.jTFFecha.getText().equals("")) {
+                        JOptionPane.showMessageDialog(rootPane, "Ingrese la fecha de la competencia");
                         return;
                     }
 
-                    int idDep = this.obtenerIdDeporteSeleccionado();
-                    this.cnx.insertarPrueba(
-                            idDep,
-                            this.jTFFechaCompetencia.getText(),
-                            this.jCBInstalacion.getSelectedItem() + "",
-                            this.jCBIdJuez.getSelectedItem() + ""
+                    String itemPrueba = this.jCBPrueba.getSelectedItem() + "";
+                    String itemInst = this.jCBInstalacion.getSelectedItem() + "";
+                    String itemJuez = this.jCBIdJuez.getSelectedItem() + "";
+
+                    this.cnx.insertarCompetencia(
+                            this.obtenerPrimerId(itemPrueba),
+                            this.obtenerSegundoId(itemPrueba),
+                            this.obtenerPrimerId(itemInst),
+                            this.obtenerSegundoId(itemInst),
+                            this.obtenerPrimerId(itemJuez),
+                            this.jCBFase.getSelectedItem() + "",
+                            this.jTFFecha.getText()
                     );
-                    this.cnx.mostrarPruebas(this.jTabCompetencia);
-                    this.cnx.cargarNumsPrueba(this.jCBIdCompetencia);
+                    this.cnx.mostrarCompetencias(this.jTabCompetencia);
+                    this.cnx.cargarIdsCompetencias(this.jCBIdCompetencia);
                     this.limpiarCampos();
                     break;
 
+                case "actualizar":
+                    if (this.jCBIdCompetencia.getSelectedIndex() <= 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Seleccione un ID de competencia");
+                        return;
+                    }
+                    if (this.jCBPrueba.getSelectedIndex() <= 0 || this.jCBInstalacion.getSelectedIndex() <= 0
+                            || this.jCBIdJuez.getSelectedIndex() <= 0 || this.jCBFase.getSelectedIndex() <= 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Complete todas las selecciones");
+                        return;
+                    }
+                    if (this.jTFFecha.getText().equals("")) {
+                        JOptionPane.showMessageDialog(rootPane, "Ingrese la fecha de la competencia");
+                        return;
+                    }
+
+                    int idAct = Integer.parseInt(this.jCBIdCompetencia.getSelectedItem() + "");
+                    String itemPruebaAct = this.jCBPrueba.getSelectedItem() + "";
+                    String itemInstAct = this.jCBInstalacion.getSelectedItem() + "";
+                    String itemJuezAct = this.jCBIdJuez.getSelectedItem() + "";
+
+                    this.cnx.actualizarCompetencia(
+                            idAct,
+                            this.obtenerPrimerId(itemPruebaAct),
+                            this.obtenerSegundoId(itemPruebaAct),
+                            this.obtenerPrimerId(itemInstAct),
+                            this.obtenerSegundoId(itemInstAct),
+                            this.obtenerPrimerId(itemJuezAct),
+                            this.jCBFase.getSelectedItem() + "",
+                            this.jTFFecha.getText()
+                    );
+                    this.cnx.mostrarCompetencias(this.jTabCompetencia);
+                    break;
+
                 case "mostrar":
-                    this.cnx.mostrarPruebas(this.jTabCompetencia);
-                    this.cnx.cargarNumsPrueba(this.jCBIdCompetencia);
+                    this.cnx.mostrarCompetencias(this.jTabCompetencia);
+                    this.cnx.cargarIdsCompetencias(this.jCBIdCompetencia);
+                    break;
+
+                case "eliminar":
+                    if (this.jCBIdCompetencia.getSelectedIndex() <= 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Seleccione un ID de competencia.");
+                        return;
+                    }
+                    int idElim = Integer.parseInt(this.jCBIdCompetencia.getSelectedItem() + "");
+                    if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de eliminar esta competencia?", "Eliminar", JOptionPane.YES_NO_OPTION) == 0) {
+                        this.cnx.eliminarCompetencia(idElim);
+                        this.cnx.mostrarCompetencias(this.jTabCompetencia);
+                        this.cnx.cargarIdsCompetencias(this.jCBIdCompetencia);
+                        this.limpiarCampos();
+                    }
                     break;
 
                 default:
-                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
+                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar");
                     return;
             }
         } catch (Exception ex) {
@@ -494,7 +572,21 @@ public class FormCompetencia extends javax.swing.JFrame {
     }//GEN-LAST:event_jButOpcionesActionPerformed
 
     private void jMenItActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItActualizarActionPerformed
+        opc = "actualizar";
+        this.jButOpciones.setVisible(true);
+        this.jButOpciones.setText("Guardar Cambios");
+        this.jButAleatorios.setVisible(false);
+        this.jButMostrarPorId.setVisible(false);
+        this.jLabIdCompetencia.setVisible(true);
+        this.jCBIdCompetencia.setVisible(true);
+        this.jCBIdCompetencia.setEnabled(true);
 
+        this.cnx.cargarIdsCompetencias(this.jCBIdCompetencia);
+        this.cnx.cargarPruebasCombo(this.jCBPrueba);
+        this.cnx.cargarInstalacionesCombo(this.jCBInstalacion);
+        this.cnx.cargarJuecesCombo(this.jCBIdJuez);
+        this.limpiarCampos();
+        this.habilitarCampos(true);
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
@@ -509,13 +601,23 @@ public class FormCompetencia extends javax.swing.JFrame {
         this.jCBIdCompetencia.setVisible(true);
         this.jCBIdCompetencia.setEnabled(true);
 
-        this.cnx.cargarNumsPrueba(this.jCBIdCompetencia);
+        this.cnx.cargarIdsCompetencias(this.jCBIdCompetencia);
         this.limpiarCampos();
         this.habilitarCampos(false);
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
+        this.jButOpciones.setVisible(true);
+        this.jButOpciones.setText("Eliminar");
+        this.jButAleatorios.setVisible(false);
+        this.jButMostrarPorId.setVisible(false);
+        this.jLabIdCompetencia.setVisible(true);
+        this.jCBIdCompetencia.setVisible(true);
+        this.jCBIdCompetencia.setEnabled(true);
 
+        this.cnx.cargarIdsCompetencias(this.jCBIdCompetencia);
+        this.limpiarCampos();
+        this.habilitarCampos(false);
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
@@ -523,29 +625,43 @@ public class FormCompetencia extends javax.swing.JFrame {
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
-        if (this.jCBPrueba.getItemCount() <= 1) {
-            JOptionPane.showMessageDialog(rootPane, "Primero registra al menos un deporte.");
+        if (this.jCBPrueba.getItemCount() <= 1 || this.jCBInstalacion.getItemCount() <= 1 || this.jCBIdJuez.getItemCount() <= 1) {
+            JOptionPane.showMessageDialog(rootPane, "Asegúrate de tener registradas al menos una prueba, una instalación y un juez.");
             return;
         }
         rnd.seleccionarAleatorio(this.jCBPrueba, 1);
-        String[] datos = rnd.pruebaAleatoria();
-        this.jTFFechaCompetencia.setText(datos[0]);
-        this.jCBInstalacion.setSelectedItem(datos[1]);
-        this.jCBIdJuez.setSelectedItem(datos[2]);
+        rnd.seleccionarAleatorio(this.jCBInstalacion, 1);
+        rnd.seleccionarAleatorio(this.jCBIdJuez, 1);
+
+        String[] datos = rnd.competenciaAleatoria();
+        this.jCBFase.setSelectedItem(datos[0]);
+        this.jTFFecha.setText(datos[1]);
 
     }//GEN-LAST:event_jButAleatoriosActionPerformed
 
     private void jButMostrarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButMostrarPorIdActionPerformed
-        int id = this.idSeleccionado();
-        if (id == -1) {
-            JOptionPane.showMessageDialog(rootPane, "Seleccione un número de prueba.");
-            return;
+        int idx = this.jCBIdCompetencia.getSelectedIndex();
+        if (idx > 0) {
+            int id = Integer.parseInt(this.jCBIdCompetencia.getSelectedItem() + "");
+            this.cnx.mostrarCompetenciaPorId(this.jTabCompetencia, id);
+        } else {
+            JOptionPane.showMessageDialog(rootPane, "Seleccione un ID de competencia.");
         }
-        this.cnx.mostrarPruebaPorId(this.jTabCompetencia, id);
     }//GEN-LAST:event_jButMostrarPorIdActionPerformed
 
     private void jCBIdCompetenciaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdCompetenciaActionPerformed
-
+        int idx = this.jCBIdCompetencia.getSelectedIndex();
+        if (idx > 0 && !opc.equals("crear")) {
+            int id = Integer.parseInt(this.jCBIdCompetencia.getSelectedItem() + "");
+            String[] c = this.cnx.obtenerCompetencia(id);
+            if (c != null) {
+                this.jCBPrueba.setSelectedItem(c[0]);
+                this.jCBInstalacion.setSelectedItem(c[1]);
+                this.jCBIdJuez.setSelectedItem(c[2]);
+                this.jCBFase.setSelectedItem(c[3]);
+                this.jTFFecha.setText(c[4]);
+            }
+        }
     }//GEN-LAST:event_jCBIdCompetenciaActionPerformed
 
     private void jCBPruebaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBPruebaActionPerformed
@@ -621,7 +737,7 @@ public class FormCompetencia extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextField jTFFechaCompetencia;
+    private javax.swing.JTextField jTFFecha;
     private javax.swing.JTable jTabCompetencia;
     // End of variables declaration//GEN-END:variables
 }

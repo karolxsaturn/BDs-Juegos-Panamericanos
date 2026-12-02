@@ -200,6 +200,18 @@ public class FormMenu extends javax.swing.JFrame {
                     this.jCBMenu.setSelectedIndex(0);
                     break;
 
+                case "Competencia":
+                    FormCompetencia frmCompe = new FormCompetencia();
+                    frmCompe.setVisible(true);
+                    this.jCBMenu.setSelectedIndex(0);
+                    break;
+
+                case "Atletas y Competencias":
+                    FormAtletaCompetencia frmAtlCompe = new FormAtletaCompetencia();
+                    frmAtlCompe.setVisible(true);
+                    this.jCBMenu.setSelectedIndex(0);
+                    break;
+
                 default:
                     JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
                     return;

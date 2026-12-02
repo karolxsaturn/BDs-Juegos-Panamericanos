@@ -224,7 +224,7 @@
                                   <EmptySpace min="44" pref="44" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Component id="jCBIdJuez" max="32767" attributes="0"/>
-                                      <Component id="jTFFechaCompetencia" max="32767" attributes="0"/>
+                                      <Component id="jTFFecha" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                           </Group>
@@ -303,7 +303,7 @@
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="jLabFechaCompe" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jTFFechaCompetencia" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="jTFFecha" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace max="32767" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
@@ -438,7 +438,7 @@
             <Property name="text" type="java.lang.String" value="Fecha:"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JTextField" name="jTFFechaCompetencia">
+        <Component class="javax.swing.JTextField" name="jTFFecha">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Comic Sans MS" size="15" style="0"/>

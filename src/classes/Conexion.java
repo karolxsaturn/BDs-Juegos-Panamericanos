@@ -1701,4 +1701,446 @@ public class Conexion {
         }
     }
 
+    //COMPETENCIA
+    public void cargarIdsCompetencias(javax.swing.JComboBox<String> combo) {
+        while (combo.getItemCount() > 1) {
+            combo.removeItemAt(1);
+        }
+        String sql = "SELECT idCompetencia FROM competencia ORDER BY idCompetencia";
+        try {
+            conectar();
+            Statement st = conexion.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+            while (rs.next()) {
+                combo.addItem(rs.getInt("idCompetencia") + "");
+            }
+            rs.close();
+            st.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar competencias: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void cargarPruebasCombo(javax.swing.JComboBox<String> combo) {
+        while (combo.getItemCount() > 1) {
+            combo.removeItemAt(1);
+        }
+        String sql = "SELECT idDeporte, numPrueba, nombre, categoria FROM prueba ORDER BY numPrueba";
+        try {
+            conectar();
+            Statement st = conexion.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+            // ???
+            while (rs.next()) {
+                combo.addItem(rs.getInt("idDeporte") + " - " + rs.getInt("numPrueba") + " - "
+                        + rs.getString("nombre") + " (" + rs.getString("categoria") + ")");
+            }
+            rs.close();
+            st.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar pruebas: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void cargarInstalacionesCombo(javax.swing.JComboBox<String> combo) {
+        while (combo.getItemCount() > 1) {
+            combo.removeItemAt(1);
+        }
+        String sql = "SELECT idSede, numInstalacion, nombre FROM instalacion ORDER BY numInstalacion";
+        try {
+            conectar();
+            Statement st = conexion.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+            // ???
+            while (rs.next()) {
+                combo.addItem(rs.getInt("idSede") + " - " + rs.getInt("numInstalacion") + " - " + rs.getString("nombre"));
+            }
+            rs.close();
+            st.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar instalaciones: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void cargarJuecesCombo(javax.swing.JComboBox<String> combo) {
+        while (combo.getItemCount() > 1) {
+            combo.removeItemAt(1);
+        }
+        String sql = "SELECT j.idJuez, p.primNom, p.primApe "
+                + "FROM juez j INNER JOIN persona p ON j.idPersona = p.idPersona "
+                + "ORDER BY j.idJuez";
+        try {
+            conectar();
+            Statement st = conexion.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+            //???
+            while (rs.next()) {
+                combo.addItem(rs.getInt("idJuez") + " - " + rs.getString("primNom") + " " + rs.getString("primApe"));
+            }
+            rs.close();
+            st.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar jueces: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void insertarCompetencia(int idDeporte, int numPrueba, int idSede, int numInstalacion,
+            int idJuez, String fase, String fecha) {
+        String sql = "INSERT INTO competencia (idDeporte, numPrueba, idSede, numInstalacion, idJuez, fase, fecha) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idDeporte);
+            ps.setInt(2, numPrueba);
+            ps.setInt(3, idSede);
+            ps.setInt(4, numInstalacion);
+            ps.setInt(5, idJuez);
+            ps.setString(6, fase);
+            ps.setString(7, fecha);
+            ps.executeUpdate();
+            ps.close();
+            JOptionPane.showMessageDialog(null, "Competencia registrada correctamente.");
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al registrar competencia: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void actualizarCompetencia(int idCompetencia, int idDeporte, int numPrueba, int idSede,
+            int numInstalacion, int idJuez, String fase, String fecha) {
+        String sql = "UPDATE competencia SET idDeporte=?, numPrueba=?, idSede=?, numInstalacion=?, "
+                + "idJuez=?, fase=?, fecha=? WHERE idCompetencia=?";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idDeporte);
+            ps.setInt(2, numPrueba);
+            ps.setInt(3, idSede);
+            ps.setInt(4, numInstalacion);
+            ps.setInt(5, idJuez);
+            ps.setString(6, fase);
+            ps.setString(7, fecha);
+            ps.setInt(8, idCompetencia);
+            ps.executeUpdate();
+            ps.close();
+            JOptionPane.showMessageDialog(null, "Competencia actualizada correctamente.");
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al actualizar competencia: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void eliminarCompetencia(int idCompetencia) {
+        String sql = "DELETE FROM competencia WHERE idCompetencia=?";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idCompetencia);
+            ps.executeUpdate();
+            ps.close();
+            JOptionPane.showMessageDialog(null, "Competencia eliminada correctamente.");
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al eliminar competencia: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void mostrarCompetencias(JTable tabla) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "SELECT c.idCompetencia, d.nombre AS deporte, "
+                + "CONCAT(pr.nombre, ' (', pr.categoria, ')') AS prueba, "
+                + "s.nombSede, i.nombre AS instalacion, "
+                + "CONCAT(p.primNom, ' ', p.primApe) AS juez, "
+                + "c.fase, c.fecha "
+                + "FROM competencia c "
+                + "INNER JOIN prueba pr ON c.idDeporte = pr.idDeporte AND c.numPrueba = pr.numPrueba "
+                + "INNER JOIN deporte d ON pr.idDeporte = d.idDeporte "
+                + "INNER JOIN instalacion i ON c.idSede = i.idSede AND c.numInstalacion = i.numInstalacion "
+                + "INNER JOIN sede s ON i.idSede = s.idSede "
+                + "INNER JOIN juez j ON c.idJuez = j.idJuez "
+                + "INNER JOIN persona p ON j.idPersona = p.idPersona "
+                + "ORDER BY c.idCompetencia";
+        try {
+            conectar();
+            Statement st = conexion.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+            Object[] arr = new Object[8];
+            while (rs.next()) {
+                arr[0] = rs.getInt("idCompetencia");
+                arr[1] = rs.getString("deporte");
+                arr[2] = rs.getString("prueba");
+                arr[3] = rs.getString("nombSede");
+                arr[4] = rs.getString("instalacion");
+                arr[5] = rs.getString("juez");
+                arr[6] = rs.getString("fase");
+                arr[7] = rs.getDate("fecha");
+                modelo.addRow(arr);
+            }
+            rs.close();
+            st.close();
+            tabla.setModel(modelo);
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al mostrar competencias: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void mostrarCompetenciaPorId(JTable tabla, int idCompetencia) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "SELECT c.idCompetencia, d.nombre AS deporte, "
+                + "CONCAT(pr.nombre, ' (', pr.categoria, ')') AS prueba, "
+                + "s.nombSede, i.nombre AS instalacion, "
+                + "CONCAT(p.primNom, ' ', p.primApe) AS juez, "
+                + "c.fase, c.fecha "
+                + "FROM competencia c "
+                + "INNER JOIN prueba pr ON c.idDeporte = pr.idDeporte AND c.numPrueba = pr.numPrueba "
+                + "INNER JOIN deporte d ON pr.idDeporte = d.idDeporte "
+                + "INNER JOIN instalacion i ON c.idSede = i.idSede AND c.numInstalacion = i.numInstalacion "
+                + "INNER JOIN sede s ON i.idSede = s.idSede "
+                + "INNER JOIN juez j ON c.idJuez = j.idJuez "
+                + "INNER JOIN persona p ON j.idPersona = p.idPersona "
+                + "WHERE c.idCompetencia = ?";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idCompetencia);
+            ResultSet rs = ps.executeQuery();
+            Object[] arr = new Object[8];
+            while (rs.next()) {
+                arr[0] = rs.getInt("idCompetencia");
+                arr[1] = rs.getString("deporte");
+                arr[2] = rs.getString("prueba");
+                arr[3] = rs.getString("nombSede");
+                arr[4] = rs.getString("instalacion");
+                arr[5] = rs.getString("juez");
+                arr[6] = rs.getString("fase");
+                arr[7] = rs.getDate("fecha");
+                modelo.addRow(arr);
+            }
+            rs.close();
+            ps.close();
+            tabla.setModel(modelo);
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al consultar competencia: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public String[] obtenerCompetencia(int idCompetencia) {
+        String sql = "SELECT c.idDeporte, c.numPrueba, pr.nombre AS nomPrueba, pr.categoria, "
+                + "c.idSede, c.numInstalacion, i.nombre AS nomInst, "
+                + "c.idJuez, p.primNom, p.primApe, c.fase, c.fecha "
+                + "FROM competencia c "
+                + "INNER JOIN prueba pr ON c.idDeporte = pr.idDeporte AND c.numPrueba = pr.numPrueba "
+                + "INNER JOIN instalacion i ON c.idSede = i.idSede AND c.numInstalacion = i.numInstalacion "
+                + "INNER JOIN juez j ON c.idJuez = j.idJuez "
+                + "INNER JOIN persona p ON j.idPersona = p.idPersona "
+                + "WHERE c.idCompetencia = ?";
+        String[] datos = null;
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idCompetencia);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                String pruebaTexto = rs.getInt("idDeporte") + " - " + rs.getInt("numPrueba") + " - "
+                        + rs.getString("nomPrueba") + " (" + rs.getString("categoria") + ")";
+                String instTexto = rs.getInt("idSede") + " - " + rs.getInt("numInstalacion") + " - " + rs.getString("nomInst");
+                String juezTexto = rs.getInt("idJuez") + " - " + rs.getString("primNom") + " " + rs.getString("primApe");
+                datos = new String[]{
+                    pruebaTexto,
+                    instTexto,
+                    juezTexto,
+                    rs.getString("fase"),
+                    rs.getString("fecha")
+                };
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al obtener competencia: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+        return datos;
+    }
+
+    //ATLETA_COMPETENCIA
+    public void cargarCompetenciasCombo(javax.swing.JComboBox<String> combo) {
+        while (combo.getItemCount() > 1) {
+            combo.removeItemAt(1);
+        }
+        String sql = "SELECT c.idCompetencia, pr.nombre, pr.categoria, c.fase "
+                + "FROM competencia c "
+                + "INNER JOIN prueba pr ON c.idDeporte = pr.idDeporte AND c.numPrueba = pr.numPrueba "
+                + "ORDER BY c.idCompetencia";
+        try {
+            conectar();
+            Statement st = conexion.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+            while (rs.next()) {
+                combo.addItem(rs.getInt("idCompetencia") + " - " + rs.getString("nombre")
+                        + " (" + rs.getString("categoria") + " - " + rs.getString("fase") + ")");
+            }
+            rs.close();
+            st.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar competencias: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void cargarAtletasCombo(javax.swing.JComboBox<String> combo) {
+        while (combo.getItemCount() > 1) {
+            combo.removeItemAt(1);
+        }
+        String sql = "SELECT a.idAtleta, p.primNom, p.primApe "
+                + "FROM atleta a INNER JOIN persona p ON a.idPersona = p.idPersona "
+                + "ORDER BY a.idAtleta";
+        try {
+            conectar();
+            Statement st = conexion.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+            while (rs.next()) {
+                combo.addItem(rs.getInt("idAtleta") + " - " + rs.getString("primNom") + " " + rs.getString("primApe"));
+            }
+            rs.close();
+            st.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar atletas: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void insertarAtletaCompetencia(int idAtleta, int idCompetencia, String marca, String lugar, String medalla) {
+        String sql = "INSERT INTO atleta_competencia (idAtleta, idCompetencia, marca, lugar, medalla) "
+                + "VALUES (?, ?, ?, ?, ?)";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idAtleta);
+            ps.setInt(2, idCompetencia);
+
+            if (marca.equals("")) {
+                ps.setNull(3, java.sql.Types.DECIMAL);
+            } else {
+                ps.setDouble(3, Double.parseDouble(marca));
+            }
+
+            if (lugar.equals("")) {
+                ps.setNull(4, java.sql.Types.INTEGER);
+            } else {
+                ps.setInt(4, Integer.parseInt(lugar));
+            }
+
+            if (medalla.equals("") || medalla.equals("Seleccione aquí")) {
+                ps.setNull(5, java.sql.Types.VARCHAR);
+            } else {
+                ps.setString(5, medalla);
+            }
+
+            ps.executeUpdate();
+            ps.close();
+            JOptionPane.showMessageDialog(null, "Participación registrada correctamente.");
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al registrar participación (verifica que el atleta no esté ya inscrito en esta competencia): " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void mostrarAtletaCompetencias(JTable tabla) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "SELECT ac.idCompetencia, CONCAT(pr.nombre, ' (', c.fase, ')') AS prueba, "
+                + "ac.idAtleta, CONCAT(p.primNom, ' ', p.primApe) AS atleta, "
+                + "ac.marca, ac.lugar, ac.medalla "
+                + "FROM atleta_competencia ac "
+                + "INNER JOIN competencia c ON ac.idCompetencia = c.idCompetencia "
+                + "INNER JOIN prueba pr ON c.idDeporte = pr.idDeporte AND c.numPrueba = pr.numPrueba "
+                + "INNER JOIN atleta a ON ac.idAtleta = a.idAtleta "
+                + "INNER JOIN persona p ON a.idPersona = p.idPersona "
+                + "ORDER BY ac.idCompetencia, ac.lugar";
+        try {
+            conectar();
+            Statement st = conexion.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+            Object[] arr = new Object[7];
+            while (rs.next()) {
+                arr[0] = rs.getInt("idCompetencia");
+                arr[1] = rs.getString("prueba");
+                arr[2] = rs.getInt("idAtleta");
+                arr[3] = rs.getString("atleta");
+                arr[4] = rs.getObject("marca");
+                arr[5] = rs.getObject("lugar");
+                arr[6] = rs.getString("medalla");
+                modelo.addRow(arr);
+            }
+            rs.close();
+            st.close();
+            tabla.setModel(modelo);
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al mostrar participaciones: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void mostrarParticipantesPorCompetencia(JTable tabla, int idCompetencia) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "SELECT ac.idCompetencia, CONCAT(pr.nombre, ' (', c.fase, ')') AS prueba, "
+                + "ac.idAtleta, CONCAT(p.primNom, ' ', p.primApe) AS atleta, "
+                + "ac.marca, ac.lugar, ac.medalla "
+                + "FROM atleta_competencia ac "
+                + "INNER JOIN competencia c ON ac.idCompetencia = c.idCompetencia "
+                + "INNER JOIN prueba pr ON c.idDeporte = pr.idDeporte AND c.numPrueba = pr.numPrueba "
+                + "INNER JOIN atleta a ON ac.idAtleta = a.idAtleta "
+                + "INNER JOIN persona p ON a.idPersona = p.idPersona "
+                + "WHERE ac.idCompetencia = ? "
+                + "ORDER BY ac.lugar";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idCompetencia);
+            ResultSet rs = ps.executeQuery();
+            Object[] arr = new Object[7];
+            while (rs.next()) {
+                arr[0] = rs.getInt("idCompetencia");
+                arr[1] = rs.getString("prueba");
+                arr[2] = rs.getInt("idAtleta");
+                arr[3] = rs.getString("atleta");
+                arr[4] = rs.getObject("marca");
+                arr[5] = rs.getObject("lugar");
+                arr[6] = rs.getString("medalla");
+                modelo.addRow(arr);
+            }
+            rs.close();
+            ps.close();
+            tabla.setModel(modelo);
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al consultar competencia: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
 }

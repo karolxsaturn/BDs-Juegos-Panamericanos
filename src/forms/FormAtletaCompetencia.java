@@ -39,22 +39,19 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
 
-        //solo lleva crear y mostrar
+        //relación M:N: solo lleva Crear y Mostrar
         this.jMenItActualizar.setEnabled(false);
         this.jMenItEliminar.setEnabled(false);
 
-        this.jLabIdCompetencia.setVisible(false);
-        this.jCBIdCompetencia.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
         this.jButAleatorios.setVisible(false);
 
-        this.cnx.cargarDeportesCombo(this.jCBIdAtleta);
-        this.cnx.cargarNumsPrueba(this.jCBIdCompetencia);
+        this.cnx.cargarCompetenciasCombo(this.jCBIdCompetencia);
+        this.cnx.cargarAtletasCombo(this.jCBIdAtleta);
     }
 
-    private int obtenerIdDeporteSeleccionado() {
-        String item = this.jCBIdAtleta.getSelectedItem() + "";
+    private int obtenerIdDeCombo(String item) {
         String num = "";
         for (int i = 0; i < item.length(); i++) {
             if (item.charAt(i) == ' ') {
@@ -73,7 +70,7 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
             this.jCBIdAtleta.setSelectedIndex(0);
         }
         this.jTFMarca.setText("");
-        
+        this.jTFLugar.setText("");
         if (this.jCBMedalla.getItemCount() > 0) {
             this.jCBMedalla.setSelectedIndex(0);
         }
@@ -81,8 +78,8 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
 
     private void habilitarCampos(boolean estado) {
         this.jCBIdAtleta.setEnabled(estado);
-
         this.jTFMarca.setEditable(estado);
+        this.jTFLugar.setEditable(estado);
         this.jCBMedalla.setEnabled(estado);
     }
 
@@ -393,10 +390,10 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
         this.jButOpciones.setText("Crear");
         this.jButAleatorios.setVisible(true);
         this.jButMostrarPorId.setVisible(false);
-        this.jLabIdCompetencia.setVisible(false);
-        this.jCBIdCompetencia.setVisible(false);
+        this.jCBIdCompetencia.setEnabled(true);
 
-        this.cnx.cargarDeportesCombo(this.jCBIdAtleta);
+        this.cnx.cargarCompetenciasCombo(this.jCBIdCompetencia);
+        this.cnx.cargarAtletasCombo(this.jCBIdAtleta);
         this.limpiarCampos();
         this.habilitarCampos(true);
 
@@ -419,39 +416,45 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
         try {
             switch (opc) {
                 case "crear":
+                    if (this.jCBIdCompetencia.getSelectedIndex() <= 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Seleccione una competencia");
+                        return;
+                    }
                     if (this.jCBIdAtleta.getSelectedIndex() <= 0) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un deporte");
-                        return;
-                    }
-                    
-                    if (this.jTFMarca.getText().trim().isEmpty()) {
-                        JOptionPane.showMessageDialog(rootPane, "Ingrese el nombre de la prueba.");
-                        return;
-                    }
-                    if (this.jCBMedalla.getSelectedIndex() <= 0) {
-                        JOptionPane.showMessageDialog(rootPane, "Seleccione una unidad.");
+                        JOptionPane.showMessageDialog(rootPane, "Seleccione un atleta");
                         return;
                     }
 
-                    int idDep = this.obtenerIdDeporteSeleccionado();
-//                    this.cnx.insertarPrueba(
-//                            idDep,
-//                            this.jTFMarca.getText(),
-//                            
-//                            this.jCBMedalla.getSelectedItem() + ""
-//                    );
-                    this.cnx.mostrarPruebas(this.jTabAtletaCompetencia);
-                    this.cnx.cargarNumsPrueba(this.jCBIdCompetencia);
+                    String lugarTexto = this.jTFLugar.getText();
+                    if (!lugarTexto.equals("")) {
+                        int lugarNum = Integer.parseInt(lugarTexto);
+                        if (lugarNum < 1) {
+                            JOptionPane.showMessageDialog(rootPane, "El lugar debe ser mayor o igual a 1");
+                            return;
+                        }
+                    }
+
+                    int idComp = this.obtenerIdDeCombo(this.jCBIdCompetencia.getSelectedItem() + "");
+                    int idAtl = this.obtenerIdDeCombo(this.jCBIdAtleta.getSelectedItem() + "");
+
+                    this.cnx.insertarAtletaCompetencia(
+                            idAtl,
+                            idComp,
+                            this.jTFMarca.getText(),
+                            lugarTexto,
+                            this.jCBMedalla.getSelectedItem() + ""
+                    );
+                    this.cnx.mostrarAtletaCompetencias(this.jTabAtletaCompetencia);
                     this.limpiarCampos();
                     break;
 
                 case "mostrar":
-                    this.cnx.mostrarPruebas(this.jTabAtletaCompetencia);
-                    this.cnx.cargarNumsPrueba(this.jCBIdCompetencia);
+                    this.cnx.mostrarAtletaCompetencias(this.jTabAtletaCompetencia);
+                    this.cnx.cargarCompetenciasCombo(this.jCBIdCompetencia);
                     break;
 
                 default:
-                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
+                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar");
                     return;
             }
         } catch (Exception ex) {
@@ -471,11 +474,9 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
         this.jButOpciones.setText("Mostrar Todos");
         this.jButMostrarPorId.setVisible(true);
         this.jButAleatorios.setVisible(false);
-        this.jLabIdCompetencia.setVisible(true);
-        this.jCBIdCompetencia.setVisible(true);
         this.jCBIdCompetencia.setEnabled(true);
 
-        this.cnx.cargarNumsPrueba(this.jCBIdCompetencia);
+        this.cnx.cargarCompetenciasCombo(this.jCBIdCompetencia);
         this.limpiarCampos();
         this.habilitarCampos(false);
     }//GEN-LAST:event_jMenItMostrarActionPerformed
@@ -489,25 +490,32 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
-        if (this.jCBIdAtleta.getItemCount() <= 1) {
-            JOptionPane.showMessageDialog(rootPane, "Primero registra al menos un deporte.");
+        if (this.jCBIdCompetencia.getItemCount() <= 1 || this.jCBIdAtleta.getItemCount() <= 1) {
+            JOptionPane.showMessageDialog(rootPane, "Asegúrate de tener registradas al menos una competencia y un atleta.");
             return;
         }
+        rnd.seleccionarAleatorio(this.jCBIdCompetencia, 1);
         rnd.seleccionarAleatorio(this.jCBIdAtleta, 1);
-        String[] datos = rnd.pruebaAleatoria();
+
+        String[] datos = rnd.resultadoAleatorio();
         this.jTFMarca.setText(datos[0]);
-        
-        this.jCBMedalla.setSelectedItem(datos[2]);
+        this.jTFLugar.setText(datos[1]);
+        if (datos[2].equals("")) {
+            this.jCBMedalla.setSelectedIndex(0);
+        } else {
+            this.jCBMedalla.setSelectedItem(datos[2]);
+        }
 
     }//GEN-LAST:event_jButAleatoriosActionPerformed
 
     private void jButMostrarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButMostrarPorIdActionPerformed
-        int id = this.idSeleccionado();
-        if (id == -1) {
-            JOptionPane.showMessageDialog(rootPane, "Seleccione un número de prueba.");
-            return;
+        int idx = this.jCBIdCompetencia.getSelectedIndex();
+        if (idx > 0) {
+            int idComp = this.obtenerIdDeCombo(this.jCBIdCompetencia.getSelectedItem() + "");
+            this.cnx.mostrarParticipantesPorCompetencia(this.jTabAtletaCompetencia, idComp);
+        } else {
+            JOptionPane.showMessageDialog(rootPane, "Seleccione una competencia para filtrar sus participantes.");
         }
-        this.cnx.mostrarPruebaPorId(this.jTabAtletaCompetencia, id);
     }//GEN-LAST:event_jButMostrarPorIdActionPerformed
 
     private void jCBIdCompetenciaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdCompetenciaActionPerformed
