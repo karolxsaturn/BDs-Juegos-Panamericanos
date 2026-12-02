@@ -169,13 +169,13 @@ public class FormMenu extends javax.swing.JFrame {
                     frmAtl.setVisible(true);
                     this.jCBMenu.setSelectedIndex(0);
                     break;
-                    
+
                 case "Entrenador":
                     FormEntrenador frmEtr = new FormEntrenador();
                     frmEtr.setVisible(true);
                     this.jCBMenu.setSelectedIndex(0);
                     break;
-                    
+
                 case "Juez":
                     FormJuez frmJz = new FormJuez();
                     frmJz.setVisible(true);
@@ -191,6 +191,12 @@ public class FormMenu extends javax.swing.JFrame {
                 case "Prueba":
                     FormPrueba frmPrb = new FormPrueba();
                     frmPrb.setVisible(true);
+                    this.jCBMenu.setSelectedIndex(0);
+                    break;
+
+                case "Instalacion":
+                    FormInstalacion frmInst = new FormInstalacion();
+                    frmInst.setVisible(true);
                     this.jCBMenu.setSelectedIndex(0);
                     break;
 

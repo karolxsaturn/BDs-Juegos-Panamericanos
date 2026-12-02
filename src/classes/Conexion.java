@@ -1526,4 +1526,179 @@ public class Conexion {
         }
     }
 
+    //INSTALACION
+    public void cargarSedesCombo(javax.swing.JComboBox<String> combo) {
+        while (combo.getItemCount() > 1) {
+            combo.removeItemAt(1);
+        }
+        String sql = "SELECT idSede, nombSede FROM sede ORDER BY idSede";
+        try {
+            conectar();
+            Statement st = conexion.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+            while (rs.next()) {
+                combo.addItem(rs.getInt("idSede") + " - " + rs.getString("nombSede"));
+            }
+            rs.close();
+            st.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar sedes: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void cargarNumsInstalacion(javax.swing.JComboBox<String> combo) {
+        while (combo.getItemCount() > 1) {
+            combo.removeItemAt(1);
+        }
+        String sql = "SELECT numInstalacion FROM instalacion ORDER BY numInstalacion";
+        try {
+            conectar();
+            Statement st = conexion.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+            while (rs.next()) {
+                combo.addItem(rs.getInt("numInstalacion") + "");
+            }
+            rs.close();
+            st.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar números de instalación: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void insertarInstalacion(int idSede, String nombre, String tipo, int capacidad,
+            String cd, String calle, String cp, String col, String num,
+            String serv1, String serv2) {
+        String sql = "INSERT INTO instalacion (idSede, nombre, tipo, capacidad, cd, calle, cp, col, num) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idSede);
+            ps.setString(2, nombre);
+            ps.setString(3, tipo);
+            ps.setInt(4, capacidad);
+            ps.setString(5, cd);
+            ps.setString(6, calle);
+            ps.setString(7, cp);
+            ps.setString(8, col);
+            ps.setString(9, num);
+            ps.executeUpdate();
+            ps.close();
+
+            // Obtener el numInstalacion recién generado
+            int numInstGenerado = -1;
+            Statement st = conexion.createStatement();
+            ResultSet rs = st.executeQuery("SELECT MAX(numInstalacion) AS ultimo FROM instalacion");
+            if (rs.next()) {
+                numInstGenerado = rs.getInt("ultimo");
+            }
+            rs.close();
+            st.close();
+
+            // Insertar servicios en instalacion_servicio (evitando vacíos y duplicados)
+            if (numInstGenerado != -1) {
+                String sqlServ = "INSERT INTO instalacion_servicio (idSede, numInstalacion, servicio) VALUES (?, ?, ?)";
+                if (!serv1.equals("")) {
+                    PreparedStatement psS1 = conexion.prepareStatement(sqlServ);
+                    psS1.setInt(1, idSede);
+                    psS1.setInt(2, numInstGenerado);
+                    psS1.setString(3, serv1);
+                    psS1.executeUpdate();
+                    psS1.close();
+                }
+                if (!serv2.equals("") && !serv2.equals(serv1)) {
+                    PreparedStatement psS2 = conexion.prepareStatement(sqlServ);
+                    psS2.setInt(1, idSede);
+                    psS2.setInt(2, numInstGenerado);
+                    psS2.setString(3, serv2);
+                    psS2.executeUpdate();
+                    psS2.close();
+                }
+            }
+
+            JOptionPane.showMessageDialog(null, "Instalación registrada correctamente.");
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al registrar instalación: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void mostrarInstalaciones(JTable tabla) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "SELECT i.numInstalacion, s.nombSede, i.nombre, i.tipo, i.capacidad, "
+                + "CONCAT(i.calle, ' #', i.num, ', Col. ', i.col, ', C.P. ', i.cp, ', ', i.cd) AS direccionCompleta, "
+                + "IFNULL(GROUP_CONCAT(sv.servicio SEPARATOR ', '), '') AS servicios "
+                + "FROM instalacion i "
+                + "INNER JOIN sede s ON i.idSede = s.idSede "
+                + "LEFT JOIN instalacion_servicio sv ON i.idSede = sv.idSede AND i.numInstalacion = sv.numInstalacion "
+                + "GROUP BY i.numInstalacion, s.nombSede, i.nombre, i.tipo, i.capacidad, i.calle, i.num, i.col, i.cp, i.cd "
+                + "ORDER BY i.numInstalacion";
+        try {
+            conectar();
+            Statement st = conexion.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+            Object[] arr = new Object[7];
+            while (rs.next()) {
+                arr[0] = rs.getInt("numInstalacion");
+                arr[1] = rs.getString("nombSede");
+                arr[2] = rs.getString("nombre");
+                arr[3] = rs.getString("tipo");
+                arr[4] = rs.getInt("capacidad");
+                arr[5] = rs.getString("direccionCompleta");
+                arr[6] = rs.getString("servicios");
+                modelo.addRow(arr);
+            }
+            rs.close();
+            st.close();
+            tabla.setModel(modelo);
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al mostrar instalaciones: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void mostrarInstalacionPorId(JTable tabla, int numInstalacion) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "SELECT i.numInstalacion, s.nombSede, i.nombre, i.tipo, i.capacidad, "
+                + "CONCAT(i.calle, ' #', i.num, ', Col. ', i.col, ', C.P. ', i.cp, ', ', i.cd) AS direccionCompleta, "
+                + "IFNULL(GROUP_CONCAT(sv.servicio SEPARATOR ', '), '') AS servicios "
+                + "FROM instalacion i "
+                + "INNER JOIN sede s ON i.idSede = s.idSede "
+                + "LEFT JOIN instalacion_servicio sv ON i.idSede = sv.idSede AND i.numInstalacion = sv.numInstalacion "
+                + "WHERE i.numInstalacion = ? "
+                + "GROUP BY i.numInstalacion, s.nombSede, i.nombre, i.tipo, i.capacidad, i.calle, i.num, i.col, i.cp, i.cd";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, numInstalacion);
+            ResultSet rs = ps.executeQuery();
+            Object[] arr = new Object[7];
+            while (rs.next()) {
+                arr[0] = rs.getInt("numInstalacion");
+                arr[1] = rs.getString("nombSede");
+                arr[2] = rs.getString("nombre");
+                arr[3] = rs.getString("tipo");
+                arr[4] = rs.getInt("capacidad");
+                arr[5] = rs.getString("direccionCompleta");
+                arr[6] = rs.getString("servicios");
+                modelo.addRow(arr);
+            }
+            rs.close();
+            ps.close();
+            tabla.setModel(modelo);
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al consultar instalación: " + ex.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
 }

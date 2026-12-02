@@ -38,40 +38,65 @@ public class FormInstalacion extends javax.swing.JFrame {
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
 
+        this.jMenItActualizar.setEnabled(false);
+        this.jMenItEliminar.setEnabled(false);
+
         this.jLabNumInstalacion.setVisible(false);
         this.jCBNumInstalacion.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
-        this.jTFNumero.setEditable(false);
+        this.jButAleatorios.setVisible(false);
 
-        //cargar combo de paises con nombre y sexos al iniciar
-        cnx.cargarPaisesConNombre(this.jCBIdSede);
+        this.cnx.cargarSedesCombo(this.jCBIdSede);
+        this.cnx.cargarNumsInstalacion(this.jCBNumInstalacion);
+    }
+
+    private int obtenerIdSedeSeleccionada() {
+        String item = this.jCBIdSede.getSelectedItem() + "";
+        String num = "";
+        for (int i = 0; i < item.length(); i++) {
+            if (item.charAt(i) == ' ') {
+                break;
+            }
+            num = num + item.charAt(i);
+        }
+        return Integer.parseInt(num);
     }
 
     //metodo auxiliar para habilitar y deshabilitar los campos de captura
+    private void limpiarCampos() {
+        if (this.jCBNumInstalacion.getItemCount() > 0) {
+            this.jCBNumInstalacion.setSelectedIndex(0);
+        }
+        if (this.jCBIdSede.getItemCount() > 0) {
+            this.jCBIdSede.setSelectedIndex(0);
+        }
+        this.jTFNombreInstalacion.setText("");
+        if (this.jCBTipoInstalacion.getItemCount() > 0) {
+            this.jCBTipoInstalacion.setSelectedIndex(0);
+        }
+        this.jTFCapacidad.setText("");
+        this.jTFCiudad.setText("");
+        this.jTFCalle.setText("");
+        this.jTFCP.setText("");
+        this.jTFColonia.setText("");
+        this.jTFNumero.setText("");
+        this.jTFServicio1.setText("");
+        this.jTFServicio2.setText("");
+    }
+
     private void habilitarCampos(boolean estado) {
+        this.jCBIdSede.setEnabled(estado);
         this.jTFNombreInstalacion.setEditable(estado);
+        this.jCBTipoInstalacion.setEnabled(estado);
         this.jTFCapacidad.setEditable(estado);
         this.jTFCiudad.setEditable(estado);
         this.jTFCalle.setEditable(estado);
         this.jTFCP.setEditable(estado);
-        this.jCBIdSede.setEnabled(estado);
-        this.jCBTipoInstalacion.setEnabled(estado);
-        //nacionalidad siempre queda bloqueada porque se calcula sola
-        this.jTFNumero.setEditable(false);
+        this.jTFColonia.setEditable(estado);
+        this.jTFNumero.setEditable(estado);
         this.jTFServicio1.setEditable(estado);
         this.jTFServicio2.setEditable(estado);
-    }
-
-    //metodo auxiliar que calcula la nacionalidad en cuanto haya Pais y Sexo elegidos
-    private void actualizarNacionalidad() {
-        if (this.jCBIdSede.getSelectedIndex() > 0 && this.jCBTipoInstalacion.getSelectedIndex() > 0) {
-            String nombrePais = this.jCBIdSede.getSelectedItem() + "";
-            String sexo = this.jCBTipoInstalacion.getSelectedItem() + "";
-            this.jTFNumero.setText(rnd.nacionalidad(nombrePais, sexo));
-        } else {
-            this.jTFNumero.setText("");
-        }
     }
 
     /**
@@ -85,7 +110,7 @@ public class FormInstalacion extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTablePersona = new javax.swing.JTable();
+        jTabInstalacion = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabNombreInstalacion = new javax.swing.JLabel();
@@ -132,13 +157,13 @@ public class FormInstalacion extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
-        jTablePersona.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jTablePersona.setModel(new javax.swing.table.DefaultTableModel(
+        jTabInstalacion.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jTabInstalacion.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
             new String [] {
-                "Num Inst", "ID Sede", "Nombre", "Tipo", "Cap", "Dirección", "Servicios"
+                "Num Inst", "Sede", "Nombre", "Tipo", "Cap", "Dirección", "Servicios"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -149,29 +174,32 @@ public class FormInstalacion extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jTablePersona.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
-        jTablePersona.setShowGrid(true);
-        jTablePersona.getTableHeader().setReorderingAllowed(false);
-        jScrollPane1.setViewportView(jTablePersona);
-        if (jTablePersona.getColumnModel().getColumnCount() > 0) {
-            jTablePersona.getColumnModel().getColumn(0).setMinWidth(65);
-            jTablePersona.getColumnModel().getColumn(0).setPreferredWidth(65);
-            jTablePersona.getColumnModel().getColumn(0).setMaxWidth(65);
-            jTablePersona.getColumnModel().getColumn(1).setMinWidth(45);
-            jTablePersona.getColumnModel().getColumn(1).setPreferredWidth(45);
-            jTablePersona.getColumnModel().getColumn(1).setMaxWidth(45);
-            jTablePersona.getColumnModel().getColumn(2).setMinWidth(95);
-            jTablePersona.getColumnModel().getColumn(2).setPreferredWidth(95);
-            jTablePersona.getColumnModel().getColumn(2).setMaxWidth(105);
-            jTablePersona.getColumnModel().getColumn(3).setMinWidth(140);
-            jTablePersona.getColumnModel().getColumn(3).setPreferredWidth(140);
-            jTablePersona.getColumnModel().getColumn(3).setMaxWidth(150);
-            jTablePersona.getColumnModel().getColumn(4).setMinWidth(35);
-            jTablePersona.getColumnModel().getColumn(4).setPreferredWidth(35);
-            jTablePersona.getColumnModel().getColumn(4).setMaxWidth(35);
-            jTablePersona.getColumnModel().getColumn(5).setMinWidth(300);
-            jTablePersona.getColumnModel().getColumn(5).setPreferredWidth(300);
-            jTablePersona.getColumnModel().getColumn(5).setMaxWidth(300);
+        jTabInstalacion.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
+        jTabInstalacion.setShowGrid(true);
+        jTabInstalacion.getTableHeader().setReorderingAllowed(false);
+        jScrollPane1.setViewportView(jTabInstalacion);
+        if (jTabInstalacion.getColumnModel().getColumnCount() > 0) {
+            jTabInstalacion.getColumnModel().getColumn(0).setMinWidth(65);
+            jTabInstalacion.getColumnModel().getColumn(0).setPreferredWidth(65);
+            jTabInstalacion.getColumnModel().getColumn(0).setMaxWidth(65);
+            jTabInstalacion.getColumnModel().getColumn(1).setMinWidth(150);
+            jTabInstalacion.getColumnModel().getColumn(1).setPreferredWidth(150);
+            jTabInstalacion.getColumnModel().getColumn(1).setMaxWidth(150);
+            jTabInstalacion.getColumnModel().getColumn(2).setMinWidth(250);
+            jTabInstalacion.getColumnModel().getColumn(2).setPreferredWidth(250);
+            jTabInstalacion.getColumnModel().getColumn(2).setMaxWidth(250);
+            jTabInstalacion.getColumnModel().getColumn(3).setMinWidth(140);
+            jTabInstalacion.getColumnModel().getColumn(3).setPreferredWidth(140);
+            jTabInstalacion.getColumnModel().getColumn(3).setMaxWidth(150);
+            jTabInstalacion.getColumnModel().getColumn(4).setMinWidth(75);
+            jTabInstalacion.getColumnModel().getColumn(4).setPreferredWidth(75);
+            jTabInstalacion.getColumnModel().getColumn(4).setMaxWidth(75);
+            jTabInstalacion.getColumnModel().getColumn(5).setMinWidth(500);
+            jTabInstalacion.getColumnModel().getColumn(5).setPreferredWidth(500);
+            jTabInstalacion.getColumnModel().getColumn(5).setMaxWidth(500);
+            jTabInstalacion.getColumnModel().getColumn(6).setMinWidth(250);
+            jTabInstalacion.getColumnModel().getColumn(6).setPreferredWidth(250);
+            jTabInstalacion.getColumnModel().getColumn(6).setMaxWidth(250);
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
@@ -300,9 +328,6 @@ public class FormInstalacion extends javax.swing.JFrame {
                     .addComponent(jButAleatorios, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addComponent(jScrollPane1))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(156, 156, 156)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -311,10 +336,12 @@ public class FormInstalacion extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jTFServicio1, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jTFServicio2, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(0, 0, Short.MAX_VALUE)))
-                .addContainerGap())
+                        .addContainerGap(546, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane1))))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(459, Short.MAX_VALUE)
+                .addContainerGap(490, Short.MAX_VALUE)
                 .addComponent(jLabel2)
                 .addGap(290, 290, 290))
             .addGroup(jPanel1Layout.createSequentialGroup()
@@ -477,15 +504,16 @@ public class FormInstalacion extends javax.swing.JFrame {
         //si el usuario selecciona la opcion "Crear" del menú se le asigna ese valor a opc
         //y cambia el texto del boton
         opc = "crear";
+        this.jButOpciones.setVisible(true);
         this.jButOpciones.setText("Crear");
         this.jButAleatorios.setVisible(true);
+        this.jButMostrarPorId.setVisible(false);
         this.jLabNumInstalacion.setVisible(false);
         this.jCBNumInstalacion.setVisible(false);
-        this.jButOpciones.setVisible(true);
-        this.jButMostrarPorId.setVisible(false);
-        cnx.cargarPaisesConNombre(this.jCBIdSede);
-        habilitarCampos(true);
-        this.jButLimpiar.doClick();
+
+        this.cnx.cargarSedesCombo(this.jCBIdSede);
+        this.limpiarCampos();
+        this.habilitarCampos(true);
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
     private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
@@ -506,114 +534,69 @@ public class FormInstalacion extends javax.swing.JFrame {
             switch (opc) {
 
                 case "crear":
-                    if (this.jCBIdSede.getSelectedIndex() <= 0 || this.jCBTipoInstalacion.getSelectedIndex() <= 0) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un país y un sexo.");
+                    if (this.jCBIdSede.getSelectedIndex() <= 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Seleccione una sede");
+                        return;
+                    }
+                    if (this.jCBTipoInstalacion.getSelectedIndex() <= 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Seleccione el tipo de instalación");
+                        return;
+                    }
+                    if (this.jTFNombreInstalacion.getText().equals("") || this.jTFCapacidad.getText().equals("")
+                            || this.jTFCiudad.getText().equals("") || this.jTFCalle.getText().equals("")
+                            || this.jTFCP.getText().equals("") || this.jTFColonia.getText().equals("")
+                            || this.jTFNumero.getText().equals("")) {
+                        JOptionPane.showMessageDialog(rootPane, "Llena todos los campos obligatorios antes de crear");
+                        return;
+                    }
+                    int cap = Integer.parseInt(this.jTFCapacidad.getText());
+                    if (cap <= 0) {
+                        JOptionPane.showMessageDialog(rootPane, "La capacidad debe ser mayor a 0");
+                        return;
+                    }
+                    if (this.jTFCP.getText().length() != 5) {
+                        JOptionPane.showMessageDialog(rootPane, "El código postal debe tener exactamente 5 dígitos");
                         return;
                     }
 
-                    //valida formato de fecha AAAA-MM-DD
-                    try {
-                        java.sql.Date.valueOf(this.jTFCP.getText());
-                    } catch (Exception e) {
-                        JOptionPane.showMessageDialog(rootPane, "Formato de fecha inválido. Use AAAA-MM-DD (ej. 2002-05-14).");
-                        return;
-                    }
-
-//                    int idPaisCrear = cnx.obtenerIdPaisPorNombre(this.jCBIdSede.getSelectedItem() + "");
-//                    cnx.insertarPersona(
-//                            this.jTFNombreInstalacion.getText(),
-//                            this.jTFCapacidad.getText(),
-//                            this.jTFCiudad.getText(),
-//                            this.jTFCalle.getText(),
-//                            this.jTFCP.getText(),
-//                            this.jCBTipoInstalacion.getSelectedItem() + "",
-//                            idPaisCrear,
-//                            this.jTFNumero.getText(),
-//                            this.jTFServicio1.getText(),
-//                            this.jTFServicio2.getText(),
-//
-//                    );
-                    cnx.mostrarPersonas(jTablePersona);
-                    cnx.cargarIdsPersonas(jCBNumInstalacion);
-                    break;
-
-                case "actualizar":
-                    if (this.idSeleccionado() == -1) {
-                        JOptionPane.showMessageDialog(this, "Seleccione una persona");
-                        return;
-                    }
-
-                    if (this.jCBIdSede.getSelectedIndex() <= 0 || this.jCBTipoInstalacion.getSelectedIndex() <= 0) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un país y un sexo.");
-                        return;
-                    }
-
-                    try {
-                        java.sql.Date.valueOf(this.jTFCP.getText());
-                    } catch (Exception e) {
-                        JOptionPane.showMessageDialog(rootPane, "Formato de fecha inválido. Use AAAA-MM-DD (ej. 2002-05-14).");
-                        return;
-                    }
-
-//                    int idPaisAct = cnx.obtenerIdPaisPorNombre(this.jCBIdSede.getSelectedItem() + "");
-//                    cnx.actualizarPersona(
-//                            this.idSeleccionado(),
-//                            this.jTFNombreInstalacion.getText(),
-//                            this.jTFCapacidad.getText(),
-//                            this.jTFCiudad.getText(),
-//                            this.jTFCalle.getText(),
-//                            this.jTFCP.getText(),
-//                            this.jCBTipoInstalacion.getSelectedItem() + "",
-//                            idPaisAct,
-//                            this.jTFNumero.getText(),
-//                            this.jTFServicio1.getText(),
-//                            this.jTFServicio2.getText(),
-//                    );
-                    cnx.mostrarPersonas(jTablePersona);
-                    cnx.cargarIdsPersonas(jCBNumInstalacion);
+                    int idSede = this.obtenerIdSedeSeleccionada();
+                    this.cnx.insertarInstalacion(
+                            idSede,
+                            this.jTFNombreInstalacion.getText(),
+                            this.jCBTipoInstalacion.getSelectedItem() + "",
+                            cap,
+                            this.jTFCiudad.getText(),
+                            this.jTFCalle.getText(),
+                            this.jTFCP.getText(),
+                            this.jTFColonia.getText(),
+                            this.jTFNumero.getText(),
+                            this.jTFServicio1.getText(),
+                            this.jTFServicio2.getText()
+                    );
+                    this.cnx.mostrarInstalaciones(this.jTabInstalacion);
+                    this.cnx.cargarNumsInstalacion(this.jCBNumInstalacion);
+                    this.limpiarCampos();
                     break;
 
                 case "mostrar":
-                    cnx.mostrarPersonas(jTablePersona);
-                    break;
-
-                case "eliminar":
-                    if (this.idSeleccionado() == -1) {
-                        JOptionPane.showMessageDialog(this, "Seleccione una persona.");
-                        return;
-                    }
-                    int idEliminar = this.idSeleccionado();
-                    if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de querer eliminar la Persona seleccionada?", "Eliminar", JOptionPane.YES_NO_OPTION) == 0) {
-                        cnx.eliminarPersona(idEliminar);
-                        cnx.mostrarPersonas(jTablePersona);
-                        cnx.cargarIdsPersonas(jCBNumInstalacion);
-                        this.jButLimpiar.doClick();
-                    }
+                    this.cnx.mostrarInstalaciones(this.jTabInstalacion);
+                    this.cnx.cargarNumsInstalacion(this.jCBNumInstalacion);
                     break;
 
                 default:
-                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
+                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar");
                     return;
             }
+
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(rootPane, "La capacidad debe ser un número entero válido");
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(rootPane, "Lo sentimos hubo un error inesperado");
         }
     }//GEN-LAST:event_jButOpcionesActionPerformed
 
     private void jMenItActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItActualizarActionPerformed
-        //si el usuario selecciona la opcion "Actualizar" del menú se le asigna ese valor a opc
-        //y cambia el texto del boton, ademas de que oculta el boton aleatorios porque ya no se necesita
-        opc = "actualizar";
-        this.jButOpciones.setText("Guardar Cambios");
-        this.jButOpciones.setVisible(true);
-        this.jButAleatorios.setVisible(false);
-        this.jButMostrarPorId.setVisible(false);
-        this.jLabNumInstalacion.setVisible(true);
-        this.jCBNumInstalacion.setVisible(true);
-        this.jCBNumInstalacion.setEnabled(true);
-        cnx.cargarIdsPersonas(this.jCBNumInstalacion);
-        cnx.cargarPaisesConNombre(this.jCBIdSede);
-        habilitarCampos(true);
+
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
@@ -631,17 +614,7 @@ public class FormInstalacion extends javax.swing.JFrame {
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
-        //si el usuario selecciona la opcion "Eliminar" del menú se le asigna ese valor a opc
-        //y cambia el texto del boton, ademas de que oculta el boton aleatorios porque ya no se necesita
-        opc = "eliminar";
-        this.jButOpciones.setText("Eliminar");
-        this.jButOpciones.setVisible(true);
-        this.jButAleatorios.setVisible(false);
-        this.jButMostrarPorId.setVisible(false);
-        this.jLabNumInstalacion.setVisible(true);
-        this.jCBNumInstalacion.setVisible(true);
-        cnx.cargarIdsPersonas(this.jCBNumInstalacion);
-        habilitarCampos(false);
+
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
@@ -664,22 +637,32 @@ public class FormInstalacion extends javax.swing.JFrame {
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
-        String[] datosPersona = rnd.personaAleatoria();
-        this.jTFNombreInstalacion.setText(datosPersona[0]);
-        this.jTFCapacidad.setText(datosPersona[1]);
-        this.jTFCiudad.setText(datosPersona[2]);
-        this.jTFCalle.setText(datosPersona[3]);
-        this.jTFCP.setText(datosPersona[4]);
-
-        //al seleccionar pais y sexo se ejecuta actualizarNacionalidad() automáticamente
+        if (this.jCBIdSede.getItemCount() <= 1) {
+            JOptionPane.showMessageDialog(rootPane, "Primero registra al menos una sede.");
+            return;
+        }
         rnd.seleccionarAleatorio(this.jCBIdSede, 1);
-        this.jCBTipoInstalacion.setSelectedItem(datosPersona[5]);
-        actualizarNacionalidad();
 
-        this.jTFServicio1.setText(rnd.telefono());
-        this.jTFServicio2.setText(rnd.telefono());
-        String segundoIdioma = rnd.idioma();
         
+        String[] datos = rnd.instalacionAleatoria();
+        this.jTFNombreInstalacion.setText(datos[0]);
+        this.jCBTipoInstalacion.setSelectedItem(datos[1]);
+        this.jTFCapacidad.setText(datos[2]);
+        this.jTFCiudad.setText(datos[3]);
+        this.jTFCalle.setText(datos[4]);
+        this.jTFCP.setText(datos[5]);
+        this.jTFColonia.setText(datos[6]);
+        this.jTFNumero.setText(datos[7]);
+
+        //los 2 servicios se generan sin repetirlos
+        String s1 = rnd.servicio();
+        String s2 = rnd.servicio();
+        while (s2.equals(s1)) {
+            s2 = rnd.servicio();
+        }
+        this.jTFServicio1.setText(s1);
+        this.jTFServicio2.setText(s2);
+
     }//GEN-LAST:event_jButAleatoriosActionPerformed
 
     private void jCBNumInstalacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBNumInstalacionActionPerformed
@@ -717,21 +700,21 @@ public class FormInstalacion extends javax.swing.JFrame {
 
     private void jButMostrarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButMostrarPorIdActionPerformed
 
-        int id = idSeleccionado();
-        if (id == -1) {
-            JOptionPane.showMessageDialog(this, "Seleccione un ID de persona.");
+        if (this.jCBNumInstalacion.getSelectedIndex() <= 0) {
+            JOptionPane.showMessageDialog(rootPane, "Seleccione un número de instalación.");
             return;
         }
-        cnx.mostrarPersonaPorId(jTablePersona, id);
+        int numInst = Integer.parseInt(this.jCBNumInstalacion.getSelectedItem() + "");
+        this.cnx.mostrarInstalacionPorId(this.jTabInstalacion, numInst);
 
     }//GEN-LAST:event_jButMostrarPorIdActionPerformed
 
     private void jCBIdSedeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdSedeActionPerformed
-        actualizarNacionalidad();
+
     }//GEN-LAST:event_jCBIdSedeActionPerformed
 
     private void jCBTipoInstalacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBTipoInstalacionActionPerformed
-        actualizarNacionalidad();
+
     }//GEN-LAST:event_jCBTipoInstalacionActionPerformed
 
     // obtiene el id de la entidad desde el combo box para poder hacer validaciones
@@ -804,6 +787,6 @@ public class FormInstalacion extends javax.swing.JFrame {
     private javax.swing.JTextField jTFNumero;
     private javax.swing.JTextField jTFServicio1;
     private javax.swing.JTextField jTFServicio2;
-    private javax.swing.JTable jTablePersona;
+    private javax.swing.JTable jTabInstalacion;
     // End of variables declaration//GEN-END:variables
 }
