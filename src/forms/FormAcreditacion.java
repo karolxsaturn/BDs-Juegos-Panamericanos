@@ -132,28 +132,38 @@ public class FormAcreditacion extends javax.swing.JFrame {
 
             },
             new String [] {
-                "ID Acred", "Persona", "Nivel ", "Fecha Emision", "Fecha Vencimiento"
+                "ID Acred", "ID Pers", "Persona", "Nivel ", "Fecha Emision", "Fecha Vencimiento"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false
+                false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
                 return canEdit [columnIndex];
             }
         });
+        jTabAcreditacion.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
         jTabAcreditacion.setShowGrid(true);
         jScrollPane1.setViewportView(jTabAcreditacion);
         if (jTabAcreditacion.getColumnModel().getColumnCount() > 0) {
-            jTabAcreditacion.getColumnModel().getColumn(0).setMinWidth(100);
-            jTabAcreditacion.getColumnModel().getColumn(0).setMaxWidth(100);
-            jTabAcreditacion.getColumnModel().getColumn(1).setMinWidth(280);
-            jTabAcreditacion.getColumnModel().getColumn(1).setMaxWidth(280);
-            jTabAcreditacion.getColumnModel().getColumn(2).setMinWidth(180);
-            jTabAcreditacion.getColumnModel().getColumn(2).setMaxWidth(180);
-            jTabAcreditacion.getColumnModel().getColumn(3).setMinWidth(260);
-            jTabAcreditacion.getColumnModel().getColumn(3).setMaxWidth(260);
+            jTabAcreditacion.getColumnModel().getColumn(0).setMinWidth(65);
+            jTabAcreditacion.getColumnModel().getColumn(0).setPreferredWidth(65);
+            jTabAcreditacion.getColumnModel().getColumn(0).setMaxWidth(65);
+            jTabAcreditacion.getColumnModel().getColumn(1).setMinWidth(50);
+            jTabAcreditacion.getColumnModel().getColumn(1).setPreferredWidth(50);
+            jTabAcreditacion.getColumnModel().getColumn(1).setMaxWidth(50);
+            jTabAcreditacion.getColumnModel().getColumn(2).setMinWidth(280);
+            jTabAcreditacion.getColumnModel().getColumn(2).setMaxWidth(280);
+            jTabAcreditacion.getColumnModel().getColumn(3).setMinWidth(100);
+            jTabAcreditacion.getColumnModel().getColumn(3).setPreferredWidth(100);
+            jTabAcreditacion.getColumnModel().getColumn(3).setMaxWidth(100);
+            jTabAcreditacion.getColumnModel().getColumn(4).setMinWidth(150);
+            jTabAcreditacion.getColumnModel().getColumn(4).setPreferredWidth(150);
+            jTabAcreditacion.getColumnModel().getColumn(4).setMaxWidth(150);
+            jTabAcreditacion.getColumnModel().getColumn(5).setMinWidth(150);
+            jTabAcreditacion.getColumnModel().getColumn(5).setPreferredWidth(150);
+            jTabAcreditacion.getColumnModel().getColumn(5).setMaxWidth(150);
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
@@ -423,7 +433,7 @@ public class FormAcreditacion extends javax.swing.JFrame {
                         return;
                     }
                     if (this.jTFFechaEmision.getText().equals("") || this.jTFFechaVencimiento.getText().equals("")) {
-                        JOptionPane.showMessageDialog(rootPane, "Ingrese las fechas de emisión y vencimiento.");
+                        JOptionPane.showMessageDialog(rootPane, "Ingrese las fechas de emisión y vencimiento");
                         return;
                     }
                     int idPer = this.obtenerIdPersonaSeleccionada();
@@ -590,15 +600,6 @@ public class FormAcreditacion extends javax.swing.JFrame {
     }//GEN-LAST:event_jCBIdAcreditacionActionPerformed
 
     private void jCBIdPersonaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdPersonaActionPerformed
-        //
-        int idx = this.jCBIdPersona.getSelectedIndex();
-        if (idx > 0) {
-            this.jTFFechaEmision.setText(rnd.paises[idx - 1][1]);
-            this.jTFFechaVencimiento.setText(rnd.paises[idx - 1][2]);
-        } else {
-            this.jTFFechaEmision.setText("");
-            this.jTFFechaVencimiento.setText("");
-        }
 
     }//GEN-LAST:event_jCBIdPersonaActionPerformed
 

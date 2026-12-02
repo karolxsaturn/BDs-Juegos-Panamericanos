@@ -21,11 +21,11 @@ public class Aleatorios {
     public final String[] subregiones = {"Norteamérica", "Centroamérica", "Caribe", "Sudamérica"};
     public final String[] tiposDeporte = {"Individual", "Equipo"};
     public final String[] sexos = {"M", "F"};
-    public final String[] nivelesCert = {"nacional", "continental", "internacional"};
-    public final String[] nivelesAcceso = {"villa", "sedes", "todas las zonas"};
-    public final String[] categorias = {"varonil", "femenil", "mixto"};
-    public final String[] fases = {"eliminatoria", "semifinal", "final"};
-    public final String[] medallas = {"oro", "plata", "bronce"};
+    public final String[] nivelesCert = {"Nacional", "Continental", "Internacional"};
+    public final String[] nivelesAcceso = {"Villa", "sedes", "Todas las zonas"};
+    public final String[] categorias = {"Varonil", "Femenil", "Mixto"};
+    public final String[] fases = {"Eliminatoria", "Semifinal", "Final"};
+    public final String[] medallas = {"Oro", "Plata", "Bronce"};
 
     public final String[][] paises = {
         {"Antigua y Barbuda", "ATG", "Caribe", "antiguano"},
