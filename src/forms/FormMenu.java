@@ -169,6 +169,12 @@ public class FormMenu extends javax.swing.JFrame {
                     frmAcrd.setVisible(true);
                     this.jCBMenu.setSelectedIndex(0);
                     break;
+                    
+                    case "Prueba":
+                    FormPrueba frmPrb = new FormPrueba();
+                    frmPrb.setVisible(true);
+                    this.jCBMenu.setSelectedIndex(0);
+                    break;
 
                 default:
                     JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
