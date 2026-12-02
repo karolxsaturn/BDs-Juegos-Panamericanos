@@ -246,8 +246,8 @@
                       </Group>
                   </Group>
                   <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
-                  <Component id="jScrollPane1" min="-2" pref="688" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="137" max="-2" attributes="0"/>
+                  <Component id="jScrollPane1" min="-2" pref="734" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="91" max="-2" attributes="0"/>
               </Group>
               <Group type="102" alignment="1" attributes="0">
                   <EmptySpace max="32767" attributes="0"/>
@@ -346,22 +346,22 @@
                       <Editor/>
                       <Renderer/>
                     </Column>
-                    <Column maxWidth="60" minWidth="60" prefWidth="60" resizable="true">
+                    <Column maxWidth="135" minWidth="115" prefWidth="115" resizable="true">
                       <Title/>
                       <Editor/>
                       <Renderer/>
                     </Column>
-                    <Column maxWidth="210" minWidth="210" prefWidth="210" resizable="true">
+                    <Column maxWidth="310" minWidth="275" prefWidth="275" resizable="true">
                       <Title/>
                       <Editor/>
                       <Renderer/>
                     </Column>
-                    <Column maxWidth="120" minWidth="120" prefWidth="120" resizable="true">
+                    <Column maxWidth="110" minWidth="95" prefWidth="95" resizable="true">
                       <Title/>
                       <Editor/>
                       <Renderer/>
                     </Column>
-                    <Column maxWidth="115" minWidth="115" prefWidth="115" resizable="true">
+                    <Column maxWidth="110" minWidth="95" prefWidth="95" resizable="true">
                       <Title/>
                       <Editor/>
                       <Renderer/>

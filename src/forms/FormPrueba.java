@@ -158,18 +158,18 @@ public class FormPrueba extends javax.swing.JFrame {
             jTabPrueba.getColumnModel().getColumn(1).setMinWidth(75);
             jTabPrueba.getColumnModel().getColumn(1).setPreferredWidth(75);
             jTabPrueba.getColumnModel().getColumn(1).setMaxWidth(75);
-            jTabPrueba.getColumnModel().getColumn(2).setMinWidth(60);
-            jTabPrueba.getColumnModel().getColumn(2).setPreferredWidth(60);
-            jTabPrueba.getColumnModel().getColumn(2).setMaxWidth(60);
-            jTabPrueba.getColumnModel().getColumn(3).setMinWidth(210);
-            jTabPrueba.getColumnModel().getColumn(3).setPreferredWidth(210);
-            jTabPrueba.getColumnModel().getColumn(3).setMaxWidth(210);
-            jTabPrueba.getColumnModel().getColumn(4).setMinWidth(120);
-            jTabPrueba.getColumnModel().getColumn(4).setPreferredWidth(120);
-            jTabPrueba.getColumnModel().getColumn(4).setMaxWidth(120);
-            jTabPrueba.getColumnModel().getColumn(5).setMinWidth(115);
-            jTabPrueba.getColumnModel().getColumn(5).setPreferredWidth(115);
-            jTabPrueba.getColumnModel().getColumn(5).setMaxWidth(115);
+            jTabPrueba.getColumnModel().getColumn(2).setMinWidth(115);
+            jTabPrueba.getColumnModel().getColumn(2).setPreferredWidth(115);
+            jTabPrueba.getColumnModel().getColumn(2).setMaxWidth(135);
+            jTabPrueba.getColumnModel().getColumn(3).setMinWidth(275);
+            jTabPrueba.getColumnModel().getColumn(3).setPreferredWidth(275);
+            jTabPrueba.getColumnModel().getColumn(3).setMaxWidth(310);
+            jTabPrueba.getColumnModel().getColumn(4).setMinWidth(95);
+            jTabPrueba.getColumnModel().getColumn(4).setPreferredWidth(95);
+            jTabPrueba.getColumnModel().getColumn(4).setMaxWidth(110);
+            jTabPrueba.getColumnModel().getColumn(5).setMinWidth(95);
+            jTabPrueba.getColumnModel().getColumn(5).setPreferredWidth(95);
+            jTabPrueba.getColumnModel().getColumn(5).setMaxWidth(110);
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
@@ -273,8 +273,8 @@ public class FormPrueba extends javax.swing.JFrame {
                             .addComponent(jCBNumPrueba, 0, 212, Short.MAX_VALUE)
                             .addComponent(jCBIdDeporte, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addGap(28, 28, 28)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 688, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(137, 137, 137))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 734, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(91, 91, 91))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel2)
@@ -432,15 +432,15 @@ public class FormPrueba extends javax.swing.JFrame {
             switch (opc) {
                 case "crear":
                     if (this.jCBIdDeporte.getSelectedIndex() <= 0) {
-                        JOptionPane.showMessageDialog(this, "Seleccione una persona sin acreditación");
+                        JOptionPane.showMessageDialog(this, "Seleccione un deporte");
                         return;
                     }
                     if (this.jCBCategoria.getSelectedIndex() <= 0) {
                         JOptionPane.showMessageDialog(rootPane, "Ingrese el nombre de la prueba.");
                         return;
                     }
-                    if (this.jCBCategoria.getSelectedIndex() <= 0) {
-                        JOptionPane.showMessageDialog(rootPane, "Seleccione una categoría.");
+                    if (this.jTFNombrePrueba.getText().trim().isEmpty()) {
+                        JOptionPane.showMessageDialog(rootPane, "Ingrese el nombre de la prueba.");
                         return;
                     }
                     if (this.jCBUnidad.getSelectedIndex() <= 0) {
@@ -461,8 +461,8 @@ public class FormPrueba extends javax.swing.JFrame {
                     break;
 
                 case "mostrar":
-                    this.cnx.mostrarAcreditaciones(this.jTabPrueba);
-                    this.cnx.cargarIdsAcreditaciones(this.jCBNumPrueba);
+                    this.cnx.mostrarPruebas(this.jTabPrueba);
+                    this.cnx.cargarNumsPrueba(this.jCBNumPrueba);
                     break;
 
                 default:

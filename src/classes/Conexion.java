@@ -1173,7 +1173,7 @@ public class Conexion {
     public void mostrarPruebas(JTable tabla) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT pr.numPrueba, d.nombre AS deporte, pr.nombre, pr.categoria, pr.unidad "
+        String sql = "SELECT pr.numPrueba, pr.idDeporte, d.nombre AS deporte, pr.nombre, pr.categoria, pr.unidad "
                 + "FROM prueba pr INNER JOIN deporte d ON pr.idDeporte = d.idDeporte "
                 + "ORDER BY pr.numPrueba";
         try {
@@ -1203,7 +1203,7 @@ public class Conexion {
     public void mostrarPruebaPorId(JTable tabla, int numPrueba) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT pr.numPrueba, d.nombre AS deporte, pr.nombre, pr.categoria, pr.unidad "
+        String sql = "SELECT pr.numPrueba, pr.idDeporte, d.nombre AS deporte, pr.nombre, pr.categoria, pr.unidad "
                 + "FROM prueba pr INNER JOIN deporte d ON pr.idDeporte = d.idDeporte "
                 + "WHERE pr.numPrueba = ?";
         try {
@@ -1211,7 +1211,7 @@ public class Conexion {
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setInt(1, numPrueba);
             ResultSet rs = ps.executeQuery();
-            Object[] arr = new Object[5];
+            Object[] arr = new Object[6];
             if (rs.next()) {
                 arr[0] = rs.getInt("numPrueba");
                 arr[1] = rs.getInt("idDeporte");
