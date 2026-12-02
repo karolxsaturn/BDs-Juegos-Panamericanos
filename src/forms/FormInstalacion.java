@@ -38,41 +38,39 @@ public class FormInstalacion extends javax.swing.JFrame {
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
 
-        this.jLabIdPersona.setVisible(false);
-        this.jCBIdPersona.setVisible(false);
+        this.jLabNumInstalacion.setVisible(false);
+        this.jCBNumInstalacion.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
-        this.jTFNacionalidad.setEditable(false);
+        this.jTFNumero.setEditable(false);
 
         //cargar combo de paises con nombre y sexos al iniciar
-        cnx.cargarPaisesConNombre(this.jCBIdPais);
+        cnx.cargarPaisesConNombre(this.jCBIdSede);
     }
 
     //metodo auxiliar para habilitar y deshabilitar los campos de captura
     private void habilitarCampos(boolean estado) {
-        this.jTFPrimNombPersona.setEditable(estado);
-        this.jTFSegNombrePersona.setEditable(estado);
-        this.jTFPrimApePersona.setEditable(estado);
-        this.jTFSegApePersona.setEditable(estado);
-        this.jTFFechaNacPersona.setEditable(estado);
-        this.jCBIdPais.setEnabled(estado);
-        this.jCBSexo.setEnabled(estado);
+        this.jTFNombreInstalacion.setEditable(estado);
+        this.jTFCapacidad.setEditable(estado);
+        this.jTFCiudad.setEditable(estado);
+        this.jTFCalle.setEditable(estado);
+        this.jTFCP.setEditable(estado);
+        this.jCBIdSede.setEnabled(estado);
+        this.jCBTipoInstalacion.setEnabled(estado);
         //nacionalidad siempre queda bloqueada porque se calcula sola
-        this.jTFNacionalidad.setEditable(false);
-        this.jTFTelefono1.setEditable(estado);
-        this.jTFTelefono2.setEditable(estado);
-        this.jTFIdioma1.setEditable(estado);
-        this.jTFIdioma2.setEditable(estado);
+        this.jTFNumero.setEditable(false);
+        this.jTFServicio1.setEditable(estado);
+        this.jTFServicio2.setEditable(estado);
     }
 
     //metodo auxiliar que calcula la nacionalidad en cuanto haya Pais y Sexo elegidos
     private void actualizarNacionalidad() {
-        if (this.jCBIdPais.getSelectedIndex() > 0 && this.jCBSexo.getSelectedIndex() > 0) {
-            String nombrePais = this.jCBIdPais.getSelectedItem() + "";
-            String sexo = this.jCBSexo.getSelectedItem() + "";
-            this.jTFNacionalidad.setText(rnd.nacionalidad(nombrePais, sexo));
+        if (this.jCBIdSede.getSelectedIndex() > 0 && this.jCBTipoInstalacion.getSelectedIndex() > 0) {
+            String nombrePais = this.jCBIdSede.getSelectedItem() + "";
+            String sexo = this.jCBTipoInstalacion.getSelectedItem() + "";
+            this.jTFNumero.setText(rnd.nacionalidad(nombrePais, sexo));
         } else {
-            this.jTFNacionalidad.setText("");
+            this.jTFNumero.setText("");
         }
     }
 
@@ -90,36 +88,34 @@ public class FormInstalacion extends javax.swing.JFrame {
         jTablePersona = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jTFPrimNombPersona = new javax.swing.JTextField();
-        jLabel5 = new javax.swing.JLabel();
-        jTFPrimApePersona = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
+        jLabNombreInstalacion = new javax.swing.JLabel();
+        jTFNombreInstalacion = new javax.swing.JTextField();
+        jLabCD = new javax.swing.JLabel();
+        jTFCiudad = new javax.swing.JTextField();
+        jLabCalle = new javax.swing.JLabel();
         jButAleatorios = new javax.swing.JButton();
         jButOpciones = new javax.swing.JButton();
         jButLimpiar = new javax.swing.JButton();
-        jLabel7 = new javax.swing.JLabel();
-        jTFSegNombrePersona = new javax.swing.JTextField();
-        jTFSegApePersona = new javax.swing.JTextField();
-        jLabel8 = new javax.swing.JLabel();
-        jTFFechaNacPersona = new javax.swing.JTextField();
-        jLabel9 = new javax.swing.JLabel();
-        jTFNacionalidad = new javax.swing.JTextField();
-        jCBIdPersona = new javax.swing.JComboBox<>();
+        jLabCapacidad = new javax.swing.JLabel();
+        jTFCapacidad = new javax.swing.JTextField();
+        jTFCalle = new javax.swing.JTextField();
+        jLabCP = new javax.swing.JLabel();
+        jTFCP = new javax.swing.JTextField();
+        jLabNum = new javax.swing.JLabel();
+        jTFNumero = new javax.swing.JTextField();
+        jCBNumInstalacion = new javax.swing.JComboBox<>();
         jButMostrarPorId = new javax.swing.JButton();
-        jLabIdPersona = new javax.swing.JLabel();
-        jLabel12 = new javax.swing.JLabel();
-        jCBIdPais = new javax.swing.JComboBox<>();
-        jLabel13 = new javax.swing.JLabel();
-        jCBSexo = new javax.swing.JComboBox<>();
+        jLabNumInstalacion = new javax.swing.JLabel();
+        jLabIdSede = new javax.swing.JLabel();
+        jCBIdSede = new javax.swing.JComboBox<>();
+        jLabTipoInstalacion = new javax.swing.JLabel();
+        jCBTipoInstalacion = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
-        jTFTelefono1 = new javax.swing.JTextField();
+        jTFServicio1 = new javax.swing.JTextField();
         jLabel10 = new javax.swing.JLabel();
-        jTFTelefono2 = new javax.swing.JTextField();
-        jLabel11 = new javax.swing.JLabel();
-        jTFIdioma2 = new javax.swing.JTextField();
-        jLabel14 = new javax.swing.JLabel();
-        jTFIdioma1 = new javax.swing.JTextField();
+        jTFServicio2 = new javax.swing.JTextField();
+        jLabCol = new javax.swing.JLabel();
+        jTFColonia = new javax.swing.JTextField();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMenItRegresar = new javax.swing.JMenuItem();
@@ -142,11 +138,11 @@ public class FormInstalacion extends javax.swing.JFrame {
 
             },
             new String [] {
-                "ID Per", "Nombre Completo", "Fecha Nac", "Pais", "Sexo", "Nacionalidad", "Teléfonos", "Idiomas"
+                "Num Inst", "ID Sede", "Nombre", "Tipo", "Cap", "Dirección", "Servicios"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, false
+                false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -158,12 +154,12 @@ public class FormInstalacion extends javax.swing.JFrame {
         jTablePersona.getTableHeader().setReorderingAllowed(false);
         jScrollPane1.setViewportView(jTablePersona);
         if (jTablePersona.getColumnModel().getColumnCount() > 0) {
-            jTablePersona.getColumnModel().getColumn(0).setMinWidth(45);
-            jTablePersona.getColumnModel().getColumn(0).setPreferredWidth(45);
-            jTablePersona.getColumnModel().getColumn(0).setMaxWidth(45);
-            jTablePersona.getColumnModel().getColumn(1).setMinWidth(210);
-            jTablePersona.getColumnModel().getColumn(1).setPreferredWidth(210);
-            jTablePersona.getColumnModel().getColumn(1).setMaxWidth(210);
+            jTablePersona.getColumnModel().getColumn(0).setMinWidth(65);
+            jTablePersona.getColumnModel().getColumn(0).setPreferredWidth(65);
+            jTablePersona.getColumnModel().getColumn(0).setMaxWidth(65);
+            jTablePersona.getColumnModel().getColumn(1).setMinWidth(45);
+            jTablePersona.getColumnModel().getColumn(1).setPreferredWidth(45);
+            jTablePersona.getColumnModel().getColumn(1).setMaxWidth(45);
             jTablePersona.getColumnModel().getColumn(2).setMinWidth(95);
             jTablePersona.getColumnModel().getColumn(2).setPreferredWidth(95);
             jTablePersona.getColumnModel().getColumn(2).setMaxWidth(105);
@@ -173,35 +169,29 @@ public class FormInstalacion extends javax.swing.JFrame {
             jTablePersona.getColumnModel().getColumn(4).setMinWidth(35);
             jTablePersona.getColumnModel().getColumn(4).setPreferredWidth(35);
             jTablePersona.getColumnModel().getColumn(4).setMaxWidth(35);
-            jTablePersona.getColumnModel().getColumn(5).setMinWidth(120);
-            jTablePersona.getColumnModel().getColumn(5).setPreferredWidth(120);
-            jTablePersona.getColumnModel().getColumn(5).setMaxWidth(140);
-            jTablePersona.getColumnModel().getColumn(6).setMinWidth(200);
-            jTablePersona.getColumnModel().getColumn(6).setPreferredWidth(200);
-            jTablePersona.getColumnModel().getColumn(6).setMaxWidth(200);
-            jTablePersona.getColumnModel().getColumn(7).setMinWidth(185);
-            jTablePersona.getColumnModel().getColumn(7).setPreferredWidth(185);
-            jTablePersona.getColumnModel().getColumn(7).setMaxWidth(185);
+            jTablePersona.getColumnModel().getColumn(5).setMinWidth(300);
+            jTablePersona.getColumnModel().getColumn(5).setPreferredWidth(300);
+            jTablePersona.getColumnModel().getColumn(5).setMaxWidth(300);
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
-        jLabel1.setText("Persona");
+        jLabel1.setText("Instalación");
 
         jLabel2.setFont(new java.awt.Font("Comic Sans MS", 0, 24)); // NOI18N
         jLabel2.setText("Seleccione un apartado del menú Opciones para comenzar");
 
-        jLabel3.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel3.setText("Primer Nombre:");
+        jLabNombreInstalacion.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabNombreInstalacion.setText("Nombre:");
 
-        jTFPrimNombPersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jTFNombreInstalacion.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
-        jLabel5.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel5.setText("Primer Apellido:");
+        jLabCD.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabCD.setText("Ciudad:");
 
-        jTFPrimApePersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jTFCiudad.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
-        jLabel6.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel6.setText("Segundo Apellido:");
+        jLabCalle.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabCalle.setText("Calle:");
 
         jButAleatorios.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jButAleatorios.setText("Aleatorios");
@@ -215,67 +205,62 @@ public class FormInstalacion extends javax.swing.JFrame {
         jButLimpiar.setText("Limpiar");
         jButLimpiar.addActionListener(this::jButLimpiarActionPerformed);
 
-        jLabel7.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel7.setText("Segundo Nombre:");
+        jLabCapacidad.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabCapacidad.setText("Capacidad:");
 
-        jTFSegNombrePersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jTFCapacidad.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
-        jTFSegApePersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jTFCalle.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
-        jLabel8.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel8.setText("Fecha de nacimiento:");
+        jLabCP.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabCP.setText("Código Postal:");
 
-        jTFFechaNacPersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jTFCP.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
-        jLabel9.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel9.setText("Nacionalidad:");
+        jLabNum.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabNum.setText("Número:");
 
-        jTFNacionalidad.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jTFNumero.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
-        jCBIdPersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jCBIdPersona.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
-        jCBIdPersona.addActionListener(this::jCBIdPersonaActionPerformed);
+        jCBNumInstalacion.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jCBNumInstalacion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
+        jCBNumInstalacion.addActionListener(this::jCBNumInstalacionActionPerformed);
 
         jButMostrarPorId.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jButMostrarPorId.setText("Mostrar por ID");
         jButMostrarPorId.addActionListener(this::jButMostrarPorIdActionPerformed);
 
-        jLabIdPersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabIdPersona.setText("ID Persona:");
+        jLabNumInstalacion.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabNumInstalacion.setText("Num Instalación:");
 
-        jLabel12.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel12.setText("ID Pais:");
+        jLabIdSede.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabIdSede.setText("ID Sede:");
 
-        jCBIdPais.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jCBIdPais.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
-        jCBIdPais.addActionListener(this::jCBIdPaisActionPerformed);
+        jCBIdSede.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jCBIdSede.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
+        jCBIdSede.addActionListener(this::jCBIdSedeActionPerformed);
 
-        jLabel13.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel13.setText("Sexo:");
+        jLabTipoInstalacion.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabTipoInstalacion.setText("Tipo:");
 
-        jCBSexo.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jCBSexo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "F", "M" }));
-        jCBSexo.addActionListener(this::jCBSexoActionPerformed);
+        jCBTipoInstalacion.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jCBTipoInstalacion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "F", "M" }));
+        jCBTipoInstalacion.addActionListener(this::jCBTipoInstalacionActionPerformed);
 
         jLabel4.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel4.setText("Telefono 1:");
+        jLabel4.setText("Servicio 1:");
 
-        jTFTelefono1.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jTFServicio1.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
         jLabel10.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel10.setText("Telefono 2:");
+        jLabel10.setText("Servicio 2:");
 
-        jTFTelefono2.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jTFServicio2.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
-        jLabel11.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel11.setText("Idioma 2:");
+        jLabCol.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabCol.setText("Colonia:");
 
-        jTFIdioma2.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-
-        jLabel14.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel14.setText("Idioma 1:");
-
-        jTFIdioma1.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jTFColonia.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -286,64 +271,56 @@ public class FormInstalacion extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jButLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButAleatorios, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 371, Short.MAX_VALUE)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(26, 26, 26)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jTFTelefono1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jTFTelefono2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(71, 71, 71)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(26, 26, 26)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jTFIdioma1, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jTFIdioma2, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(147, 147, 147))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(jLabIdPersona, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addGroup(jPanel1Layout.createSequentialGroup()
-                                    .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, 140, Short.MAX_VALUE)
-                                    .addGap(10, 10, 10))
-                                .addComponent(jLabel13, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel8)
-                            .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jButOpciones, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabNumInstalacion, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabIdSede, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addComponent(jTFNacionalidad, javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jCBSexo, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jCBIdPersona, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jTFPrimNombPersona)
-                                .addComponent(jTFSegNombrePersona)
-                                .addComponent(jTFPrimApePersona)
-                                .addComponent(jTFSegApePersona)
-                                .addComponent(jTFFechaNacPersona)
-                                .addComponent(jCBIdPais, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(jButMostrarPorId, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(jLabTipoInstalacion, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jLabNombreInstalacion, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 134, Short.MAX_VALUE))
+                            .addComponent(jLabCapacidad, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabCD, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabCalle, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabNum, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabCP)
+                            .addComponent(jLabCol, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jTFNumero)
+                            .addComponent(jButOpciones, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jCBTipoInstalacion, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jCBNumInstalacion, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jCBIdSede, javax.swing.GroupLayout.Alignment.LEADING, 0, 215, Short.MAX_VALUE)
+                            .addComponent(jButMostrarPorId, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jTFNombreInstalacion, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jTFCapacidad)
+                            .addComponent(jTFCiudad)
+                            .addComponent(jTFCalle)
+                            .addComponent(jTFCP)
+                            .addComponent(jTFColonia)))
+                    .addComponent(jButLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButAleatorios, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(18, 18, 18)
                         .addComponent(jScrollPane1)
-                        .addContainerGap())))
+                        .addContainerGap())
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(156, 156, 156)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(33, 33, 33)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jTFServicio1, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jTFServicio2, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(459, Short.MAX_VALUE)
+                .addComponent(jLabel2)
+                .addGap(290, 290, 290))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(544, 544, 544)
                 .addComponent(jLabel1)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel2)
-                .addGap(290, 290, 290))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -353,73 +330,75 @@ public class FormInstalacion extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(56, 56, 56)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabIdPersona)
-                            .addComponent(jCBIdPersona, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(jLabNumInstalacion)
+                            .addComponent(jCBNumInstalacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jTFPrimNombPersona, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel3))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(jCBIdSede, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabIdSede))
+                        .addGap(12, 12, 12)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel7)
-                            .addComponent(jTFSegNombrePersona, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(jTFNombreInstalacion, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabNombreInstalacion))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel5)
-                            .addComponent(jTFPrimApePersona, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel6)
-                            .addComponent(jTFSegApePersona, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel8)
-                            .addComponent(jTFFechaNacPersona, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel12)
-                            .addComponent(jCBIdPais, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jCBTipoInstalacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabTipoInstalacion))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(18, 18, 18)
-                                .addComponent(jLabel13)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jCBSexo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)))
+                            .addComponent(jTFCapacidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabCapacidad))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jTFCiudad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabCD))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel9)
-                            .addComponent(jTFNacionalidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(34, 34, 34))
+                            .addComponent(jLabCalle)
+                            .addComponent(jTFCalle, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabCP)
+                            .addComponent(jTFCP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabCol)
+                            .addComponent(jTFColonia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jTFNumero, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabNum))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jLabel2)
                         .addGap(18, 18, 18)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(7, 7, 7)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jButLimpiar, javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                .addComponent(jLabel14)
-                                .addComponent(jTFIdioma1, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jTFTelefono1, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jLabel4)))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 381, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(39, 39, 39)))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(jButLimpiar)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButAleatorios)
-                            .addComponent(jLabel11)
-                            .addComponent(jTFIdioma2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jTFTelefono2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel10))
+                        .addComponent(jButAleatorios)
                         .addGap(38, 38, 38))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addComponent(jButOpciones)
                         .addGap(18, 18, 18)
                         .addComponent(jButMostrarPorId)
-                        .addGap(40, 40, 40))))
+                        .addGap(40, 40, 40))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jTFServicio1, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel4))
+                        .addGap(5, 5, 5)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                                .addGap(1, 1, 1)
+                                .addComponent(jLabel10))
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                                .addGap(10, 10, 10)
+                                .addComponent(jTFServicio2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addContainerGap())))
         );
 
         jMenuBar1.setBackground(new java.awt.Color(181, 199, 223));
@@ -504,11 +483,11 @@ public class FormInstalacion extends javax.swing.JFrame {
         opc = "crear";
         this.jButOpciones.setText("Crear");
         this.jButAleatorios.setVisible(true);
-        this.jLabIdPersona.setVisible(false);
-        this.jCBIdPersona.setVisible(false);
+        this.jLabNumInstalacion.setVisible(false);
+        this.jCBNumInstalacion.setVisible(false);
         this.jButOpciones.setVisible(true);
         this.jButMostrarPorId.setVisible(false);
-        cnx.cargarPaisesConNombre(this.jCBIdPais);
+        cnx.cargarPaisesConNombre(this.jCBIdSede);
         habilitarCampos(true);
         this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItCrearActionPerformed
@@ -531,36 +510,35 @@ public class FormInstalacion extends javax.swing.JFrame {
             switch (opc) {
 
                 case "crear":
-                    if (this.jCBIdPais.getSelectedIndex() <= 0 || this.jCBSexo.getSelectedIndex() <= 0) {
+                    if (this.jCBIdSede.getSelectedIndex() <= 0 || this.jCBTipoInstalacion.getSelectedIndex() <= 0) {
                         JOptionPane.showMessageDialog(this, "Seleccione un país y un sexo.");
                         return;
                     }
 
                     //valida formato de fecha AAAA-MM-DD
                     try {
-                        java.sql.Date.valueOf(this.jTFFechaNacPersona.getText());
+                        java.sql.Date.valueOf(this.jTFCP.getText());
                     } catch (Exception e) {
                         JOptionPane.showMessageDialog(rootPane, "Formato de fecha inválido. Use AAAA-MM-DD (ej. 2002-05-14).");
                         return;
                     }
 
-                    int idPaisCrear = cnx.obtenerIdPaisPorNombre(this.jCBIdPais.getSelectedItem() + "");
-                    cnx.insertarPersona(
-                            this.jTFPrimNombPersona.getText(),
-                            this.jTFSegNombrePersona.getText(),
-                            this.jTFPrimApePersona.getText(),
-                            this.jTFSegApePersona.getText(),
-                            this.jTFFechaNacPersona.getText(),
-                            this.jCBSexo.getSelectedItem() + "",
-                            idPaisCrear,
-                            this.jTFNacionalidad.getText(),
-                            this.jTFTelefono1.getText(),
-                            this.jTFTelefono2.getText(),
-                            this.jTFIdioma1.getText(),
-                            this.jTFIdioma2.getText()
-                    );
+//                    int idPaisCrear = cnx.obtenerIdPaisPorNombre(this.jCBIdSede.getSelectedItem() + "");
+//                    cnx.insertarPersona(
+//                            this.jTFNombreInstalacion.getText(),
+//                            this.jTFCapacidad.getText(),
+//                            this.jTFCiudad.getText(),
+//                            this.jTFCalle.getText(),
+//                            this.jTFCP.getText(),
+//                            this.jCBTipoInstalacion.getSelectedItem() + "",
+//                            idPaisCrear,
+//                            this.jTFNumero.getText(),
+//                            this.jTFServicio1.getText(),
+//                            this.jTFServicio2.getText(),
+//
+//                    );
                     cnx.mostrarPersonas(jTablePersona);
-                    cnx.cargarIdsPersonas(jCBIdPersona);
+                    cnx.cargarIdsPersonas(jCBNumInstalacion);
                     break;
 
                 case "actualizar":
@@ -569,36 +547,34 @@ public class FormInstalacion extends javax.swing.JFrame {
                         return;
                     }
 
-                    if (this.jCBIdPais.getSelectedIndex() <= 0 || this.jCBSexo.getSelectedIndex() <= 0) {
+                    if (this.jCBIdSede.getSelectedIndex() <= 0 || this.jCBTipoInstalacion.getSelectedIndex() <= 0) {
                         JOptionPane.showMessageDialog(this, "Seleccione un país y un sexo.");
                         return;
                     }
 
                     try {
-                        java.sql.Date.valueOf(this.jTFFechaNacPersona.getText());
+                        java.sql.Date.valueOf(this.jTFCP.getText());
                     } catch (Exception e) {
                         JOptionPane.showMessageDialog(rootPane, "Formato de fecha inválido. Use AAAA-MM-DD (ej. 2002-05-14).");
                         return;
                     }
 
-                    int idPaisAct = cnx.obtenerIdPaisPorNombre(this.jCBIdPais.getSelectedItem() + "");
-                    cnx.actualizarPersona(
-                            this.idSeleccionado(),
-                            this.jTFPrimNombPersona.getText(),
-                            this.jTFSegNombrePersona.getText(),
-                            this.jTFPrimApePersona.getText(),
-                            this.jTFSegApePersona.getText(),
-                            this.jTFFechaNacPersona.getText(),
-                            this.jCBSexo.getSelectedItem() + "",
-                            idPaisAct,
-                            this.jTFNacionalidad.getText(),
-                            this.jTFTelefono1.getText(),
-                            this.jTFTelefono2.getText(),
-                            this.jTFIdioma1.getText(),
-                            this.jTFIdioma2.getText()
-                    );
+//                    int idPaisAct = cnx.obtenerIdPaisPorNombre(this.jCBIdSede.getSelectedItem() + "");
+//                    cnx.actualizarPersona(
+//                            this.idSeleccionado(),
+//                            this.jTFNombreInstalacion.getText(),
+//                            this.jTFCapacidad.getText(),
+//                            this.jTFCiudad.getText(),
+//                            this.jTFCalle.getText(),
+//                            this.jTFCP.getText(),
+//                            this.jCBTipoInstalacion.getSelectedItem() + "",
+//                            idPaisAct,
+//                            this.jTFNumero.getText(),
+//                            this.jTFServicio1.getText(),
+//                            this.jTFServicio2.getText(),
+//                    );
                     cnx.mostrarPersonas(jTablePersona);
-                    cnx.cargarIdsPersonas(jCBIdPersona);
+                    cnx.cargarIdsPersonas(jCBNumInstalacion);
                     break;
 
                 case "mostrar":
@@ -614,7 +590,7 @@ public class FormInstalacion extends javax.swing.JFrame {
                     if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de querer eliminar la Persona seleccionada?", "Eliminar", JOptionPane.YES_NO_OPTION) == 0) {
                         cnx.eliminarPersona(idEliminar);
                         cnx.mostrarPersonas(jTablePersona);
-                        cnx.cargarIdsPersonas(jCBIdPersona);
+                        cnx.cargarIdsPersonas(jCBNumInstalacion);
                         this.jButLimpiar.doClick();
                     }
                     break;
@@ -636,11 +612,11 @@ public class FormInstalacion extends javax.swing.JFrame {
         this.jButOpciones.setVisible(true);
         this.jButAleatorios.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
-        this.jLabIdPersona.setVisible(true);
-        this.jCBIdPersona.setVisible(true);
-        this.jCBIdPersona.setEnabled(true);
-        cnx.cargarIdsPersonas(this.jCBIdPersona);
-        cnx.cargarPaisesConNombre(this.jCBIdPais);
+        this.jLabNumInstalacion.setVisible(true);
+        this.jCBNumInstalacion.setVisible(true);
+        this.jCBNumInstalacion.setEnabled(true);
+        cnx.cargarIdsPersonas(this.jCBNumInstalacion);
+        cnx.cargarPaisesConNombre(this.jCBIdSede);
         habilitarCampos(true);
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
@@ -652,9 +628,9 @@ public class FormInstalacion extends javax.swing.JFrame {
         this.jButOpciones.setVisible(true);
         this.jButMostrarPorId.setVisible(true);
         this.jButAleatorios.setVisible(false);
-        this.jLabIdPersona.setVisible(true);
-        this.jCBIdPersona.setVisible(true);
-        cnx.cargarIdsPersonas(this.jCBIdPersona);
+        this.jLabNumInstalacion.setVisible(true);
+        this.jCBNumInstalacion.setVisible(true);
+        cnx.cargarIdsPersonas(this.jCBNumInstalacion);
         habilitarCampos(false);
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
@@ -666,58 +642,51 @@ public class FormInstalacion extends javax.swing.JFrame {
         this.jButOpciones.setVisible(true);
         this.jButAleatorios.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
-        this.jLabIdPersona.setVisible(true);
-        this.jCBIdPersona.setVisible(true);
-        cnx.cargarIdsPersonas(this.jCBIdPersona);
+        this.jLabNumInstalacion.setVisible(true);
+        this.jCBNumInstalacion.setVisible(true);
+        cnx.cargarIdsPersonas(this.jCBNumInstalacion);
         habilitarCampos(false);
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
         //limpia los componentes donde el usuario ingresa los datos
 
-        this.jTFPrimNombPersona.setText("");
-        this.jTFSegNombrePersona.setText("");
-        this.jTFPrimApePersona.setText("");
-        this.jTFSegApePersona.setText("");
-        this.jTFFechaNacPersona.setText("");
-        if (this.jCBIdPais.getItemCount() > 0) {
-            this.jCBIdPais.setSelectedIndex(0);
+        this.jTFNombreInstalacion.setText("");
+        this.jTFCapacidad.setText("");
+        this.jTFCiudad.setText("");
+        this.jTFCalle.setText("");
+        this.jTFCP.setText("");
+        if (this.jCBIdSede.getItemCount() > 0) {
+            this.jCBIdSede.setSelectedIndex(0);
         }
-        if (this.jCBSexo.getItemCount() > 0) {
-            this.jCBSexo.setSelectedIndex(0);
+        if (this.jCBTipoInstalacion.getItemCount() > 0) {
+            this.jCBTipoInstalacion.setSelectedIndex(0);
         }
-        this.jTFNacionalidad.setText("");
-        this.jTFTelefono1.setText("");
-        this.jTFTelefono2.setText("");
-        this.jTFIdioma1.setText("");
-        this.jTFIdioma2.setText("");
-
+        this.jTFNumero.setText("");
+        this.jTFServicio1.setText("");
+        this.jTFServicio2.setText("");
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
         String[] datosPersona = rnd.personaAleatoria();
-        this.jTFPrimNombPersona.setText(datosPersona[0]);
-        this.jTFSegNombrePersona.setText(datosPersona[1]);
-        this.jTFPrimApePersona.setText(datosPersona[2]);
-        this.jTFSegApePersona.setText(datosPersona[3]);
-        this.jTFFechaNacPersona.setText(datosPersona[4]);
+        this.jTFNombreInstalacion.setText(datosPersona[0]);
+        this.jTFCapacidad.setText(datosPersona[1]);
+        this.jTFCiudad.setText(datosPersona[2]);
+        this.jTFCalle.setText(datosPersona[3]);
+        this.jTFCP.setText(datosPersona[4]);
 
         //al seleccionar pais y sexo se ejecuta actualizarNacionalidad() automáticamente
-        rnd.seleccionarAleatorio(this.jCBIdPais, 1);
-        this.jCBSexo.setSelectedItem(datosPersona[5]);
+        rnd.seleccionarAleatorio(this.jCBIdSede, 1);
+        this.jCBTipoInstalacion.setSelectedItem(datosPersona[5]);
         actualizarNacionalidad();
 
-        this.jTFTelefono1.setText(rnd.telefono());
-        this.jTFTelefono2.setText(rnd.telefono());
-        this.jTFIdioma1.setText(rnd.idioma());
+        this.jTFServicio1.setText(rnd.telefono());
+        this.jTFServicio2.setText(rnd.telefono());
         String segundoIdioma = rnd.idioma();
-        while (segundoIdioma.equals(this.jTFIdioma1.getText())) {
-            segundoIdioma = rnd.idioma();
-        }
-        this.jTFIdioma2.setText(segundoIdioma);
+        
     }//GEN-LAST:event_jButAleatoriosActionPerformed
 
-    private void jCBIdPersonaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdPersonaActionPerformed
+    private void jCBNumInstalacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBNumInstalacionActionPerformed
 
         if (!opc.equals("actualizar") && !opc.equals("eliminar")) {
             return;
@@ -731,26 +700,24 @@ public class FormInstalacion extends javax.swing.JFrame {
 
         String[] p = cnx.obtenerPersona(id);
         if (p != null) {
-            this.jTFPrimNombPersona.setText(p[0]);
-            this.jTFSegNombrePersona.setText(p[1]);
-            this.jTFPrimApePersona.setText(p[2]);
-            this.jTFSegApePersona.setText(p[3]);
-            this.jTFFechaNacPersona.setText(p[4]);
+            this.jTFNombreInstalacion.setText(p[0]);
+            this.jTFCapacidad.setText(p[1]);
+            this.jTFCiudad.setText(p[2]);
+            this.jTFCalle.setText(p[3]);
+            this.jTFCP.setText(p[4]);
 
             String[] datosPais = cnx.obtenerPais(Integer.parseInt(p[6]));
             if (datosPais != null) {
-                this.jCBIdPais.setSelectedItem(datosPais[0]);
+                this.jCBIdSede.setSelectedItem(datosPais[0]);
             }
 
-            this.jCBSexo.setSelectedItem(p[5]);
-            this.jTFNacionalidad.setText(p[7]);
-            this.jTFTelefono1.setText(p[8]);
-            this.jTFTelefono2.setText(p[9]);
-            this.jTFIdioma1.setText(p[10]);
-            this.jTFIdioma2.setText(p[11]);
+            this.jCBTipoInstalacion.setSelectedItem(p[5]);
+            this.jTFNumero.setText(p[7]);
+            this.jTFServicio1.setText(p[8]);
+            this.jTFServicio2.setText(p[9]);
         }
 
-    }//GEN-LAST:event_jCBIdPersonaActionPerformed
+    }//GEN-LAST:event_jCBNumInstalacionActionPerformed
 
     private void jButMostrarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButMostrarPorIdActionPerformed
 
@@ -763,21 +730,21 @@ public class FormInstalacion extends javax.swing.JFrame {
 
     }//GEN-LAST:event_jButMostrarPorIdActionPerformed
 
-    private void jCBIdPaisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdPaisActionPerformed
+    private void jCBIdSedeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdSedeActionPerformed
         actualizarNacionalidad();
-    }//GEN-LAST:event_jCBIdPaisActionPerformed
+    }//GEN-LAST:event_jCBIdSedeActionPerformed
 
-    private void jCBSexoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBSexoActionPerformed
+    private void jCBTipoInstalacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBTipoInstalacionActionPerformed
         actualizarNacionalidad();
-    }//GEN-LAST:event_jCBSexoActionPerformed
+    }//GEN-LAST:event_jCBTipoInstalacionActionPerformed
 
     // obtiene el id de la entidad desde el combo box para poder hacer validaciones
     // para saber si seleccionó algo y si no salta un mensaje de que seleccione 
     private int idSeleccionado() {
-        if (jCBIdPersona.getSelectedIndex() <= 0) {
+        if (jCBNumInstalacion.getSelectedIndex() <= 0) {
             return -1;
         }
-        return Integer.parseInt(jCBIdPersona.getSelectedItem() + "");
+        return Integer.parseInt(jCBNumInstalacion.getSelectedItem() + "");
     }
 
     /**
@@ -804,24 +771,23 @@ public class FormInstalacion extends javax.swing.JFrame {
     private javax.swing.JButton jButLimpiar;
     private javax.swing.JButton jButMostrarPorId;
     private javax.swing.JButton jButOpciones;
-    private javax.swing.JComboBox<String> jCBIdPais;
-    private javax.swing.JComboBox<String> jCBIdPersona;
-    private javax.swing.JComboBox<String> jCBSexo;
-    private javax.swing.JLabel jLabIdPersona;
+    private javax.swing.JComboBox<String> jCBIdSede;
+    private javax.swing.JComboBox<String> jCBNumInstalacion;
+    private javax.swing.JComboBox<String> jCBTipoInstalacion;
+    private javax.swing.JLabel jLabCD;
+    private javax.swing.JLabel jLabCP;
+    private javax.swing.JLabel jLabCalle;
+    private javax.swing.JLabel jLabCapacidad;
+    private javax.swing.JLabel jLabCol;
+    private javax.swing.JLabel jLabIdSede;
+    private javax.swing.JLabel jLabNombreInstalacion;
+    private javax.swing.JLabel jLabNum;
+    private javax.swing.JLabel jLabNumInstalacion;
+    private javax.swing.JLabel jLabTipoInstalacion;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
     private javax.swing.JMenuItem jMenItActualizar;
     private javax.swing.JMenuItem jMenItCrear;
     private javax.swing.JMenuItem jMenItEliminar;
@@ -833,16 +799,15 @@ public class FormInstalacion extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextField jTFFechaNacPersona;
-    private javax.swing.JTextField jTFIdioma1;
-    private javax.swing.JTextField jTFIdioma2;
-    private javax.swing.JTextField jTFNacionalidad;
-    private javax.swing.JTextField jTFPrimApePersona;
-    private javax.swing.JTextField jTFPrimNombPersona;
-    private javax.swing.JTextField jTFSegApePersona;
-    private javax.swing.JTextField jTFSegNombrePersona;
-    private javax.swing.JTextField jTFTelefono1;
-    private javax.swing.JTextField jTFTelefono2;
+    private javax.swing.JTextField jTFCP;
+    private javax.swing.JTextField jTFCalle;
+    private javax.swing.JTextField jTFCapacidad;
+    private javax.swing.JTextField jTFCiudad;
+    private javax.swing.JTextField jTFColonia;
+    private javax.swing.JTextField jTFNombreInstalacion;
+    private javax.swing.JTextField jTFNumero;
+    private javax.swing.JTextField jTFServicio1;
+    private javax.swing.JTextField jTFServicio2;
     private javax.swing.JTable jTablePersona;
     // End of variables declaration//GEN-END:variables
 }
