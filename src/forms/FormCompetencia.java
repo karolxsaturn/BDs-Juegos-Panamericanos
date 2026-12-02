@@ -140,17 +140,18 @@ public class FormCompetencia extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Num Prueba", "ID Deporte", "Deporte", "Nombre", "Categoria", "Unidad"
+                "ID Comp", "Deporte", "Deporte", "Prueba", "Sede", "Instalación", "Juez", "Fase", "Fecha"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false
+                false, false, false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
                 return canEdit [columnIndex];
             }
         });
+        jTabPrueba.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
         jTabPrueba.setShowGrid(true);
         jScrollPane1.setViewportView(jTabPrueba);
         if (jTabPrueba.getColumnModel().getColumnCount() > 0) {
@@ -287,8 +288,8 @@ public class FormCompetencia extends javax.swing.JFrame {
                             .addComponent(jCBIdCompetencia, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jCBPrueba, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addGap(28, 28, 28)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 734, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(91, 91, 91))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 819, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel2)
