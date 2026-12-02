@@ -906,4 +906,200 @@ public class Conexion {
         return datos;
     }
 
+    //ACREDITACION
+    public void insertarAcreditacion(int idPersona, String nivelAcceso, String fechaEmision, String fechaVencimiento) {
+        String sql = "INSERT INTO acreditacion (idPersona, nivelAcceso, fechaEmision, fechaVencimiento) VALUES (?, ?, ?, ?)";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idPersona);
+            ps.setString(2, nivelAcceso);
+            ps.setString(3, fechaEmision);
+            ps.setString(4, fechaVencimiento);
+            ps.executeUpdate();
+            JOptionPane.showMessageDialog(null, "Acreditación registrada correctamente.");
+            ps.close();
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al insertar acreditación: " + e.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void actualizarAcreditacion(int idAcreditacion, String nivelAcceso, String fechaEmision, String fechaVencimiento) {
+        String sql = "UPDATE acreditacion SET nivelAcceso=?, fechaEmision=?, fechaVencimiento=? WHERE idAcreditacion=?";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setString(1, nivelAcceso);
+            ps.setString(2, fechaEmision);
+            ps.setString(3, fechaVencimiento);
+            ps.setInt(4, idAcreditacion);
+            ps.executeUpdate();
+            JOptionPane.showMessageDialog(null, "Acreditación actualizada correctamente.");
+            ps.close();
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al actualizar acreditación: " + e.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void eliminarAcreditacion(int idAcreditacion) {
+        String sql = "DELETE FROM acreditacion WHERE idAcreditacion=?";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idAcreditacion);
+            ps.executeUpdate();
+            JOptionPane.showMessageDialog(null, "Acreditación eliminada correctamente.");
+            ps.close();
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al eliminar acreditación: " + e.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void mostrarAcreditaciones(JTable tabla) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "SELECT a.idAcreditacion, "
+                + "CONCAT_WS(' ', p.idPersona, '-', p.primNom, p.primApe) AS persona, "
+                + "a.nivelAcceso, a.fechaEmision, a.fechaVencimiento "
+                + "FROM acreditacion a "
+                + "INNER JOIN persona p ON a.idPersona = p.idPersona "
+                + "ORDER BY a.idAcreditacion";
+        try {
+            conectar();
+            Statement st = conexion.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+            Object[] arr = new Object[5];
+            while (rs.next()) {
+                arr[0] = rs.getInt("idAcreditacion");
+                arr[1] = rs.getString("persona");
+                arr[2] = rs.getString("nivelAcceso");
+                arr[3] = rs.getDate("fechaEmision");
+                arr[4] = rs.getDate("fechaVencimiento");
+                modelo.addRow(arr);
+            }
+            rs.close();
+            st.close();
+            tabla.setModel(modelo);
+        } catch (SQLException e) {
+            System.out.println("Error al mostrar acreditaciones: " + e.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    public void mostrarAcreditacionPorId(JTable tabla, int idAcreditacion) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        String sql = "SELECT a.idAcreditacion, "
+                + "CONCAT_WS(' ', p.idPersona, '-', p.primNom, p.primApe) AS persona, "
+                + "a.nivelAcceso, a.fechaEmision, a.fechaVencimiento "
+                + "FROM acreditacion a "
+                + "INNER JOIN persona p ON a.idPersona = p.idPersona "
+                + "WHERE a.idAcreditacion = ?";
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idAcreditacion);
+            ResultSet rs = ps.executeQuery();
+            Object[] arr = new Object[5];
+            while (rs.next()) {
+                arr[0] = rs.getInt("idAcreditacion");
+                arr[1] = rs.getString("persona");
+                arr[2] = rs.getString("nivelAcceso");
+                arr[3] = rs.getDate("fechaEmision");
+                arr[4] = rs.getDate("fechaVencimiento");
+                modelo.addRow(arr);
+            }
+            rs.close();
+            ps.close();
+            tabla.setModel(modelo);
+        } catch (SQLException e) {
+            System.out.println("Error al mostrar acreditación por ID: " + e.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //carga los IDs de acreditaciones existentes 
+    public void cargarIdsAcreditaciones(JComboBox<String> combo) {
+        String sql = "SELECT idAcreditacion FROM acreditacion ORDER BY idAcreditacion";
+        try {
+            conectar();
+            Statement st = conexion.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+            while (combo.getItemCount() > 1) {
+                combo.removeItemAt(1);
+            }
+            while (rs.next()) {
+                combo.addItem(rs.getInt("idAcreditacion") + "");
+            }
+            rs.close();
+            st.close();
+        } catch (SQLException e) {
+            System.out.println("Error al cargar IDs de acreditación: " + e.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //carga solo las personas que aun no tienen acreditación
+    public void cargarPersonasSinAcreditacion(JComboBox<String> combo) {
+        String sql = "SELECT idPersona, primNom, primApe FROM persona "
+                + "WHERE idPersona NOT IN (SELECT idPersona FROM acreditacion) "
+                + "ORDER BY idPersona";
+        try {
+            conectar();
+            Statement st = conexion.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+            while (combo.getItemCount() > 1) {
+                combo.removeItemAt(1);
+            }
+            while (rs.next()) {
+                combo.addItem(rs.getInt("idPersona") + " - " + rs.getString("primNom") + " " + rs.getString("primApe"));
+            }
+            rs.close();
+            st.close();
+        } catch (SQLException e) {
+            System.out.println("Error al cargar personas sin acreditación: " + e.getMessage());
+        } finally {
+            desconectar();
+        }
+    }
+
+    //obtiene los datos de una acreditacion especifica para rellenar los campos al actualizar/eliminar
+    public String[] obtenerAcreditacion(int idAcreditacion) {
+        String sql = "SELECT a.idPersona, p.primNom, p.primApe, a.nivelAcceso, a.fechaEmision, a.fechaVencimiento "
+                + "FROM acreditacion a INNER JOIN persona p ON a.idPersona = p.idPersona "
+                + "WHERE a.idAcreditacion = ?";
+        String[] datos = null;
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setInt(1, idAcreditacion);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                String personaTexto = rs.getInt("idPersona") + " - " + rs.getString("primNom") + " " + rs.getString("primApe");
+                datos = new String[]{
+                    personaTexto,
+                    rs.getString("nivelAcceso"),
+                    rs.getString("fechaEmision"),
+                    rs.getString("fechaVencimiento")
+                };
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al obtener acreditación: " + e.getMessage());
+        } finally {
+            desconectar();
+        }
+        return datos;
+    }
+
 }
