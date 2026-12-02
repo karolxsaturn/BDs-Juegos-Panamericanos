@@ -35,8 +35,8 @@ public class FormJuez extends javax.swing.JFrame {
         initComponents();
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
-        this.jLabelAlt.setVisible(false);
-        this.jCBIdAtleta.setVisible(false);
+        this.jLabelJuez.setVisible(false);
+        this.jCBIdJuez.setVisible(false);
         this.jLabel8.setVisible(false);
         this.jTFPersona.setVisible(false);
         this.jButOpciones.setVisible(false);
@@ -68,8 +68,8 @@ public class FormJuez extends javax.swing.JFrame {
         jLabel11 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTableAtletas = new javax.swing.JTable();
-        jLabelAlt = new javax.swing.JLabel();
-        jCBIdAtleta = new javax.swing.JComboBox<>();
+        jLabelJuez = new javax.swing.JLabel();
+        jCBIdJuez = new javax.swing.JComboBox<>();
         jLabel8 = new javax.swing.JLabel();
         jTFPersona = new javax.swing.JTextField();
         jMenuBar1 = new javax.swing.JMenuBar();
@@ -90,7 +90,7 @@ public class FormJuez extends javax.swing.JFrame {
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel1.setText("Atleta");
+        jLabel1.setText("Juez");
 
         jLabel2.setFont(new java.awt.Font("Comic Sans MS", 0, 24)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(0, 0, 0));
@@ -179,14 +179,14 @@ public class FormJuez extends javax.swing.JFrame {
             jTableAtletas.getColumnModel().getColumn(7).setMaxWidth(90);
         }
 
-        jLabelAlt.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabelAlt.setForeground(new java.awt.Color(0, 0, 0));
-        jLabelAlt.setText(" Seleccione un Atleta: ");
+        jLabelJuez.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jLabelJuez.setForeground(new java.awt.Color(0, 0, 0));
+        jLabelJuez.setText(" Seleccione un Juez: ");
 
-        jCBIdAtleta.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jCBIdAtleta.setForeground(new java.awt.Color(0, 0, 0));
-        jCBIdAtleta.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
-        jCBIdAtleta.addActionListener(this::jCBIdAtletaActionPerformed);
+        jCBIdJuez.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
+        jCBIdJuez.setForeground(new java.awt.Color(0, 0, 0));
+        jCBIdJuez.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
+        jCBIdJuez.addActionListener(this::jCBIdJuezActionPerformed);
 
         jLabel8.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(0, 0, 0));
@@ -204,14 +204,14 @@ public class FormJuez extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabelAlt, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabelJuez, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(25, 25, 25))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                                 .addComponent(jLabel11)
                                 .addGap(6, 6, 6)))
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(jCBIdPersona, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jCBIdAtleta, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(jCBIdJuez, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -239,11 +239,11 @@ public class FormJuez extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(544, 544, 544)
-                        .addComponent(jLabel1))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(282, 282, 282)
-                        .addComponent(jLabel2)))
+                        .addComponent(jLabel2))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(563, 563, 563)
+                        .addComponent(jLabel1)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -260,8 +260,8 @@ public class FormJuez extends javax.swing.JFrame {
                             .addComponent(jCBIdPersona, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabelAlt)
-                            .addComponent(jCBIdAtleta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabelJuez)
+                            .addComponent(jCBIdJuez, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel3)
@@ -380,12 +380,12 @@ public class FormJuez extends javax.swing.JFrame {
         cnx.cargarPersonasSinAtleta(jCBIdPersona);
         this.jLabel8.setVisible(false);
         this.jTFPersona.setVisible(false);
-        this.jCBIdAtleta.setVisible(false);
+        this.jCBIdJuez.setVisible(false);
         this.jCBIdPersona.setVisible(true);
         this.jTFEstatura.setEditable(true);
         this.jTFPeso.setEditable(true);
         this.jButMostrarPorId.setVisible(false);
-        this.jLabelAlt.setVisible(false);
+        this.jLabelJuez.setVisible(false);
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
     private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
@@ -420,11 +420,11 @@ public class FormJuez extends javax.swing.JFrame {
                         return;
                     }
                     cnx.actualizarAtleta(idAct, this.jTFEstatura.getText(), this.jTFPeso.getText());
-                    cnx.cargarIdsAtletas(this.jCBIdAtleta);
+                    cnx.cargarIdsAtletas(this.jCBIdJuez);
                     break;
                 case "mostrar":
                     cnx.mostrarAtletas(jTableAtletas);
-                    cnx.cargarIdsAtletas(jCBIdAtleta);
+                    cnx.cargarIdsAtletas(jCBIdJuez);
                     break;
                 case "eliminar":
                     int idEli = this.idSeleccionado();
@@ -435,7 +435,7 @@ public class FormJuez extends javax.swing.JFrame {
                     if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de querer eliminar al atleta seleccionado?", "Eliminar", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                         cnx.eliminarAtleta(idEli);
                         cnx.mostrarAtletas(jTableAtletas);
-                        cnx.cargarIdsAtletas(jCBIdAtleta);
+                        cnx.cargarIdsAtletas(jCBIdJuez);
                     }
                     break;
                 default:
@@ -456,14 +456,14 @@ public class FormJuez extends javax.swing.JFrame {
         this.jButAleatorios.setVisible(false);
         this.jCBIdPersona.setVisible(false);
         this.jLabel11.setVisible(false);
-        this.jCBIdAtleta.setVisible(true);
-        this.jLabelAlt.setVisible(true);
+        this.jCBIdJuez.setVisible(true);
+        this.jLabelJuez.setVisible(true);
         this.jTFPersona.setVisible(true);
         this.jTFPersona.setEditable(false);
         this.jTFEstatura.setEditable(true);
         this.jTFPeso.setEditable(true);
         this.jLabel8.setVisible(true);
-        cnx.cargarIdsAtletas(this.jCBIdAtleta);
+        cnx.cargarIdsAtletas(this.jCBIdJuez);
         this.jButMostrarPorId.setVisible(false);
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
@@ -478,11 +478,11 @@ public class FormJuez extends javax.swing.JFrame {
         this.jLabel8.setVisible(false);
         this.jTFPersona.setVisible(false);
         this.jCBIdPersona.setVisible(false);
-        this.jCBIdAtleta.setVisible(true);
-        this.jCBIdAtleta.setEnabled(true);
+        this.jCBIdJuez.setVisible(true);
+        this.jCBIdJuez.setEnabled(true);
         this.jTFEstatura.setEditable(false);
         this.jTFPeso.setEditable(false);
-        cnx.cargarIdsAtletas(this.jCBIdAtleta);
+        cnx.cargarIdsAtletas(this.jCBIdJuez);
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
@@ -493,21 +493,21 @@ public class FormJuez extends javax.swing.JFrame {
         this.jButOpciones.setVisible(true);
         this.jButAleatorios.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
-        this.jCBIdAtleta.setVisible(true);
+        this.jCBIdJuez.setVisible(true);
         this.jLabel8.setVisible(true);
-        this.jCBIdAtleta.setEnabled(true);
+        this.jCBIdJuez.setEnabled(true);
         this.jCBIdPersona.setVisible(true);
         this.jCBIdPersona.setEnabled(false);
         this.jTFEstatura.setEditable(false);
         this.jTFPeso.setEditable(false);
         this.jCBIdPersona.setVisible(false);
-        cnx.cargarIdsAtletas(this.jCBIdAtleta);
+        cnx.cargarIdsAtletas(this.jCBIdJuez);
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
         //limpia los componentes donde el usuario ingresa los datos
         this.jCBIdPersona.setSelectedIndex(0);
-        this.jCBIdAtleta.setSelectedIndex(0);
+        this.jCBIdJuez.setSelectedIndex(0);
         this.jTFEstatura.setText("");
         this.jTFPeso.setText("");
     }//GEN-LAST:event_jButLimpiarActionPerformed
@@ -551,7 +551,7 @@ public class FormJuez extends javax.swing.JFrame {
         cnx.mostrarAtletaPorId(jTableAtletas, id);
     }//GEN-LAST:event_jButMostrarPorIdActionPerformed
 
-    private void jCBIdAtletaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdAtletaActionPerformed
+    private void jCBIdJuezActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdJuezActionPerformed
         if (!opc.equals("actualizar")&&!opc.equals("eliminar")) {
             return;
         }
@@ -570,15 +570,15 @@ public class FormJuez extends javax.swing.JFrame {
             this.jTFEstatura.setText(a[1]);
             this.jTFPeso.setText(a[2]);
         }
-    }//GEN-LAST:event_jCBIdAtletaActionPerformed
+    }//GEN-LAST:event_jCBIdJuezActionPerformed
 
     // obtiene el id de la entidad desde el combo box para poder hacer validaciones
     // para saber si seleccionó algo y si no salta un mensaje de que seleccione 
     private int idSeleccionado() {
-        if (jCBIdAtleta.getSelectedIndex() <= 0) {
+        if (jCBIdJuez.getSelectedIndex() <= 0) {
             return -1;
         }
-        return Integer.parseInt(jCBIdAtleta.getSelectedItem() + "");
+        return Integer.parseInt(jCBIdJuez.getSelectedItem() + "");
     }
 
     private int idPersonaSeleccionada() {
@@ -612,7 +612,7 @@ public class FormJuez extends javax.swing.JFrame {
     private javax.swing.JButton jButLimpiar;
     private javax.swing.JButton jButMostrarPorId;
     private javax.swing.JButton jButOpciones;
-    private javax.swing.JComboBox<String> jCBIdAtleta;
+    private javax.swing.JComboBox<String> jCBIdJuez;
     private javax.swing.JComboBox<String> jCBIdPersona;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel11;
@@ -620,7 +620,7 @@ public class FormJuez extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabelAlt;
+    private javax.swing.JLabel jLabelJuez;
     private javax.swing.JMenuItem jMenItActualizar;
     private javax.swing.JMenuItem jMenItCrear;
     private javax.swing.JMenuItem jMenItEliminar;
