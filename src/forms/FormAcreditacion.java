@@ -45,7 +45,7 @@ public class FormAcreditacion extends javax.swing.JFrame {
         this.jCBIdAcreditacion.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
-        this.jButAleatorios.setVisible(false);
+        this.jButAleatorios.setVisible(true);
 
         this.cnx.cargarIdsAcreditaciones(this.jCBIdAcreditacion);
         this.cnx.cargarPersonasSinAcreditacion(this.jCBIdPersona);
@@ -399,7 +399,6 @@ public class FormAcreditacion extends javax.swing.JFrame {
         this.jButMostrarPorId.setVisible(false);
         this.jLabIdAcreditacion.setVisible(false);
         this.jCBIdAcreditacion.setVisible(false);
-
         this.cnx.cargarPersonasSinAcreditacion(this.jCBIdPersona);
         this.limpiarCampos();
         this.habilitarCampos(true);
@@ -444,6 +443,7 @@ public class FormAcreditacion extends javax.swing.JFrame {
                     );
                     this.cnx.cargarIdsAcreditaciones(this.jCBIdAcreditacion);
                     this.cnx.cargarPersonasSinAcreditacion(this.jCBIdPersona);
+                    cnx.mostrarAcreditaciones(jTabAcreditacion);
                     this.limpiarCampos();
                     break;
 
@@ -467,6 +467,7 @@ public class FormAcreditacion extends javax.swing.JFrame {
                             this.jTFFechaEmision.getText(),
                             this.jTFFechaVencimiento.getText()
                     );
+                    cnx.mostrarAcreditaciones(jTabAcreditacion);
                     break;
 
                 case "mostrar":

@@ -46,6 +46,7 @@ public class FormAtleta extends javax.swing.JFrame {
         this.jTFPersona.setVisible(false);
         this.jButOpciones.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
+        cnx.cargarPersonasSinRol(jCBIdPersona);
 
     }
 
@@ -107,6 +108,7 @@ public class FormAtleta extends javax.swing.JFrame {
 
         jTFEstatura.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jTFEstatura.setForeground(new java.awt.Color(0, 0, 0));
+        jTFEstatura.addActionListener(this::jTFEstaturaActionPerformed);
 
         jButAleatorios.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jButAleatorios.setForeground(new java.awt.Color(0, 0, 0));
@@ -176,8 +178,8 @@ public class FormAtleta extends javax.swing.JFrame {
             jTableAtletas.getColumnModel().getColumn(3).setMaxWidth(40);
             jTableAtletas.getColumnModel().getColumn(4).setMinWidth(150);
             jTableAtletas.getColumnModel().getColumn(4).setMaxWidth(150);
-            jTableAtletas.getColumnModel().getColumn(5).setMinWidth(131);
-            jTableAtletas.getColumnModel().getColumn(5).setMaxWidth(131);
+            jTableAtletas.getColumnModel().getColumn(5).setMinWidth(135);
+            jTableAtletas.getColumnModel().getColumn(5).setMaxWidth(135);
             jTableAtletas.getColumnModel().getColumn(6).setMinWidth(90);
             jTableAtletas.getColumnModel().getColumn(6).setMaxWidth(90);
             jTableAtletas.getColumnModel().getColumn(7).setMinWidth(90);
@@ -206,41 +208,35 @@ public class FormAtleta extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabelAlt, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(25, 25, 25))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel11)
-                                .addGap(6, 6, 6)))
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jCBIdPersona, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jCBIdAtleta, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(jLabelAlt, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel11)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jButLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jButAleatorios, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 92, Short.MAX_VALUE)
+                                    .addComponent(jButAleatorios, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jButLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(87, 87, 87)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jButOpciones, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jButMostrarPorId, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addComponent(jButMostrarPorId, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jButOpciones, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel8)
                                     .addComponent(jLabel3)
-                                    .addComponent(jLabel7)
-                                    .addComponent(jLabel8))
-                                .addGap(110, 110, 110)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(jTFPeso, javax.swing.GroupLayout.DEFAULT_SIZE, 216, Short.MAX_VALUE)
-                                    .addComponent(jTFEstatura)
-                                    .addComponent(jTFPersona))
-                                .addGap(12, 12, 12)))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 835, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(jLabel7))
+                                .addGap(116, 116, 116)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jTFPersona, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                        .addComponent(jTFPeso)
+                                        .addComponent(jCBIdPersona, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(jCBIdAtleta, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(jTFEstatura, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE)))))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 841, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -249,7 +245,7 @@ public class FormAtleta extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(282, 282, 282)
                         .addComponent(jLabel2)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(345, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -272,25 +268,28 @@ public class FormAtleta extends javax.swing.JFrame {
                             .addComponent(jLabel3)
                             .addComponent(jTFEstatura, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel7)
                             .addComponent(jTFPeso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel8)
                             .addComponent(jTFPersona, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(33, 33, 33)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButLimpiar)
-                            .addComponent(jButOpciones))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(33, 33, 33)
+                                .addComponent(jButLimpiar))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jButOpciones)))
+                        .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jButAleatorios)
                             .addComponent(jButMostrarPorId)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(24, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         jMenuBar1.setBackground(new java.awt.Color(181, 199, 223));
@@ -388,9 +387,11 @@ public class FormAtleta extends javax.swing.JFrame {
         this.jCBIdAtleta.setVisible(false);
         this.jCBIdPersona.setVisible(true);
         this.jTFEstatura.setEditable(true);
+        this.jCBIdPersona.setEnabled(true);
         this.jTFPeso.setEditable(true);
         this.jButMostrarPorId.setVisible(false);
         this.jLabelAlt.setVisible(false);
+        this.jLabel11.setVisible(true);
         this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
@@ -428,10 +429,18 @@ public class FormAtleta extends javax.swing.JFrame {
                     }
                     cnx.actualizarAtleta(idAct, this.jTFEstatura.getText(), this.jTFPeso.getText());
                     cnx.cargarIdsAtletas(this.jCBIdAtleta);
+                    JOptionPane.showMessageDialog(this, "Guardado exitosamente.");
                     break;
                 case "mostrar":
+                    if (this.jCBIdAtleta.getItemCount() <= 1 && this.jCBIdPersona.getItemCount() <= 1) {
+                        JOptionPane.showMessageDialog(rootPane, "No hay atletas ni personas disponibles registrados todavía.");
+                        return;
+                    }
                     cnx.mostrarAtletas(jTableAtletas);
                     cnx.cargarIdsAtletas(jCBIdAtleta);
+                    if (this.jTableAtletas.getRowCount() == 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Aún no hay atletas registrados.");
+                    }
                     break;
                 case "eliminar":
                     int idEli = this.idSeleccionado();
@@ -468,6 +477,7 @@ public class FormAtleta extends javax.swing.JFrame {
         this.jTFPersona.setVisible(true);
         this.jTFPersona.setEditable(false);
         this.jTFEstatura.setEditable(true);
+        this.jCBIdAtleta.setEnabled(true);
         this.jTFPeso.setEditable(true);
         this.jLabel8.setVisible(true);
         cnx.cargarIdsAtletas(this.jCBIdAtleta);
@@ -490,6 +500,8 @@ public class FormAtleta extends javax.swing.JFrame {
         this.jCBIdAtleta.setEnabled(true);
         this.jTFEstatura.setEditable(false);
         this.jTFPeso.setEditable(false);
+        this.jLabel11.setVisible(false);
+        this.jLabelAlt.setVisible(true); 
         cnx.cargarIdsAtletas(this.jCBIdAtleta);
         this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItMostrarActionPerformed
@@ -506,8 +518,11 @@ public class FormAtleta extends javax.swing.JFrame {
         this.jLabel8.setVisible(true);
         this.jCBIdAtleta.setEnabled(true);
         this.jCBIdPersona.setVisible(true);
+        this.jTFPersona.setVisible(true);        
+        this.jTFPersona.setEditable(false);
         this.jCBIdPersona.setEnabled(false);
         this.jTFEstatura.setEditable(false);
+        this.jLabelAlt.setVisible(true);
         this.jTFPeso.setEditable(false);
         this.jCBIdPersona.setVisible(false);
         cnx.cargarIdsAtletas(this.jCBIdAtleta);
@@ -521,6 +536,7 @@ public class FormAtleta extends javax.swing.JFrame {
         this.jTFEstatura.setText("");
         this.jTFPeso.setText("");
         this.modelo.setRowCount(0);
+        this.jTFPersona.setText("");
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
@@ -545,7 +561,7 @@ public class FormAtleta extends javax.swing.JFrame {
         }
 
         //llena los campos de texto
-        String[] s = cnx.obtenerSede(id);
+        String[] s = cnx.obtenerAtleta(id);
         if (s != null) {
             this.jTFEstatura.setText(s[0]);
             this.jTFPeso.setText(s[1]);
@@ -582,6 +598,10 @@ public class FormAtleta extends javax.swing.JFrame {
             this.jTFPeso.setText(a[2]);
         }
     }//GEN-LAST:event_jCBIdAtletaActionPerformed
+
+    private void jTFEstaturaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTFEstaturaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTFEstaturaActionPerformed
 
     // obtiene el id de la entidad desde el combo box para poder hacer validaciones
     // para saber si seleccionó algo y si no salta un mensaje de que seleccione 

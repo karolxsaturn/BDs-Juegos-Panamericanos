@@ -31,22 +31,23 @@ public class FormJuez extends javax.swing.JFrame {
 
     //objeto de la clase aleatorios
     private Aleatorios rnd;
-    
+
     //modelo de la tabla
     private DefaultTableModel modelo;
 
     public FormJuez() {
         initComponents();
-        
+
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
-        this.modelo=(DefaultTableModel) this.jTabJuez.getModel();
+        this.modelo = (DefaultTableModel) this.jTabJuez.getModel();
         this.jLabelJuez.setVisible(false);
         this.jCBIdJuez.setVisible(false);
         this.jButOpciones.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
         this.jLabPersona.setVisible(false);
         this.jTFPersona.setVisible(false);
+        cnx.cargarPersonasSinRol(jCBIdPersona);
 
     }
 
@@ -452,7 +453,11 @@ public class FormJuez extends javax.swing.JFrame {
                         JOptionPane.showMessageDialog(this, "Los años de experiencia deben ser un número entero.");
                         return;
                     }
-                    if (this.jTFCertificacion.getText().equals("")) {
+                    if (anios < 0) {
+                        JOptionPane.showMessageDialog(this, "Los años de experiencia no pueden ser negativos.");
+                        return;
+                    }
+                    if (vacio(this.jTFCertificacion.getText())) {
                         JOptionPane.showMessageDialog(this, "Ingrese la certificación.");
                         return;
                     }
@@ -478,17 +483,28 @@ public class FormJuez extends javax.swing.JFrame {
                         JOptionPane.showMessageDialog(this, "Los años de experiencia deben ser un número entero.");
                         return;
                     }
-                    if (this.jTFCertificacion.getText().equals("")) {
+                    if (aniosAct < 0) {
+                        JOptionPane.showMessageDialog(this, "Los años de experiencia no pueden ser negativos.");
+                        return;
+                    }
+                    if (vacio(this.jTFCertificacion.getText())) {
                         JOptionPane.showMessageDialog(this, "Ingrese la certificación.");
                         return;
                     }
                     cnx.actualizarJuez(idAct, aniosAct, this.jTFCertificacion.getText(), idDepAct);
+                    
                     break;
 
                 case "mostrar":
+                    if (this.jCBIdJuez.getItemCount() <= 1 && this.jCBIdPersona.getItemCount() <= 1) {
+                        JOptionPane.showMessageDialog(rootPane, "No hay jueces ni personas disponibles registrados todavía.");
+                        return;
+                    }
                     cnx.mostrarJueces(jTabJuez);
+                    if (this.jTabJuez.getRowCount() == 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Aún no hay jueces registrados.");
+                    }
                     break;
-
                 case "eliminar":
                     int idEli = this.idSeleccionado();
                     if (idEli == -1) {
@@ -526,6 +542,7 @@ public class FormJuez extends javax.swing.JFrame {
         this.jLabelJuez.setVisible(true);
         this.jCBIdJuez.setVisible(true);
         this.jLabelDep.setVisible(true);
+        this.jCBIdJuez.setEnabled(true);
         this.jCBIdDeporte.setVisible(true);
         this.jCBIdDeporte.setEnabled(true);
         this.jLabPersona.setVisible(true);
@@ -579,15 +596,22 @@ public class FormJuez extends javax.swing.JFrame {
         this.jTFPersona.setVisible(true);
         this.jTFPersona.setEditable(false);
         this.jTFAniosExp.setEditable(false);
+        this.jCBIdJuez.setEnabled(true);
         this.jTFCertificacion.setEditable(false);
         this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
         //limpia los componentes donde el usuario ingresa los datos
-        this.jCBIdPersona.setSelectedIndex(0);
-        this.jCBIdJuez.setSelectedIndex(0);
-        this.jCBIdDeporte.setSelectedIndex(0);
+        if (jCBIdPersona.getItemCount() > 0) {
+            this.jCBIdPersona.setSelectedIndex(0);
+        }
+        if (jCBIdJuez.getItemCount() > 0) {
+            this.jCBIdJuez.setSelectedIndex(0);
+        }
+        if (jCBIdDeporte.getItemCount() > 0) {
+            this.jCBIdDeporte.setSelectedIndex(0);
+        }
         this.jTFAniosExp.setText("");
         this.jTFCertificacion.setText("");
         this.jTFPersona.setText("");
@@ -603,58 +627,46 @@ public class FormJuez extends javax.swing.JFrame {
     }//GEN-LAST:event_jButAleatoriosActionPerformed
 
     private void jCBIdPersonaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdPersonaActionPerformed
-        //se hace un evento del combo para que al seleccionar un id se coloque en los campos de texto
-        if (!opc.equals("actualizar") && !opc.equals("eliminar")) {
-            return;
-        }
 
-        //limpia los campos de texto
-        int id = idSeleccionado();
-        if (id == -1) {
-            this.jTFAniosExp.setText("");
-            this.jTFCertificacion.setText("");
-            return;
-        }
-
-        //llena los campos de texto
-        String[] s = cnx.obtenerSede(id);
-        if (s != null) {
-            this.jTFAniosExp.setText(s[0]);
-            this.jTFCertificacion.setText(s[1]);
-
-        }
     }//GEN-LAST:event_jCBIdPersonaActionPerformed
 
     private void jButMostrarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButMostrarPorIdActionPerformed
         int id = this.idSeleccionado();
         if (id == -1) {
-            JOptionPane.showMessageDialog(rootPane, "Para continuar seleccione un atleta.");
+            JOptionPane.showMessageDialog(rootPane, "Para continuar seleccione un Juez.");
             return;
         }
         cnx.mostrarAtletaPorId(jTabJuez, id);
     }//GEN-LAST:event_jButMostrarPorIdActionPerformed
 
     private void jCBIdDeporteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdDeporteActionPerformed
+
+    }//GEN-LAST:event_jCBIdDeporteActionPerformed
+
+    private void jCBIdJuezActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdJuezActionPerformed
         if (!opc.equals("actualizar") && !opc.equals("eliminar")) {
             return;
         }
 
         int id = idSeleccionado();
         if (id == -1) {
+            this.jTFPersona.setText("");
             this.jTFAniosExp.setText("");
             this.jTFCertificacion.setText("");
+            if (jCBIdDeporte.getItemCount() > 0) {
+                this.jCBIdDeporte.setSelectedIndex(0);
+            }
             return;
         }
 
-        String[] a = cnx.obtenerAtleta(id);
-        if (a != null) {
-            this.jTFAniosExp.setText(a[1]);
-            this.jTFCertificacion.setText(a[2]);
+        String[] j = cnx.obtenerJuez(id);
+        if (j != null) {
+            this.jTFPersona.setText(j[0]);
+            this.jTFAniosExp.setText(j[1]);
+            this.jTFCertificacion.setText(j[2]);
+            this.seleccionarDeporte(j[3]);
         }
-    }//GEN-LAST:event_jCBIdDeporteActionPerformed
 
-    private void jCBIdJuezActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdJuezActionPerformed
-        // TODO add your handling code here:
     }//GEN-LAST:event_jCBIdJuezActionPerformed
 
     //obtiene el numero que esta al inicio de un texto //como "3 - Juan Pérez"
@@ -695,6 +707,10 @@ public class FormJuez extends javax.swing.JFrame {
 
     //selecciona en el combo de deportes el que tenga ese id
     private void seleccionarDeporte(String idDeporte) {
+        this.jCBIdDeporte.setSelectedIndex(0);
+        if (idDeporte == null) {
+            return;
+        }
         int id = Integer.parseInt(idDeporte);
         for (int i = 1; i < jCBIdDeporte.getItemCount(); i++) {
             if (extraerId(jCBIdDeporte.getItemAt(i)) == id) {
@@ -704,6 +720,18 @@ public class FormJuez extends javax.swing.JFrame {
         }
     }
 
+    //si un campo de texto esta vacío o tiene solo espacio
+    private boolean vacio(String s) {
+    if (s == null) {
+        return true;
+    }
+    for (int i = 0; i < s.length(); i++) {
+        if (s.charAt(i) != ' ') {
+            return false;
+        }
+    }
+    return true;
+}
     /**
      * @param args the command line arguments
      */

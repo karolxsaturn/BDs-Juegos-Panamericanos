@@ -39,17 +39,16 @@ public class FormEntrenador extends javax.swing.JFrame {
         initComponents();
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
-        this.modelo = (DefaultTableModel) this.jTableEntrenador.getModel();
-
+        this.modelo = (DefaultTableModel) this.jTabEntrenador.getModel();
+        this.jCBIdEntrenador.setVisible(true);
         this.setLocationRelativeTo(null);
         this.setResizable(false);
-
-        this.jLabEntrenador.setVisible(false);
-        this.jCBIdEntrenador.setVisible(false);
+        this.jLabEntrenador.setVisible(true);
         this.jLabPersona.setVisible(false);
         this.jTFPersona.setVisible(false);
         this.jButOpciones.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
+        cnx.cargarPersonasSinRol(this.jCBIdPersona);
 
     }
 
@@ -73,7 +72,7 @@ public class FormEntrenador extends javax.swing.JFrame {
         jButMostrarPorId = new javax.swing.JButton();
         jLabSelPersona = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTableEntrenador = new javax.swing.JTable();
+        jTabEntrenador = new javax.swing.JTable();
         jLabEntrenador = new javax.swing.JLabel();
         jCBIdEntrenador = new javax.swing.JComboBox<>();
         jLabPersona = new javax.swing.JLabel();
@@ -127,49 +126,51 @@ public class FormEntrenador extends javax.swing.JFrame {
         jLabSelPersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
         jLabSelPersona.setText(" Seleccione una Persona: ");
 
-        jTableEntrenador.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jTableEntrenador.setModel(new javax.swing.table.DefaultTableModel(
+        jTabEntrenador.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
+        jTabEntrenador.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
             new String [] {
-                "ID", "Nombre Completo", "Fecha Nac", "Sexo", "Nacionalidad", "País", "Nivel de Certificación"
+                "ID", "Nombre Completo", "Fecha Nac", "Sexo", "Nacionalidad", "País", "Nivel de Certificación", "Entrenador Jefe"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false
+                false, false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
                 return canEdit [columnIndex];
             }
         });
-        jTableEntrenador.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
-        jTableEntrenador.setShowGrid(true);
-        jTableEntrenador.getTableHeader().setReorderingAllowed(false);
-        jScrollPane1.setViewportView(jTableEntrenador);
-        if (jTableEntrenador.getColumnModel().getColumnCount() > 0) {
-            jTableEntrenador.getColumnModel().getColumn(0).setMinWidth(40);
-            jTableEntrenador.getColumnModel().getColumn(0).setPreferredWidth(40);
-            jTableEntrenador.getColumnModel().getColumn(0).setMaxWidth(40);
-            jTableEntrenador.getColumnModel().getColumn(1).setMinWidth(200);
-            jTableEntrenador.getColumnModel().getColumn(1).setPreferredWidth(200);
-            jTableEntrenador.getColumnModel().getColumn(1).setMaxWidth(200);
-            jTableEntrenador.getColumnModel().getColumn(2).setMinWidth(90);
-            jTableEntrenador.getColumnModel().getColumn(2).setPreferredWidth(90);
-            jTableEntrenador.getColumnModel().getColumn(2).setMaxWidth(90);
-            jTableEntrenador.getColumnModel().getColumn(3).setMinWidth(40);
-            jTableEntrenador.getColumnModel().getColumn(3).setPreferredWidth(40);
-            jTableEntrenador.getColumnModel().getColumn(3).setMaxWidth(40);
-            jTableEntrenador.getColumnModel().getColumn(4).setMinWidth(150);
-            jTableEntrenador.getColumnModel().getColumn(4).setPreferredWidth(150);
-            jTableEntrenador.getColumnModel().getColumn(4).setMaxWidth(150);
-            jTableEntrenador.getColumnModel().getColumn(5).setMinWidth(131);
-            jTableEntrenador.getColumnModel().getColumn(5).setPreferredWidth(131);
-            jTableEntrenador.getColumnModel().getColumn(5).setMaxWidth(131);
-            jTableEntrenador.getColumnModel().getColumn(6).setMinWidth(160);
-            jTableEntrenador.getColumnModel().getColumn(6).setPreferredWidth(160);
-            jTableEntrenador.getColumnModel().getColumn(6).setMaxWidth(160);
+        jTabEntrenador.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
+        jTabEntrenador.setShowGrid(true);
+        jTabEntrenador.getTableHeader().setReorderingAllowed(false);
+        jScrollPane1.setViewportView(jTabEntrenador);
+        if (jTabEntrenador.getColumnModel().getColumnCount() > 0) {
+            jTabEntrenador.getColumnModel().getColumn(0).setMinWidth(40);
+            jTabEntrenador.getColumnModel().getColumn(0).setPreferredWidth(40);
+            jTabEntrenador.getColumnModel().getColumn(0).setMaxWidth(40);
+            jTabEntrenador.getColumnModel().getColumn(1).setMinWidth(200);
+            jTabEntrenador.getColumnModel().getColumn(1).setPreferredWidth(200);
+            jTabEntrenador.getColumnModel().getColumn(1).setMaxWidth(200);
+            jTabEntrenador.getColumnModel().getColumn(2).setMinWidth(90);
+            jTabEntrenador.getColumnModel().getColumn(2).setPreferredWidth(90);
+            jTabEntrenador.getColumnModel().getColumn(2).setMaxWidth(90);
+            jTabEntrenador.getColumnModel().getColumn(3).setMinWidth(40);
+            jTabEntrenador.getColumnModel().getColumn(3).setPreferredWidth(40);
+            jTabEntrenador.getColumnModel().getColumn(3).setMaxWidth(40);
+            jTabEntrenador.getColumnModel().getColumn(4).setMinWidth(150);
+            jTabEntrenador.getColumnModel().getColumn(4).setPreferredWidth(150);
+            jTabEntrenador.getColumnModel().getColumn(4).setMaxWidth(150);
+            jTabEntrenador.getColumnModel().getColumn(5).setMinWidth(131);
+            jTabEntrenador.getColumnModel().getColumn(5).setPreferredWidth(131);
+            jTabEntrenador.getColumnModel().getColumn(5).setMaxWidth(131);
+            jTabEntrenador.getColumnModel().getColumn(6).setMinWidth(160);
+            jTabEntrenador.getColumnModel().getColumn(6).setPreferredWidth(160);
+            jTabEntrenador.getColumnModel().getColumn(6).setMaxWidth(160);
+            jTabEntrenador.getColumnModel().getColumn(7).setMinWidth(100);
+            jTabEntrenador.getColumnModel().getColumn(7).setMaxWidth(100);
         }
 
         jLabEntrenador.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
@@ -399,6 +400,7 @@ public class FormEntrenador extends javax.swing.JFrame {
                     cnx.insertarEntrenador(idP, this.jCBNivCert.getSelectedItem() + "", this.idJefeSeleccionado());
                     cnx.cargarPersonasSinRol(jCBIdPersona);
                     cnx.cargarJefesCombo(jCBIdEntrenador, -1);
+                    cnx.mostrarEntrenadores(jTabEntrenador);
                     break;
 
                 case "actualizar":
@@ -411,14 +413,23 @@ public class FormEntrenador extends javax.swing.JFrame {
                         JOptionPane.showMessageDialog(this, "Ingrese el nivel de certificación");
                         return;
                     }
+                    
                     cnx.actualizarEntrenador(idAct, this.jCBNivCert.getSelectedItem() + "", this.idJefeSeleccionado());
                     cnx.cargarIdsEntrenadores(jCBIdEntrenador);
-                    cnx.cargarJefesCombo(jCBIdPersona, -1);
+                    cnx.mostrarEntrenadores(jTabEntrenador);
+                    JOptionPane.showMessageDialog(this, "Guardado exitosamente.");
                     break;
 
                 case "mostrar":
-                    cnx.mostrarEntrenadores(jTableEntrenador);
+                    if (this.jCBIdEntrenador.getItemCount() <= 1 && this.jCBIdPersona.getItemCount() <= 1) {
+                        JOptionPane.showMessageDialog(rootPane, "No hay entrenadores ni personas disponibles registrados todavía.");
+                        return;
+                    }
+                    cnx.mostrarEntrenadores(jTabEntrenador);
                     cnx.cargarIdsEntrenadores(jCBIdEntrenador);
+                    if (this.jTabEntrenador.getRowCount() == 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Aún no hay entrenadores registrados.");
+                    }
                     break;
 
                 case "eliminar":
@@ -429,7 +440,7 @@ public class FormEntrenador extends javax.swing.JFrame {
                     }
                     if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de eliminar al entrenador? Sus subordinados quedarán sin jefe.", "Eliminar", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                         cnx.eliminarEntrenador(idEli);
-                        cnx.mostrarEntrenadores(jTableEntrenador);
+                        cnx.mostrarEntrenadores(jTabEntrenador);
                         cnx.cargarIdsEntrenadores(jCBIdEntrenador);
                         cnx.cargarJefesCombo(jCBIdPersona, -1);
                     }
@@ -453,8 +464,8 @@ public class FormEntrenador extends javax.swing.JFrame {
         this.jButMostrarPorId.setVisible(false);
         cnx.cargarIdsEntrenadores(jCBIdEntrenador);
         cnx.cargarJefesCombo(jCBIdPersona, -1);
-        this.jLabSelPersona.setText(" Entrenador jefe: ");
-        this.jLabEntrenador.setText(" Seleccione un Entrenador: ");
+        this.jLabSelPersona.setText("Entrenador jefe:");
+        this.jLabEntrenador.setText("Seleccione un Entrenador:");
         this.jLabSelPersona.setVisible(true);
         this.jCBIdPersona.setVisible(true);
         this.jCBIdPersona.setEnabled(true);
@@ -463,6 +474,7 @@ public class FormEntrenador extends javax.swing.JFrame {
         this.jCBIdEntrenador.setEnabled(true);
         this.jLabPersona.setVisible(true);
         this.jTFPersona.setVisible(true);
+        this.jCBNivCert.setEnabled(true); 
         this.jTFPersona.setEditable(false);
         this.jCBNivCert.setEditable(true);
         this.jButLimpiar.doClick();
@@ -551,7 +563,7 @@ public class FormEntrenador extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(rootPane, "Para continuar seleccione un entrenador");
             return;
         }
-        cnx.mostrarEntrenadorPorId(jTableEntrenador, id);
+        cnx.mostrarEntrenadorPorId(jTabEntrenador, id);
     }//GEN-LAST:event_jButMostrarPorIdActionPerformed
 
     private void jCBIdEntrenadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdEntrenadorActionPerformed
@@ -695,6 +707,6 @@ public class FormEntrenador extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTFPersona;
-    private javax.swing.JTable jTableEntrenador;
+    private javax.swing.JTable jTabEntrenador;
     // End of variables declaration//GEN-END:variables
 }

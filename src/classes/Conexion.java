@@ -426,7 +426,7 @@ public class Conexion {
             ps.close();
 
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Lo sentimos, ocurrio un error al registrar el País.");
+            JOptionPane.showMessageDialog(null, "Lo sentimos, ocurrió un error al registrar la Sede.");
         } finally {
             desconectar();
         }
@@ -464,7 +464,7 @@ public class Conexion {
             ps.setInt(1, idSede);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
-                modelo.addRow(new Object[]{rs.getInt("idSede"), rs.getDouble("presupuesto"), rs.getString("nombSede"), rs.getString("responsable")});
+                modelo.addRow(new Object[]{rs.getInt("idSede"), rs.getString("nombSede"), rs.getDouble("presupuesto"), rs.getString("responsable")});
             } else {
                 JOptionPane.showMessageDialog(null, "No existe una sede con ese ID.");
             }
@@ -953,34 +953,33 @@ public class Conexion {
     }
 
     //llena el combo con las personas que aún no tienen rol
-    //llena el combo con las personas que aún no tienen ningún rol (atleta, entrenador ni juez): "3 - Juan Pérez"
     public void cargarPersonasSinRol(JComboBox<String> combo) {
-    String sql = "select p.idPersona, "
-               + "concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre "
-               + "from persona p "
-               + "where p.idPersona not in (select idPersona from atleta) "
-               + "and p.idPersona not in (select idPersona from entrenador) "
-               + "and p.idPersona not in (select idPersona from juez) "
-               + "order by p.idPersona";
+        String sql = "select p.idPersona, "
+                + "concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre "
+                + "from persona p "
+                + "where not exists (select 1 from atleta a where a.idPersona = p.idPersona) "
+                + "and not exists (select 1 from entrenador e where e.idPersona = p.idPersona) "
+                + "and not exists (select 1 from juez j where j.idPersona = p.idPersona) "
+                + "order by p.idPersona";
 
-    try {
-        conectar();
-        PreparedStatement ps = conexion.prepareStatement(sql);
-        ResultSet rs = ps.executeQuery();
+        try {
+            conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
 
-        combo.removeAllItems();
-        combo.addItem("Seleccione aquí");
-        while (rs.next()) {
-            combo.addItem(rs.getInt("idPersona") + " - " + rs.getString("nombre"));
+            combo.removeAllItems();
+            combo.addItem("Seleccione aquí");
+            while (rs.next()) {
+                combo.addItem(rs.getInt("idPersona") + " - " + rs.getString("nombre"));
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al cargar las personas: " + ex.getMessage());
+        } finally {
+            desconectar();
         }
-        rs.close();
-        ps.close();
-    } catch (SQLException ex) {
-        JOptionPane.showMessageDialog(null, "Error al cargar las personas: " + ex.getMessage());
-    } finally {
-        desconectar();
     }
-}
 
     //metodo para crear un atleta
     public void insertarAtleta(int idPersona, String estatura, String peso) {
@@ -1456,38 +1455,62 @@ public class Conexion {
 
     //actualizar un entrenador (idJefe = -1 significa que no tiene jefe)
     public void actualizarEntrenador(int idEntrenador, String nvlCertificacion, int idJefe) {
-        if (idJefe == idEntrenador) {
-            JOptionPane.showMessageDialog(null, "Un entrenador no puede ser su propio jefe.");
-            return;
-        }
-        String sql = "update entrenador set nvlCertificacion = ?, esEntrenadorJefe = ? where idEntrenador = ?";
-
-        try {
-            conectar();
-            PreparedStatement ps = conexion.prepareStatement(sql);
-            ps.setString(1, nvlCertificacion);
-            if (idJefe == -1) {
-                ps.setNull(2, java.sql.Types.INTEGER);
-            } else {
-                ps.setInt(2, idJefe);
-            }
-            ps.setInt(3, idEntrenador);
-            int filas = ps.executeUpdate();
-
-            if (filas > 0) {
-                JOptionPane.showMessageDialog(null, "Entrenador actualizado exitosamente.");
-            } else {
-                JOptionPane.showMessageDialog(null, "No se encontró el entrenador.");
-            }
-            ps.close();
-
-        } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Error al actualizar el entrenador: " + ex.getMessage());
-        } finally {
-            desconectar();
-        }
+    if (idJefe == idEntrenador) {
+        JOptionPane.showMessageDialog(null, "Un entrenador no puede ser su propio jefe.");
+        return;
     }
+    String sql = "update entrenador set nvlCertificacion = ?, esEntrenadorJefe = ? where idEntrenador = ?";
 
+    try {
+        conectar();
+
+        // recorre la cadena de jefes hacia arriba para detectar ciclos
+        int actual = idJefe;
+        int pasos = 0;
+        while (actual != -1 && pasos < 1000) {
+            if (actual == idEntrenador) {
+                JOptionPane.showMessageDialog(null, "No se puede: se formaría un ciclo de jefes.");
+                return;
+            }
+            PreparedStatement psJ = conexion.prepareStatement(
+                    "select esEntrenadorJefe from entrenador where idEntrenador = ?");
+            psJ.setInt(1, actual);
+            ResultSet rsJ = psJ.executeQuery();
+            actual = -1;
+            if (rsJ.next()) {
+                int sig = rsJ.getInt("esEntrenadorJefe");
+                if (!rsJ.wasNull()) {
+                    actual = sig;
+                }
+            }
+            rsJ.close();
+            psJ.close();
+            pasos++;
+        }
+
+        PreparedStatement ps = conexion.prepareStatement(sql);
+        ps.setString(1, nvlCertificacion);
+        if (idJefe == -1) {
+            ps.setNull(2, java.sql.Types.INTEGER);
+        } else {
+            ps.setInt(2, idJefe);
+        }
+        ps.setInt(3, idEntrenador);
+        int filas = ps.executeUpdate();
+
+        if (filas > 0) {
+            JOptionPane.showMessageDialog(null, "Entrenador actualizado exitosamente.");
+        } else {
+            JOptionPane.showMessageDialog(null, "No se encontró el entrenador.");
+        }
+        ps.close();
+
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(null, "Error al actualizar el entrenador: " + ex.getMessage());
+    } finally {
+        desconectar();
+    }
+}
     //metodo para mostrar todos los entrenadores con su persona y su jefe
     public void mostrarEntrenadores(JTable tabla) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();

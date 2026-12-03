@@ -407,6 +407,8 @@ public class FormPais extends javax.swing.JFrame {
                     }
                     cnx.actualizarPais(Integer.parseInt(this.jCBIdPais.getSelectedItem() + ""), this.jCBNombrePais.getSelectedItem() + "", this.jTFAbreviatura.getText(), this.jTFSubregion.getText());
                     cnx.cargarIdsPaises(jCBIdPais);
+                    JOptionPane.showMessageDialog(this, "Guardado exitosamente.");
+
                     break;
                 case "mostrar":
                     cnx.mostrarPaises(jTablePais);
