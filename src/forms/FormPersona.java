@@ -312,9 +312,12 @@ public class FormPersona extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jButLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButAleatorios, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 371, Short.MAX_VALUE)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jButAleatorios, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 371, Short.MAX_VALUE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jButLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -347,7 +350,6 @@ public class FormPersona extends javax.swing.JFrame {
                             .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jButOpciones, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                                 .addComponent(jTFNacionalidad, javax.swing.GroupLayout.Alignment.LEADING)
                                 .addComponent(jCBSexo, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -358,7 +360,8 @@ public class FormPersona extends javax.swing.JFrame {
                                 .addComponent(jTFSegApePersona)
                                 .addComponent(jTFFechaNacPersona)
                                 .addComponent(jCBIdPais, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(jButMostrarPorId, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jButMostrarPorId, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButOpciones, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addComponent(jScrollPane1)
                         .addContainerGap())))
@@ -423,11 +426,13 @@ public class FormPersona extends javax.swing.JFrame {
                         .addComponent(jLabel2)
                         .addGap(18, 18, 18)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(7, 7, 7)
+                .addGap(15, 15, 15)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jButLimpiar, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(jButLimpiar)
+                                .addComponent(jButOpciones))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                                 .addComponent(jLabel14)
                                 .addComponent(jTFIdioma1, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -442,8 +447,6 @@ public class FormPersona extends javax.swing.JFrame {
                             .addComponent(jLabel10))
                         .addGap(38, 38, 38))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jButOpciones)
-                        .addGap(18, 18, 18)
                         .addComponent(jButMostrarPorId)
                         .addGap(40, 40, 40))))
         );
@@ -536,7 +539,12 @@ public class FormPersona extends javax.swing.JFrame {
         this.jButMostrarPorId.setVisible(false);
         cnx.cargarPaisesConNombre(this.jCBIdPais);
         habilitarCampos(true);
-        this.jButLimpiar.doClick();
+
+        this.limpiarCampos();
+        if (this.jTablePersona.getRowCount() > 0) {
+            cnx.mostrarPersonas(this.jTablePersona);
+        }
+
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
     private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
@@ -628,7 +636,15 @@ public class FormPersona extends javax.swing.JFrame {
                     break;
 
                 case "mostrar":
+                    if (this.jCBIdPais.getItemCount() <= 1 && this.jCBIdPersona.getItemCount() <= 1) {
+                        JOptionPane.showMessageDialog(rootPane, "No hay personas ni países registrados todavía");
+                        return;
+                    }
                     cnx.mostrarPersonas(jTablePersona);
+                    cnx.cargarIdsPersonas(jCBIdPersona);
+                    if (this.jTablePersona.getRowCount() == 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Aún no hay personas registradas");
+                    }
                     break;
 
                 case "eliminar":
@@ -668,7 +684,10 @@ public class FormPersona extends javax.swing.JFrame {
         cnx.cargarIdsPersonas(this.jCBIdPersona);
         cnx.cargarPaisesConNombre(this.jCBIdPais);
         habilitarCampos(true);
-        this.jButLimpiar.doClick();
+        this.limpiarCampos();
+        if (this.jTablePersona.getRowCount() > 0) {
+            this.cnx.mostrarPersonas(this.jTablePersona);
+        }
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
@@ -683,7 +702,11 @@ public class FormPersona extends javax.swing.JFrame {
         this.jCBIdPersona.setVisible(true);
         cnx.cargarIdsPersonas(this.jCBIdPersona);
         habilitarCampos(false);
-        this.jButLimpiar.doClick();
+
+        if (this.jTablePersona.getRowCount() > 0) {
+            cnx.mostrarPersonas(this.jTablePersona);
+        }
+
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
