@@ -33,11 +33,8 @@ public class Conexion {
             String url = "jdbc:mysql://localhost:3306/juegosPanamericanos?useSSL=false&serverTimezone=UTC";
             String usuario = "panamericanos";
             String password = "By29st2?_56";
-
             Class.forName("com.mysql.cj.jdbc.Driver");
             conexion = DriverManager.getConnection(url, usuario, password);
-            //System.out.println("¡Conexion exitosa!");
-
         } catch (ClassNotFoundException ex) {
             System.out.println("No se encontro el controlador de MySQL: " + ex.getMessage());
         } catch (SQLException ex) {
@@ -50,7 +47,6 @@ public class Conexion {
         try {
             if (conexion != null && !conexion.isClosed()) {
                 conexion.close();
-                // System.out.println("¡Desconexion exitosa!");
             }
         } catch (SQLException ex) {
             System.out.println("Error al cerrar la conexión: " + ex.getMessage());
@@ -68,10 +64,8 @@ public class Conexion {
             ps.setString(2, abrev);
             ps.setString(3, subRegion);
             ps.executeUpdate();
-
             JOptionPane.showMessageDialog(null, "País registrado exitosamente.");
             ps.close();
-
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(null, "Lo sentimos, ocurrio un error al registrar el País.");
         } finally {
@@ -84,12 +78,10 @@ public class Conexion {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
         String sql = "select idPais, nombre, abrev, subRegion from pais order by idPais";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-
             while (rs.next()) {
                 modelo.addRow(new Object[]{rs.getInt("idPais"), rs.getString("nombre"),
                     rs.getString("abrev"), rs.getString("subRegion")});
@@ -108,13 +100,11 @@ public class Conexion {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
         String sql = "select idPais, nombre, abrev, subRegion from pais where idPais = ?";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setInt(1, idPais);
             ResultSet rs = ps.executeQuery();
-
             if (rs.next()) {
                 modelo.addRow(new Object[]{rs.getInt("idPais"), rs.getString("nombre"),
                     rs.getString("abrev"), rs.getString("subRegion")});
@@ -142,7 +132,6 @@ public class Conexion {
             ps.setString(3, subRegion);
             ps.setInt(4, idPais);
             ps.executeUpdate();
-
             JOptionPane.showMessageDialog(null, "País actualizado exitosamente.");
             ps.close();
         } catch (SQLException ex) {
@@ -155,20 +144,17 @@ public class Conexion {
     //metodo para eliminar un país
     public void eliminarPais(int idPais) {
         String sql = "delete from pais where idPais = ?";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setInt(1, idPais);
             int filas = ps.executeUpdate();
-
             if (filas > 0) {
                 JOptionPane.showMessageDialog(null, "País eliminado exitosamente.");
             } else {
                 JOptionPane.showMessageDialog(null, "No se encontró el país.");
             }
             ps.close();
-
         } catch (SQLException ex) {
             if (ex.getErrorCode() == 1451) {
                 JOptionPane.showMessageDialog(null, "No se puede eliminar: hay personas registradas con este país.");
@@ -187,7 +173,6 @@ public class Conexion {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-
             //limpia del indice 1 en adelante
             while (combo.getItemCount() > 1) {
                 combo.removeItemAt(1);
@@ -208,13 +193,11 @@ public class Conexion {
     public String[] obtenerPais(int idPais) {
         String sql = "select nombre, abrev, subRegion from pais where idPais = ?";
         String[] datos = null;
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setInt(1, idPais);
             ResultSet rs = ps.executeQuery();
-
             if (rs.next()) {
                 datos = new String[]{rs.getString("nombre"), rs.getString("abrev"), rs.getString("subRegion")};
             }
@@ -235,7 +218,6 @@ public class Conexion {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-
             //limpia del indice 1 en adelante
             while (combo.getItemCount() > 1) {
                 combo.removeItemAt(1);
@@ -421,10 +403,8 @@ public class Conexion {
             ps.setString(5, primApe);
             ps.setString(6, segApe);
             ps.executeUpdate();
-
             JOptionPane.showMessageDialog(null, "Sede registrada exitosamente.");
             ps.close();
-
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(null, "Lo sentimos, ocurrió un error al registrar la Sede.");
         } finally {
@@ -484,7 +464,6 @@ public class Conexion {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-
             //limpia del indice 1 en adelante
             while (combo.getItemCount() > 1) {
                 combo.removeItemAt(1);
@@ -504,7 +483,6 @@ public class Conexion {
     //metodo para eliminar sedes
     public void eliminarSede(int idSede) {
         String sql = "delete from sede where idSede = ?";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
@@ -517,7 +495,6 @@ public class Conexion {
                 JOptionPane.showMessageDialog(null, "No se encontró la Sede.");
             }
             ps.close();
-
         } catch (SQLException ex) {
             if (ex.getErrorCode() == 1451) {
                 JOptionPane.showMessageDialog(null, "No se puede eliminar: hay instalaciones registradas en esta Sede.");
@@ -533,7 +510,6 @@ public class Conexion {
     public String[] obtenerSede(int idSede) {
         String sql = "select nombSede, presupuesto, primNom, segNom, primApe, segApe from sede where idSede = ?";
         String[] datos = null;
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
@@ -556,23 +532,19 @@ public class Conexion {
     //actualizar una sede 
     public void actualizarSede(int idSede, String nombSede, double presupuesto, String primNom,
             String segNom, String primApe, String segApe) {
-        String sql = "update sede set nombSede = ?, presupuesto = ?, primNom = ?, segNom = ?, "
-                + "primApe = ?, segApe = ? where idSede = ?";
-
+        String sql = "update sede set nombSede = ?, presupuesto = ?, primNom = ?, segNom = ?, primApe = ?, segApe = ? where idSede = ?";
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setString(1, nombSede);
             ps.setDouble(2, presupuesto);
             ps.setString(3, primNom);
-
             // segNom y segApe son opcionales: si vienen vacíos se guarda null
             if (segNom == null || segNom.trim().isEmpty()) {
                 ps.setNull(4, java.sql.Types.VARCHAR);
             } else {
                 ps.setString(4, segNom);
             }
-
             ps.setString(5, primApe);
 
             if (segApe == null || segApe.trim().isEmpty()) {
@@ -580,10 +552,8 @@ public class Conexion {
             } else {
                 ps.setString(6, segApe);
             }
-
             ps.setInt(7, idSede);
             int filas = ps.executeUpdate();
-
             if (filas > 0) {
                 JOptionPane.showMessageDialog(null, "Sede actualizada exitosamente.");
             } else {
@@ -598,9 +568,7 @@ public class Conexion {
     }
 
     //metodo para crear persona
-    public void insertarPersona(String primNom, String segNom, String primApe, String segApe,
-            String fechaNac, String sexo, int idPais, String nacionalidad,
-            String tel1, String tel2, String idioma1, String idioma2) {
+    public void insertarPersona(String primNom, String segNom, String primApe, String segApe, String fechaNac, String sexo, int idPais, String nacionalidad, String tel1, String tel2, String idioma1, String idioma2) {
         String sql = "INSERT INTO persona (primNom, segNom, primApe, segApe, fechaNac, sexo, idPais, nacionalidad) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         try {
             conectar();
@@ -622,7 +590,6 @@ public class Conexion {
             ps.setInt(7, idPais);
             ps.setString(8, nacionalidad);
             ps.executeUpdate();
-
             //obtiene el idPersona recien generado para guardar sus telefonos e idiomas
             ResultSet rsId = ps.getGeneratedKeys();
             int idGenerado = -1;
@@ -634,32 +601,28 @@ public class Conexion {
 
             if (idGenerado != -1) {
                 if (!tel1.equals("")) {
-                    PreparedStatement psTel1 = conexion.prepareStatement(
-                            "INSERT INTO persona_telefono (idPersona, telefono) VALUES (?, ?)");
+                    PreparedStatement psTel1 = conexion.prepareStatement("INSERT INTO persona_telefono (idPersona, telefono) VALUES (?, ?)");
                     psTel1.setInt(1, idGenerado);
                     psTel1.setString(2, tel1);
                     psTel1.executeUpdate();
                     psTel1.close();
                 }
                 if (!tel2.equals("") && !tel2.equals(tel1)) {
-                    PreparedStatement psTel2 = conexion.prepareStatement(
-                            "INSERT INTO persona_telefono (idPersona, telefono) VALUES (?, ?)");
+                    PreparedStatement psTel2 = conexion.prepareStatement("INSERT INTO persona_telefono (idPersona, telefono) VALUES (?, ?)");
                     psTel2.setInt(1, idGenerado);
                     psTel2.setString(2, tel2);
                     psTel2.executeUpdate();
                     psTel2.close();
                 }
                 if (!idioma1.equals("")) {
-                    PreparedStatement psId1 = conexion.prepareStatement(
-                            "INSERT INTO persona_idioma (idPersona, idioma) VALUES (?, ?)");
+                    PreparedStatement psId1 = conexion.prepareStatement("INSERT INTO persona_idioma (idPersona, idioma) VALUES (?, ?)");
                     psId1.setInt(1, idGenerado);
                     psId1.setString(2, idioma1);
                     psId1.executeUpdate();
                     psId1.close();
                 }
                 if (!idioma2.equals("") && !idioma2.equals(idioma1)) {
-                    PreparedStatement psId2 = conexion.prepareStatement(
-                            "INSERT INTO persona_idioma (idPersona, idioma) VALUES (?, ?)");
+                    PreparedStatement psId2 = conexion.prepareStatement("INSERT INTO persona_idioma (idPersona, idioma) VALUES (?, ?)");
                     psId2.setInt(1, idGenerado);
                     psId2.setString(2, idioma2);
                     psId2.executeUpdate();
@@ -677,9 +640,7 @@ public class Conexion {
     }
 
     //metodo para actualizar persona
-    public void actualizarPersona(int idPersona, String primNom, String segNom, String primApe, String segApe,
-            String fechaNac, String sexo, int idPais, String nacionalidad,
-            String tel1, String tel2, String idioma1, String idioma2) {
+    public void actualizarPersona(int idPersona, String primNom, String segNom, String primApe, String segApe,String fechaNac, String sexo, int idPais, String nacionalidad,String tel1, String tel2, String idioma1, String idioma2) {
         String sql = "UPDATE persona SET primNom=?, segNom=?, primApe=?, segApe=?, fechaNac=?, sexo=?, idPais=?, nacionalidad=? WHERE idPersona=?";
 
         try {
@@ -704,25 +665,21 @@ public class Conexion {
             ps.setInt(9, idPersona);
             ps.executeUpdate();
             ps.close();
-
             //reemplaza telefonos
-            PreparedStatement delTel = conexion.prepareStatement(
-                    "DELETE FROM persona_telefono WHERE idPersona=?");
+            PreparedStatement delTel = conexion.prepareStatement("DELETE FROM persona_telefono WHERE idPersona=?");
             delTel.setInt(1, idPersona);
             delTel.executeUpdate();
             delTel.close();
 
             if (!tel1.equals("")) {
-                PreparedStatement psTel1 = conexion.prepareStatement(
-                        "INSERT INTO persona_telefono (idPersona, telefono) VALUES (?, ?)");
+                PreparedStatement psTel1 = conexion.prepareStatement("INSERT INTO persona_telefono (idPersona, telefono) VALUES (?, ?)");
                 psTel1.setInt(1, idPersona);
                 psTel1.setString(2, tel1);
                 psTel1.executeUpdate();
                 psTel1.close();
             }
             if (!tel2.equals("") && !tel2.equals(tel1)) {
-                PreparedStatement psTel2 = conexion.prepareStatement(
-                        "INSERT INTO persona_telefono (idPersona, telefono) VALUES (?, ?)");
+                PreparedStatement psTel2 = conexion.prepareStatement("INSERT INTO persona_telefono (idPersona, telefono) VALUES (?, ?)");
                 psTel2.setInt(1, idPersona);
                 psTel2.setString(2, tel2);
                 psTel2.executeUpdate();
@@ -730,23 +687,20 @@ public class Conexion {
             }
 
             //reemplaza idiomas
-            PreparedStatement delId = conexion.prepareStatement(
-                    "DELETE FROM persona_idioma WHERE idPersona=?");
+            PreparedStatement delId = conexion.prepareStatement("DELETE FROM persona_idioma WHERE idPersona=?");
             delId.setInt(1, idPersona);
             delId.executeUpdate();
             delId.close();
 
             if (!idioma1.equals("")) {
-                PreparedStatement psId1 = conexion.prepareStatement(
-                        "INSERT INTO persona_idioma (idPersona, idioma) VALUES (?, ?)");
+                PreparedStatement psId1 = conexion.prepareStatement("INSERT INTO persona_idioma (idPersona, idioma) VALUES (?, ?)");
                 psId1.setInt(1, idPersona);
                 psId1.setString(2, idioma1);
                 psId1.executeUpdate();
                 psId1.close();
             }
             if (!idioma2.equals("") && !idioma2.equals(idioma1)) {
-                PreparedStatement psId2 = conexion.prepareStatement(
-                        "INSERT INTO persona_idioma (idPersona, idioma) VALUES (?, ?)");
+                PreparedStatement psId2 = conexion.prepareStatement("INSERT INTO persona_idioma (idPersona, idioma) VALUES (?, ?)");
                 psId2.setInt(1, idPersona);
                 psId2.setString(2, idioma2);
                 psId2.executeUpdate();
@@ -783,16 +737,7 @@ public class Conexion {
     public void mostrarPersonas(JTable tabla) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT p.idPersona,"
-                + "CONCAT_WS(' ', p.primNom, p.segNom, p.primApe, p.segApe) AS nombreCompleto, "
-                + " p.fechaNac, pa.nombre AS pais, p.sexo, p.nacionalidad, "
-                + "GROUP_CONCAT(DISTINCT pt.telefono SEPARATOR ', ') AS telefonos, "
-                + "GROUP_CONCAT(DISTINCT pi.idioma SEPARATOR ', ') AS idiomas "
-                + "FROM persona p "
-                + "INNER JOIN pais pa ON p.idPais = pa.idPais "
-                + "LEFT JOIN persona_telefono pt ON p.idPersona = pt.idPersona "
-                + "LEFT JOIN persona_idioma pi ON p.idPersona = pi.idPersona "
-                + "GROUP BY p.idPersona ORDER BY p.idPersona";
+        String sql = "SELECT p.idPersona, CONCAT_WS(' ', p.primNom, p.segNom, p.primApe, p.segApe) AS nombreCompleto,  p.fechaNac, pa.nombre AS pais, p.sexo, p.nacionalidad, GROUP_CONCAT(DISTINCT pt.telefono SEPARATOR ', ') AS telefonos, GROUP_CONCAT(DISTINCT pi.idioma SEPARATOR ', ') AS idiomas FROM persona p INNER JOIN pais pa ON p.idPais = pa.idPais LEFT JOIN persona_telefono pt ON p.idPersona = pt.idPersona LEFT JOIN persona_idioma pi ON p.idPersona = pi.idPersona GROUP BY p.idPersona ORDER BY p.idPersona";
         try {
             conectar();
             Statement st = conexion.createStatement();
@@ -823,17 +768,7 @@ public class Conexion {
     public void mostrarPersonaPorId(JTable tabla, int idPersona) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT p.idPersona,"
-                + "CONCAT_WS(' ', p.primNom, p.segNom, p.primApe, p.segApe) AS nombreCompleto, "
-                + "p.fechaNac, pa.nombre AS pais, p.sexo, p.nacionalidad, "
-                + "GROUP_CONCAT(DISTINCT pt.telefono SEPARATOR ', ') AS telefonos, "
-                + "GROUP_CONCAT(DISTINCT pi.idioma SEPARATOR ', ') AS idiomas "
-                + "FROM persona p "
-                + "INNER JOIN pais pa ON p.idPais = pa.idPais "
-                + "LEFT JOIN persona_telefono pt ON p.idPersona = pt.idPersona "
-                + "LEFT JOIN persona_idioma pi ON p.idPersona = pi.idPersona "
-                + "WHERE p.idPersona = ? "
-                + "GROUP BY p.idPersona ORDER BY p.idPersona";
+        String sql = "SELECT p.idPersona,CONCAT_WS(' ', p.primNom, p.segNom, p.primApe, p.segApe) AS nombreCompleto, p.fechaNac, pa.nombre AS pais, p.sexo, p.nacionalidad, GROUP_CONCAT(DISTINCT pt.telefono SEPARATOR ', ') AS telefonos, GROUP_CONCAT(DISTINCT pi.idioma SEPARATOR ', ') AS idiomas FROM persona p INNER JOIN pais pa ON p.idPais = pa.idPais LEFT JOIN persona_telefono pt ON p.idPersona = pt.idPersona LEFT JOIN persona_idioma pi ON p.idPersona = pi.idPersona WHERE p.idPersona = ? GROUP BY p.idPersona ORDER BY p.idPersona";
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
@@ -868,7 +803,6 @@ public class Conexion {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-
             //limpia del indice 1 en adelante
             while (combo.getItemCount() > 1) {
                 combo.removeItemAt(1);
@@ -886,8 +820,7 @@ public class Conexion {
     }
 
     public String[] obtenerPersona(int idPersona) {
-        String sql = "SELECT primNom, segNom, primApe, segApe, fechaNac, sexo,"
-                + " idPais, nacionalidad FROM persona WHERE idPersona = ?";
+        String sql = "SELECT primNom, segNom, primApe, segApe, fechaNac, sexo, idPais, nacionalidad FROM persona WHERE idPersona = ?";
         String[] datos = null;
         try {
             conectar();
@@ -904,23 +837,12 @@ public class Conexion {
                     segA = "";
                 }
                 datos = new String[]{
-                    rs.getString("primNom"),
-                    segN,
-                    rs.getString("primApe"),
-                    segA,
-                    rs.getString("fechaNac"),
-                    rs.getString("sexo"),
-                    rs.getInt("idPais") + "",
-                    rs.getString("nacionalidad"),
-                    "", "", "", ""
-                };
+                    rs.getString("primNom"),segN,rs.getString("primApe"),segA,rs.getString("fechaNac"),rs.getString("sexo"),rs.getInt("idPais") + "",rs.getString("nacionalidad"),"", "", "", ""};
             }
             rs.close();
             ps.close();
-
             if (datos != null) {
-                PreparedStatement psTel = conexion.prepareStatement(
-                        "SELECT telefono FROM persona_telefono WHERE idPersona = ? LIMIT 2");
+                PreparedStatement psTel = conexion.prepareStatement("SELECT telefono FROM persona_telefono WHERE idPersona = ? LIMIT 2");
                 psTel.setInt(1, idPersona);
                 ResultSet rsTel = psTel.executeQuery();
                 int idxTel = 8;
@@ -930,9 +852,7 @@ public class Conexion {
                 }
                 rsTel.close();
                 psTel.close();
-
-                PreparedStatement psId = conexion.prepareStatement(""
-                        + "SELECT idioma FROM persona_idioma WHERE idPersona = ? LIMIT 2");
+                PreparedStatement psId = conexion.prepareStatement("SELECT idioma FROM persona_idioma WHERE idPersona = ? LIMIT 2");
                 psId.setInt(1, idPersona);
                 ResultSet rsId = psId.executeQuery();
                 int idxId = 10;
@@ -943,7 +863,6 @@ public class Conexion {
                 rsId.close();
                 psId.close();
             }
-
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(null, "Error al obtener la persona: " + ex.getMessage());
         } finally {
@@ -954,14 +873,7 @@ public class Conexion {
 
     //llena el combo con las personas que aún no tienen rol
     public void cargarPersonasSinRol(JComboBox<String> combo) {
-        String sql = "select p.idPersona, "
-                + "concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre "
-                + "from persona p "
-                + "where not exists (select 1 from atleta a where a.idPersona = p.idPersona) "
-                + "and not exists (select 1 from entrenador e where e.idPersona = p.idPersona) "
-                + "and not exists (select 1 from juez j where j.idPersona = p.idPersona) "
-                + "order by p.idPersona";
-
+        String sql = "select p.idPersona, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre from persona p where not exists (select 1 from atleta a where a.idPersona = p.idPersona) and not exists (select 1 from entrenador e where e.idPersona = p.idPersona) and not exists (select 1 from juez j where j.idPersona = p.idPersona) order by p.idPersona";
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
@@ -984,7 +896,6 @@ public class Conexion {
     //metodo para crear un atleta
     public void insertarAtleta(int idPersona, String estatura, String peso) {
         String sql = "insert into atleta(idPersona, estatura, peso) values (?, ?, ?)";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
@@ -992,10 +903,8 @@ public class Conexion {
             ps.setBigDecimal(2, new java.math.BigDecimal(estatura));
             ps.setBigDecimal(3, new java.math.BigDecimal(peso));
             ps.executeUpdate();
-
             JOptionPane.showMessageDialog(null, "Atleta registrado exitosamente.");
             ps.close();
-
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(null, "La estatura y el peso deben ser números.");
         } catch (SQLException ex) {
@@ -1008,12 +917,10 @@ public class Conexion {
     //llena el combo con los ids de los atletas registrados
     public void cargarIdsAtletas(JComboBox<String> combo) {
         String sql = "select idAtleta from atleta order by idAtleta";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-
             combo.removeAllItems();
             combo.addItem("Seleccione aquí");
             while (rs.next()) {
@@ -1032,13 +939,11 @@ public class Conexion {
     public String[] obtenerAtleta(int idAtleta) {
         String sql = "select concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, a.estatura, a.peso from atleta a inner join persona p on a.idPersona = p.idPersona where a.idAtleta = ?";
         String[] datos = null;
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setInt(1, idAtleta);
             ResultSet rs = ps.executeQuery();
-
             if (rs.next()) {
                 datos = new String[]{rs.getString("nombre"), rs.getString("estatura"), rs.getString("peso")};
             }
@@ -1055,7 +960,6 @@ public class Conexion {
     //actualizar un atleta 
     public void actualizarAtleta(int idAtleta, String estatura, String peso) {
         String sql = "update atleta set estatura = ?, peso = ? where idAtleta = ?";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
@@ -1063,14 +967,12 @@ public class Conexion {
             ps.setBigDecimal(2, new java.math.BigDecimal(peso));
             ps.setInt(3, idAtleta);
             int filas = ps.executeUpdate();
-
             if (filas > 0) {
                 JOptionPane.showMessageDialog(null, "Atleta actualizado exitosamente.");
             } else {
                 JOptionPane.showMessageDialog(null, "No se encontró el atleta.");
             }
             ps.close();
-
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(null, "La estatura y el peso deben ser números.");
         } catch (SQLException ex) {
@@ -1085,16 +987,12 @@ public class Conexion {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
         String sql = "select a.idAtleta, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, p.fechaNac, p.sexo, p.nacionalidad, pa.nombre as pais, a.estatura, a.peso from atleta a inner join persona p on a.idPersona = p.idPersona inner join pais pa on p.idPais = pa.idPais order by a.idAtleta";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-
             while (rs.next()) {
-                modelo.addRow(new Object[]{rs.getInt("idAtleta"), rs.getString("nombre"),
-                    rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"),
-                    rs.getString("pais"), rs.getBigDecimal("estatura"), rs.getBigDecimal("peso")});
+                modelo.addRow(new Object[]{rs.getInt("idAtleta"), rs.getString("nombre"), rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"),rs.getString("pais"), rs.getBigDecimal("estatura"), rs.getBigDecimal("peso")});
             }
             rs.close();
             ps.close();
@@ -1110,17 +1008,13 @@ public class Conexion {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
         String sql = "select a.idAtleta, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, p.fechaNac, p.sexo, p.nacionalidad, pa.nombre as pais, a.estatura, a.peso from atleta a inner join persona p on a.idPersona = p.idPersona inner join pais pa on p.idPais = pa.idPais where a.idAtleta = ?";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setInt(1, idAtleta);
             ResultSet rs = ps.executeQuery();
-
             if (rs.next()) {
-                modelo.addRow(new Object[]{rs.getInt("idAtleta"), rs.getString("nombre"),
-                    rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"),
-                    rs.getString("pais"), rs.getBigDecimal("estatura"), rs.getBigDecimal("peso")});
+                modelo.addRow(new Object[]{rs.getInt("idAtleta"), rs.getString("nombre"), rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"),rs.getString("pais"), rs.getBigDecimal("estatura"), rs.getBigDecimal("peso")});
             } else {
                 JOptionPane.showMessageDialog(null, "No existe un atleta con ese ID.");
             }
@@ -1136,20 +1030,17 @@ public class Conexion {
     //metodo para eliminar un atleta 
     public void eliminarAtleta(int idAtleta) {
         String sql = "delete from atleta where idAtleta = ?";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setInt(1, idAtleta);
             int filas = ps.executeUpdate();
-
             if (filas > 0) {
                 JOptionPane.showMessageDialog(null, "Atleta eliminado exitosamente.");
             } else {
                 JOptionPane.showMessageDialog(null, "No se encontró el atleta.");
             }
             ps.close();
-
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(null, "Error al eliminar el atleta: " + ex.getMessage());
         } finally {
@@ -1160,7 +1051,6 @@ public class Conexion {
     //metodo para crear un juez
     public void insertarJuez(int idPersona, int aniosExperiencia, String certificacion, int idDeporte) {
         String sql = "insert into juez(idPersona, aniosExperiencia, certificacion, idDeporte) values (?, ?, ?, ?)";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
@@ -1169,10 +1059,8 @@ public class Conexion {
             ps.setString(3, certificacion);
             ps.setInt(4, idDeporte);
             ps.executeUpdate();
-
             JOptionPane.showMessageDialog(null, "Juez registrado exitosamente.");
             ps.close();
-
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(null, "Error al registrar el juez: " + ex.getMessage());
         } finally {
@@ -1183,12 +1071,10 @@ public class Conexion {
     //llena el combo con los ids de los jueces registrados
     public void cargarIdsJueces(JComboBox<String> combo) {
         String sql = "select idJuez from juez order by idJuez";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-
             combo.removeAllItems();
             combo.addItem("Seleccione aquí");
             while (rs.next()) {
@@ -1205,21 +1091,15 @@ public class Conexion {
 
     //obtiene los datos de un juez por su id: {nombre, aniosExperiencia, certificacion, idDeporte}
     public String[] obtenerJuez(int idJuez) {
-        String sql = "select concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, "
-                + "j.aniosExperiencia, j.certificacion, j.idDeporte "
-                + "from juez j inner join persona p on j.idPersona = p.idPersona "
-                + "where j.idJuez = ?";
+        String sql = "select concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, j.aniosExperiencia, j.certificacion, j.idDeporte from juez j inner join persona p on j.idPersona = p.idPersona where j.idJuez = ?";
         String[] datos = null;
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setInt(1, idJuez);
             ResultSet rs = ps.executeQuery();
-
             if (rs.next()) {
-                datos = new String[]{rs.getString("nombre"), rs.getString("aniosExperiencia"),
-                    rs.getString("certificacion"), rs.getString("idDeporte")};
+                datos = new String[]{rs.getString("nombre"), rs.getString("aniosExperiencia"),rs.getString("certificacion"), rs.getString("idDeporte")};
             }
             rs.close();
             ps.close();
@@ -1234,7 +1114,6 @@ public class Conexion {
     //actualizar un juez
     public void actualizarJuez(int idJuez, int aniosExperiencia, String certificacion, int idDeporte) {
         String sql = "update juez set aniosExperiencia = ?, certificacion = ?, idDeporte = ? where idJuez = ?";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
@@ -1243,14 +1122,12 @@ public class Conexion {
             ps.setInt(3, idDeporte);
             ps.setInt(4, idJuez);
             int filas = ps.executeUpdate();
-
             if (filas > 0) {
                 JOptionPane.showMessageDialog(null, "Juez actualizado exitosamente.");
             } else {
                 JOptionPane.showMessageDialog(null, "No se encontró el juez.");
             }
             ps.close();
-
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(null, "Error al actualizar el juez: " + ex.getMessage());
         } finally {
@@ -1262,24 +1139,13 @@ public class Conexion {
     public void mostrarJueces(JTable tabla) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "select j.idJuez, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, "
-                + "p.fechaNac, p.sexo, p.nacionalidad, pa.nombre as pais, j.aniosExperiencia, j.certificacion, d.nombre as deporte "
-                + "from juez j "
-                + "inner join persona p on j.idPersona = p.idPersona "
-                + "inner join pais pa on p.idPais = pa.idPais "
-                + "inner join deporte d on j.idDeporte = d.idDeporte "
-                + "order by j.idJuez";
-
+        String sql = "select j.idJuez, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, p.fechaNac, p.sexo, p.nacionalidad, pa.nombre as pais, j.aniosExperiencia, j.certificacion, d.nombre as deporte from juez j inner join persona p on j.idPersona = p.idPersona inner join pais pa on p.idPais = pa.idPais inner join deporte d on j.idDeporte = d.idDeporte order by j.idJuez";
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-
             while (rs.next()) {
-                modelo.addRow(new Object[]{rs.getInt("idJuez"), rs.getString("nombre"),
-                    rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"),
-                    rs.getString("pais"), rs.getInt("aniosExperiencia"), rs.getString("certificacion"),
-                    rs.getString("deporte")});
+                modelo.addRow(new Object[]{rs.getInt("idJuez"), rs.getString("nombre"), rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"),rs.getString("pais"), rs.getInt("aniosExperiencia"), rs.getString("certificacion"),rs.getString("deporte")});
             }
             rs.close();
             ps.close();
@@ -1294,25 +1160,14 @@ public class Conexion {
     public void mostrarJuezPorId(JTable tabla, int idJuez) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "select j.idJuez, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, "
-                + "p.fechaNac, p.sexo, p.nacionalidad, pa.nombre as pais, j.aniosExperiencia, j.certificacion, d.nombre as deporte "
-                + "from juez j "
-                + "inner join persona p on j.idPersona = p.idPersona "
-                + "inner join pais pa on p.idPais = pa.idPais "
-                + "inner join deporte d on j.idDeporte = d.idDeporte "
-                + "where j.idJuez = ?";
-
+        String sql = "select j.idJuez, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, p.fechaNac, p.sexo, p.nacionalidad, pa.nombre as pais, j.aniosExperiencia, j.certificacion, d.nombre as deporte from juez j inner join persona p on j.idPersona = p.idPersona inner join pais pa on p.idPais = pa.idPais inner join deporte d on j.idDeporte = d.idDeporte where j.idJuez = ?";
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setInt(1, idJuez);
             ResultSet rs = ps.executeQuery();
-
             if (rs.next()) {
-                modelo.addRow(new Object[]{rs.getInt("idJuez"), rs.getString("nombre"),
-                    rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"),
-                    rs.getString("pais"), rs.getInt("aniosExperiencia"), rs.getString("certificacion"),
-                    rs.getString("deporte")});
+                modelo.addRow(new Object[]{rs.getInt("idJuez"), rs.getString("nombre"), rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"),rs.getString("pais"), rs.getInt("aniosExperiencia"), rs.getString("certificacion"),rs.getString("deporte")});
             } else {
                 JOptionPane.showMessageDialog(null, "No existe un juez con ese ID.");
             }
@@ -1328,20 +1183,17 @@ public class Conexion {
     //metodo para eliminar un juez
     public void eliminarJuez(int idJuez) {
         String sql = "delete from juez where idJuez = ?";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setInt(1, idJuez);
             int filas = ps.executeUpdate();
-
             if (filas > 0) {
                 JOptionPane.showMessageDialog(null, "Juez eliminado exitosamente.");
             } else {
                 JOptionPane.showMessageDialog(null, "No se encontró el juez.");
             }
             ps.close();
-
         } catch (SQLException ex) {
             if (ex.getErrorCode() == 1451) {
                 JOptionPane.showMessageDialog(null, "No se puede eliminar: el juez está asignado a una o más competencias.");
@@ -1356,7 +1208,6 @@ public class Conexion {
     //metodo para crear un entrenador (idJefe = -1 significa que no tiene jefe)
     public void insertarEntrenador(int idPersona, String nvlCertificacion, int idJefe) {
         String sql = "insert into entrenador(idPersona, nvlCertificacion, esEntrenadorJefe) values (?, ?, ?)";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
@@ -1368,10 +1219,8 @@ public class Conexion {
                 ps.setInt(3, idJefe);
             }
             ps.executeUpdate();
-
             JOptionPane.showMessageDialog(null, "Entrenador registrado exitosamente.");
             ps.close();
-
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(null, "Error al registrar el entrenador: " + ex.getMessage());
         } finally {
@@ -1382,12 +1231,10 @@ public class Conexion {
     //llena el combo con los ids de los entrenadores registrados
     public void cargarIdsEntrenadores(JComboBox<String> combo) {
         String sql = "select idEntrenador from entrenador order by idEntrenador";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-
             combo.removeAllItems();
             combo.addItem("Seleccione aquí");
             while (rs.next()) {
@@ -1406,13 +1253,11 @@ public class Conexion {
     //(en crear se manda -1 para que salgan todos)
     public void cargarJefesCombo(JComboBox<String> combo, int idExcluir) {
         String sql = "select e.idEntrenador, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre from entrenador e inner join persona p on e.idPersona = p.idPersona where e.idEntrenador <> ? order by e.idEntrenador";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setInt(1, idExcluir);
             ResultSet rs = ps.executeQuery();
-
             combo.removeAllItems();
             combo.addItem("Sin jefe");
             while (rs.next()) {
@@ -1431,17 +1276,14 @@ public class Conexion {
     public String[] obtenerEntrenador(int idEntrenador) {
         String sql = "select concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, e.nvlCertificacion, e.esEntrenadorJefe from entrenador e inner join persona p on e.idPersona = p.idPersona where e.idEntrenador = ?";
         String[] datos = null;
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setInt(1, idEntrenador);
             ResultSet rs = ps.executeQuery();
-
             if (rs.next()) {
                 //getString regresa null si el valor en la BD es NULL (getInt regresaría 0)
-                datos = new String[]{rs.getString("nombre"), rs.getString("nvlCertificacion"),
-                    rs.getString("esEntrenadorJefe")};
+                datos = new String[]{rs.getString("nombre"), rs.getString("nvlCertificacion"),rs.getString("esEntrenadorJefe")};
             }
             rs.close();
             ps.close();
@@ -1460,10 +1302,8 @@ public class Conexion {
         return;
     }
     String sql = "update entrenador set nvlCertificacion = ?, esEntrenadorJefe = ? where idEntrenador = ?";
-
     try {
         conectar();
-
         // recorre la cadena de jefes hacia arriba para detectar ciclos
         int actual = idJefe;
         int pasos = 0;
@@ -1472,8 +1312,7 @@ public class Conexion {
                 JOptionPane.showMessageDialog(null, "No se puede: se formaría un ciclo de jefes.");
                 return;
             }
-            PreparedStatement psJ = conexion.prepareStatement(
-                    "select esEntrenadorJefe from entrenador where idEntrenador = ?");
+            PreparedStatement psJ = conexion.prepareStatement("select esEntrenadorJefe from entrenador where idEntrenador = ?");
             psJ.setInt(1, actual);
             ResultSet rsJ = psJ.executeQuery();
             actual = -1;
@@ -1497,14 +1336,12 @@ public class Conexion {
         }
         ps.setInt(3, idEntrenador);
         int filas = ps.executeUpdate();
-
         if (filas > 0) {
             JOptionPane.showMessageDialog(null, "Entrenador actualizado exitosamente.");
         } else {
             JOptionPane.showMessageDialog(null, "No se encontró el entrenador.");
         }
         ps.close();
-
     } catch (SQLException ex) {
         JOptionPane.showMessageDialog(null, "Error al actualizar el entrenador: " + ex.getMessage());
     } finally {
@@ -1516,7 +1353,6 @@ public class Conexion {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
         String sql = "select e.idEntrenador, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, p.fechaNac, p.sexo, p.nacionalidad, pa.nombre as pais, e.nvlCertificacion, case when e.esEntrenadorJefe is null then 'Sin jefe' else concat(e.esEntrenadorJefe, ' - ', concat_ws(' ', pj.primNom, nullif(pj.segNom, ''), pj.primApe, nullif(pj.segApe, ''))) end as jefe from entrenador e inner join persona p on e.idPersona = p.idPersona inner join pais pa on p.idPais = pa.idPais left join entrenador ej on e.esEntrenadorJefe = ej.idEntrenador left join persona pj on ej.idPersona = pj.idPersona order by e.idEntrenador";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
@@ -1541,13 +1377,11 @@ public class Conexion {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
         String sql = "select e.idEntrenador, concat_ws(' ', p.primNom, nullif(p.segNom, ''), p.primApe, nullif(p.segApe, '')) as nombre, p.fechaNac, p.sexo, p.nacionalidad, pa.nombre as pais, e.nvlCertificacion, case when e.esEntrenadorJefe is null then 'Sin jefe' else concat(e.esEntrenadorJefe, ' - ', concat_ws(' ', pj.primNom, nullif(pj.segNom, ''), pj.primApe, nullif(pj.segApe, ''))) end as jefe from entrenador e inner join persona p on e.idPersona = p.idPersona inner join pais pa on p.idPais = pa.idPais left join entrenador ej on e.esEntrenadorJefe = ej.idEntrenador left join persona pj on ej.idPersona = pj.idPersona where e.idEntrenador = ?";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setInt(1, idEntrenador);
             ResultSet rs = ps.executeQuery();
-
             if (rs.next()) {
                 modelo.addRow(new Object[]{rs.getInt("idEntrenador"), rs.getString("nombre"),
                     rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"),
@@ -1567,20 +1401,17 @@ public class Conexion {
     //metodo para eliminar un entrenador
     public void eliminarEntrenador(int idEntrenador) {
         String sql = "delete from entrenador where idEntrenador = ?";
-
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setInt(1, idEntrenador);
             int filas = ps.executeUpdate();
-
             if (filas > 0) {
                 JOptionPane.showMessageDialog(null, "Entrenador eliminado exitosamente.");
             } else {
                 JOptionPane.showMessageDialog(null, "No se encontró el entrenador.");
             }
             ps.close();
-
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(null, "Error al eliminar el entrenador: " + ex.getMessage());
         } finally {
@@ -1646,12 +1477,7 @@ public class Conexion {
     public void mostrarAcreditaciones(JTable tabla) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT a.idAcreditacion, p.idPersona, "
-                + "CONCAT_WS(' ', p.primNom, p.segNom, p.primApe, p.segApe) AS nombreCompleto, "
-                + "a.nivelAcceso, a.fechaEmision, a.fechaVencimiento "
-                + "FROM acreditacion a "
-                + "INNER JOIN persona p ON a.idPersona = p.idPersona "
-                + "ORDER BY a.idAcreditacion";
+        String sql = "SELECT a.idAcreditacion, p.idPersona, CONCAT_WS(' ', p.primNom, p.segNom, p.primApe, p.segApe) AS nombreCompleto, a.nivelAcceso, a.fechaEmision, a.fechaVencimiento FROM acreditacion a INNER JOIN persona p ON a.idPersona = p.idPersona ORDER BY a.idAcreditacion";
         try {
             conectar();
             Statement st = conexion.createStatement();
@@ -1679,12 +1505,7 @@ public class Conexion {
     public void mostrarAcreditacionPorId(JTable tabla, int idAcreditacion) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT a.idAcreditacion, p.idPersona, "
-                + "CONCAT_WS(' ', p.primNom, p.segNom, p.primApe, p.segApe) AS nombreCompleto, "
-                + "a.nivelAcceso, a.fechaEmision, a.fechaVencimiento "
-                + "FROM acreditacion a "
-                + "INNER JOIN persona p ON a.idPersona = p.idPersona "
-                + "WHERE a.idAcreditacion = ?";
+        String sql = "SELECT a.idAcreditacion, p.idPersona, CONCAT_WS(' ', p.primNom, p.segNom, p.primApe, p.segApe) AS nombreCompleto, a.nivelAcceso, a.fechaEmision, a.fechaVencimiento FROM acreditacion a INNER JOIN persona p ON a.idPersona = p.idPersona WHERE a.idAcreditacion = ?";
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
@@ -1734,9 +1555,7 @@ public class Conexion {
 
     //carga solo las personas que aun no tienen acreditación
     public void cargarPersonasSinAcreditacion(JComboBox<String> combo) {
-        String sql = "SELECT idPersona, primNom, primApe FROM persona "
-                + "WHERE idPersona NOT IN (SELECT idPersona FROM acreditacion) "
-                + "ORDER BY idPersona";
+        String sql = "SELECT idPersona, primNom, primApe FROM persona WHERE idPersona NOT IN (SELECT idPersona FROM acreditacion) ORDER BY idPersona";
         try {
             conectar();
             Statement st = conexion.createStatement();
@@ -1758,9 +1577,7 @@ public class Conexion {
 
     //obtiene los datos de una acreditacion especifica para rellenar los campos al actualizar/eliminar
     public String[] obtenerAcreditacion(int idAcreditacion) {
-        String sql = "SELECT a.idPersona, p.primNom, p.primApe, a.nivelAcceso, a.fechaEmision, a.fechaVencimiento "
-                + "FROM acreditacion a INNER JOIN persona p ON a.idPersona = p.idPersona "
-                + "WHERE a.idAcreditacion = ?";
+        String sql = "SELECT a.idPersona, p.primNom, p.primApe, a.nivelAcceso, a.fechaEmision, a.fechaVencimiento FROM acreditacion a INNER JOIN persona p ON a.idPersona = p.idPersona WHERE a.idAcreditacion = ?";
         String[] datos = null;
         try {
             conectar();
@@ -1793,11 +1610,9 @@ public class Conexion {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-
             while (combo.getItemCount() > 1) {
                 combo.removeItemAt(1);
             }
-
             while (rs.next()) {
                 combo.addItem(rs.getInt("idDeporte") + " - " + rs.getString("nombre"));
             }
@@ -1816,11 +1631,9 @@ public class Conexion {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-
             while (combo.getItemCount() > 1) {
                 combo.removeItemAt(1);
             }
-
             while (rs.next()) {
                 combo.addItem(rs.getInt("numPrueba") + "");
             }
@@ -1855,9 +1668,7 @@ public class Conexion {
     public void mostrarPruebas(JTable tabla) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT pr.numPrueba, pr.idDeporte, d.nombre AS deporte, pr.nombre, pr.categoria, pr.unidad "
-                + "FROM prueba pr INNER JOIN deporte d ON pr.idDeporte = d.idDeporte "
-                + "ORDER BY pr.numPrueba";
+        String sql = "SELECT pr.numPrueba, pr.idDeporte, d.nombre AS deporte, pr.nombre, pr.categoria, pr.unidad FROM prueba pr INNER JOIN deporte d ON pr.idDeporte = d.idDeporte ORDER BY pr.numPrueba";
         try {
             conectar();
             Statement st = conexion.createStatement();
@@ -1885,9 +1696,7 @@ public class Conexion {
     public void mostrarPruebaPorId(JTable tabla, int numPrueba) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT pr.numPrueba, pr.idDeporte, d.nombre AS deporte, pr.nombre, pr.categoria, pr.unidad "
-                + "FROM prueba pr INNER JOIN deporte d ON pr.idDeporte = d.idDeporte "
-                + "WHERE pr.numPrueba = ?";
+        String sql = "SELECT pr.numPrueba, pr.idDeporte, d.nombre AS deporte, pr.nombre, pr.categoria, pr.unidad FROM prueba pr INNER JOIN deporte d ON pr.idDeporte = d.idDeporte WHERE pr.numPrueba = ?";
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
@@ -1959,8 +1768,7 @@ public class Conexion {
     public void insertarInstalacion(int idSede, String nombre, String tipo, int capacidad,
             String cd, String calle, String cp, String col, String num,
             String serv1, String serv2) {
-        String sql = "INSERT INTO instalacion (idSede, nombre, tipo, capacidad, cd, calle, cp, col, num) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO instalacion (idSede, nombre, tipo, capacidad, cd, calle, cp, col, num) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
@@ -1975,7 +1783,6 @@ public class Conexion {
             ps.setString(9, num);
             ps.executeUpdate();
             ps.close();
-
             // Obtener el numInstalacion recién generado
             int numInstGenerado = -1;
             Statement st = conexion.createStatement();
@@ -1985,8 +1792,7 @@ public class Conexion {
             }
             rs.close();
             st.close();
-
-            // Insertar servicios en instalacion_servicio (evitando vacíos y duplicados)
+            // Insertar servicios en instalacion_servicio
             if (numInstGenerado != -1) {
                 String sqlServ = "INSERT INTO instalacion_servicio (idSede, numInstalacion, servicio) VALUES (?, ?, ?)";
                 if (!serv1.equals("")) {
@@ -2006,7 +1812,6 @@ public class Conexion {
                     psS2.close();
                 }
             }
-
             JOptionPane.showMessageDialog(null, "Instalación registrada correctamente.");
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(null, "Error al registrar instalación: " + ex.getMessage());
@@ -2018,14 +1823,7 @@ public class Conexion {
     public void mostrarInstalaciones(JTable tabla) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT i.numInstalacion, s.nombSede, i.nombre, i.tipo, i.capacidad, "
-                + "CONCAT(i.calle, ' #', i.num, ', Col. ', i.col, ', C.P. ', i.cp, ', ', i.cd) AS direccionCompleta, "
-                + "IFNULL(GROUP_CONCAT(sv.servicio SEPARATOR ', '), '') AS servicios "
-                + "FROM instalacion i "
-                + "INNER JOIN sede s ON i.idSede = s.idSede "
-                + "LEFT JOIN instalacion_servicio sv ON i.idSede = sv.idSede AND i.numInstalacion = sv.numInstalacion "
-                + "GROUP BY i.numInstalacion, s.nombSede, i.nombre, i.tipo, i.capacidad, i.calle, i.num, i.col, i.cp, i.cd "
-                + "ORDER BY i.numInstalacion";
+        String sql = "SELECT i.numInstalacion, s.nombSede, i.nombre, i.tipo, i.capacidad, CONCAT(i.calle, ' #', i.num, ', Col. ', i.col, ', C.P. ', i.cp, ', ', i.cd) AS direccionCompleta, IFNULL(GROUP_CONCAT(sv.servicio SEPARATOR ', '), '') AS servicios FROM instalacion i INNER JOIN sede s ON i.idSede = s.idSede LEFT JOIN instalacion_servicio sv ON i.idSede = sv.idSede AND i.numInstalacion = sv.numInstalacion GROUP BY i.numInstalacion, s.nombSede, i.nombre, i.tipo, i.capacidad, i.calle, i.num, i.col, i.cp, i.cd ORDER BY i.numInstalacion";
         try {
             conectar();
             Statement st = conexion.createStatement();
@@ -2054,14 +1852,7 @@ public class Conexion {
     public void mostrarInstalacionPorId(JTable tabla, int numInstalacion) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT i.numInstalacion, s.nombSede, i.nombre, i.tipo, i.capacidad, "
-                + "CONCAT(i.calle, ' #', i.num, ', Col. ', i.col, ', C.P. ', i.cp, ', ', i.cd) AS direccionCompleta, "
-                + "IFNULL(GROUP_CONCAT(sv.servicio SEPARATOR ', '), '') AS servicios "
-                + "FROM instalacion i "
-                + "INNER JOIN sede s ON i.idSede = s.idSede "
-                + "LEFT JOIN instalacion_servicio sv ON i.idSede = sv.idSede AND i.numInstalacion = sv.numInstalacion "
-                + "WHERE i.numInstalacion = ? "
-                + "GROUP BY i.numInstalacion, s.nombSede, i.nombre, i.tipo, i.capacidad, i.calle, i.num, i.col, i.cp, i.cd";
+        String sql = "SELECT i.numInstalacion, s.nombSede, i.nombre, i.tipo, i.capacidad, CONCAT(i.calle, ' #', i.num, ', Col. ', i.col, ', C.P. ', i.cp, ', ', i.cd) AS direccionCompleta, IFNULL(GROUP_CONCAT(sv.servicio SEPARATOR ', '), '') AS servicios FROM instalacion i INNER JOIN sede s ON i.idSede = s.idSede LEFT JOIN instalacion_servicio sv ON i.idSede = sv.idSede AND i.numInstalacion = sv.numInstalacion WHERE i.numInstalacion = ? GROUP BY i.numInstalacion, s.nombSede, i.nombre, i.tipo, i.capacidad, i.calle, i.num, i.col, i.cp, i.cd";
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
@@ -2119,10 +1910,8 @@ public class Conexion {
             conectar();
             Statement st = conexion.createStatement();
             ResultSet rs = st.executeQuery(sql);
-            // ???
             while (rs.next()) {
-                combo.addItem(rs.getInt("idDeporte") + " - " + rs.getInt("numPrueba") + " - "
-                        + rs.getString("nombre") + " (" + rs.getString("categoria") + ")");
+                combo.addItem(rs.getInt("idDeporte") + " - " + rs.getInt("numPrueba") + " - "+rs.getString("nombre") + " (" + rs.getString("categoria") + ")");
             }
             rs.close();
             st.close();
@@ -2142,7 +1931,6 @@ public class Conexion {
             conectar();
             Statement st = conexion.createStatement();
             ResultSet rs = st.executeQuery(sql);
-            // ???
             while (rs.next()) {
                 combo.addItem(rs.getInt("idSede") + " - " + rs.getInt("numInstalacion") + " - " + rs.getString("nombre"));
             }
@@ -2159,14 +1947,11 @@ public class Conexion {
         while (combo.getItemCount() > 1) {
             combo.removeItemAt(1);
         }
-        String sql = "SELECT j.idJuez, p.primNom, p.primApe "
-                + "FROM juez j INNER JOIN persona p ON j.idPersona = p.idPersona "
-                + "ORDER BY j.idJuez";
+        String sql = "SELECT j.idJuez, p.primNom, p.primApe FROM juez j INNER JOIN persona p ON j.idPersona = p.idPersona ORDER BY j.idJuez";
         try {
             conectar();
             Statement st = conexion.createStatement();
             ResultSet rs = st.executeQuery(sql);
-            //???
             while (rs.next()) {
                 combo.addItem(rs.getInt("idJuez") + " - " + rs.getString("primNom") + " " + rs.getString("primApe"));
             }
@@ -2181,8 +1966,7 @@ public class Conexion {
 
     public void insertarCompetencia(int idDeporte, int numPrueba, int idSede, int numInstalacion,
             int idJuez, String fase, String fecha) {
-        String sql = "INSERT INTO competencia (idDeporte, numPrueba, idSede, numInstalacion, idJuez, fase, fecha) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO competencia (idDeporte, numPrueba, idSede, numInstalacion, idJuez, fase, fecha) VALUES (?, ?, ?, ?, ?, ?, ?)";
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
@@ -2205,8 +1989,7 @@ public class Conexion {
 
     public void actualizarCompetencia(int idCompetencia, int idDeporte, int numPrueba, int idSede,
             int numInstalacion, int idJuez, String fase, String fecha) {
-        String sql = "UPDATE competencia SET idDeporte=?, numPrueba=?, idSede=?, numInstalacion=?, "
-                + "idJuez=?, fase=?, fecha=? WHERE idCompetencia=?";
+        String sql = "UPDATE competencia SET idDeporte=?, numPrueba=?, idSede=?, numInstalacion=?, idJuez=?, fase=?, fecha=? WHERE idCompetencia=?";
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
@@ -2247,19 +2030,7 @@ public class Conexion {
     public void mostrarCompetencias(JTable tabla) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT c.idCompetencia, d.nombre AS deporte, "
-                + "CONCAT(pr.nombre, ' (', pr.categoria, ')') AS prueba, "
-                + "s.nombSede, i.nombre AS instalacion, "
-                + "CONCAT(p.primNom, ' ', p.primApe) AS juez, "
-                + "c.fase, c.fecha "
-                + "FROM competencia c "
-                + "INNER JOIN prueba pr ON c.idDeporte = pr.idDeporte AND c.numPrueba = pr.numPrueba "
-                + "INNER JOIN deporte d ON pr.idDeporte = d.idDeporte "
-                + "INNER JOIN instalacion i ON c.idSede = i.idSede AND c.numInstalacion = i.numInstalacion "
-                + "INNER JOIN sede s ON i.idSede = s.idSede "
-                + "INNER JOIN juez j ON c.idJuez = j.idJuez "
-                + "INNER JOIN persona p ON j.idPersona = p.idPersona "
-                + "ORDER BY c.idCompetencia";
+        String sql = "SELECT c.idCompetencia, d.nombre AS deporte, CONCAT(pr.nombre, ' (', pr.categoria, ')') AS prueba, s.nombSede, i.nombre AS instalacion, CONCAT(p.primNom, ' ', p.primApe) AS juez, c.fase, c.fecha FROM competencia c INNER JOIN prueba pr ON c.idDeporte = pr.idDeporte AND c.numPrueba = pr.numPrueba INNER JOIN deporte d ON pr.idDeporte = d.idDeporte INNER JOIN instalacion i ON c.idSede = i.idSede AND c.numInstalacion = i.numInstalacion INNER JOIN sede s ON i.idSede = s.idSede INNER JOIN juez j ON c.idJuez = j.idJuez INNER JOIN persona p ON j.idPersona = p.idPersona ORDER BY c.idCompetencia";
         try {
             conectar();
             Statement st = conexion.createStatement();
@@ -2289,19 +2060,7 @@ public class Conexion {
     public void mostrarCompetenciaPorId(JTable tabla, int idCompetencia) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT c.idCompetencia, d.nombre AS deporte, "
-                + "CONCAT(pr.nombre, ' (', pr.categoria, ')') AS prueba, "
-                + "s.nombSede, i.nombre AS instalacion, "
-                + "CONCAT(p.primNom, ' ', p.primApe) AS juez, "
-                + "c.fase, c.fecha "
-                + "FROM competencia c "
-                + "INNER JOIN prueba pr ON c.idDeporte = pr.idDeporte AND c.numPrueba = pr.numPrueba "
-                + "INNER JOIN deporte d ON pr.idDeporte = d.idDeporte "
-                + "INNER JOIN instalacion i ON c.idSede = i.idSede AND c.numInstalacion = i.numInstalacion "
-                + "INNER JOIN sede s ON i.idSede = s.idSede "
-                + "INNER JOIN juez j ON c.idJuez = j.idJuez "
-                + "INNER JOIN persona p ON j.idPersona = p.idPersona "
-                + "WHERE c.idCompetencia = ?";
+        String sql = "SELECT c.idCompetencia, d.nombre AS deporte, CONCAT(pr.nombre, ' (', pr.categoria, ')') AS prueba, s.nombSede, i.nombre AS instalacion, CONCAT(p.primNom, ' ', p.primApe) AS juez, c.fase, c.fecha FROM competencia c INNER JOIN prueba pr ON c.idDeporte = pr.idDeporte AND c.numPrueba = pr.numPrueba INNER JOIN deporte d ON pr.idDeporte = d.idDeporte INNER JOIN instalacion i ON c.idSede = i.idSede AND c.numInstalacion = i.numInstalacion INNER JOIN sede s ON i.idSede = s.idSede INNER JOIN juez j ON c.idJuez = j.idJuez INNER JOIN persona p ON j.idPersona = p.idPersona WHERE c.idCompetencia = ?";
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
@@ -2330,15 +2089,7 @@ public class Conexion {
     }
 
     public String[] obtenerCompetencia(int idCompetencia) {
-        String sql = "SELECT c.idDeporte, c.numPrueba, pr.nombre AS nomPrueba, pr.categoria, "
-                + "c.idSede, c.numInstalacion, i.nombre AS nomInst, "
-                + "c.idJuez, p.primNom, p.primApe, c.fase, c.fecha "
-                + "FROM competencia c "
-                + "INNER JOIN prueba pr ON c.idDeporte = pr.idDeporte AND c.numPrueba = pr.numPrueba "
-                + "INNER JOIN instalacion i ON c.idSede = i.idSede AND c.numInstalacion = i.numInstalacion "
-                + "INNER JOIN juez j ON c.idJuez = j.idJuez "
-                + "INNER JOIN persona p ON j.idPersona = p.idPersona "
-                + "WHERE c.idCompetencia = ?";
+        String sql = "SELECT c.idDeporte, c.numPrueba, pr.nombre AS nomPrueba, pr.categoria, c.idSede, c.numInstalacion, i.nombre AS nomInst, c.idJuez, p.primNom, p.primApe, c.fase, c.fecha FROM competencia c INNER JOIN prueba pr ON c.idDeporte = pr.idDeporte AND c.numPrueba = pr.numPrueba INNER JOIN instalacion i ON c.idSede = i.idSede AND c.numInstalacion = i.numInstalacion INNER JOIN juez j ON c.idJuez = j.idJuez INNER JOIN persona p ON j.idPersona = p.idPersona WHERE c.idCompetencia = ?";
         String[] datos = null;
         try {
             conectar();
@@ -2346,8 +2097,7 @@ public class Conexion {
             ps.setInt(1, idCompetencia);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
-                String pruebaTexto = rs.getInt("idDeporte") + " - " + rs.getInt("numPrueba") + " - "
-                        + rs.getString("nomPrueba") + " (" + rs.getString("categoria") + ")";
+                String pruebaTexto = rs.getInt("idDeporte") + " - " + rs.getInt("numPrueba") + " - "+ rs.getString("nomPrueba") + " (" + rs.getString("categoria") + ")";
                 String instTexto = rs.getInt("idSede") + " - " + rs.getInt("numInstalacion") + " - " + rs.getString("nomInst");
                 String juezTexto = rs.getInt("idJuez") + " - " + rs.getString("primNom") + " " + rs.getString("primApe");
                 datos = new String[]{
@@ -2373,17 +2123,13 @@ public class Conexion {
         while (combo.getItemCount() > 1) {
             combo.removeItemAt(1);
         }
-        String sql = "SELECT c.idCompetencia, pr.nombre, pr.categoria, c.fase "
-                + "FROM competencia c "
-                + "INNER JOIN prueba pr ON c.idDeporte = pr.idDeporte AND c.numPrueba = pr.numPrueba "
-                + "ORDER BY c.idCompetencia";
+        String sql = "SELECT c.idCompetencia, pr.nombre, pr.categoria, c.fase FROM competencia c INNER JOIN prueba pr ON c.idDeporte = pr.idDeporte AND c.numPrueba = pr.numPrueba ORDER BY c.idCompetencia";
         try {
             conectar();
             Statement st = conexion.createStatement();
             ResultSet rs = st.executeQuery(sql);
             while (rs.next()) {
-                combo.addItem(rs.getInt("idCompetencia") + " - " + rs.getString("nombre")
-                        + " (" + rs.getString("categoria") + " - " + rs.getString("fase") + ")");
+                combo.addItem(rs.getInt("idCompetencia") + " - " + rs.getString("nombre")+ " (" + rs.getString("categoria") + " - " + rs.getString("fase") + ")");
             }
             rs.close();
             st.close();
@@ -2398,9 +2144,7 @@ public class Conexion {
         while (combo.getItemCount() > 1) {
             combo.removeItemAt(1);
         }
-        String sql = "SELECT a.idAtleta, p.primNom, p.primApe "
-                + "FROM atleta a INNER JOIN persona p ON a.idPersona = p.idPersona "
-                + "ORDER BY a.idAtleta";
+        String sql = "SELECT a.idAtleta, p.primNom, p.primApe FROM atleta a INNER JOIN persona p ON a.idPersona = p.idPersona ORDER BY a.idAtleta";
         try {
             conectar();
             Statement st = conexion.createStatement();
@@ -2418,32 +2162,27 @@ public class Conexion {
     }
 
     public void insertarAtletaCompetencia(int idAtleta, int idCompetencia, String marca, String lugar, String medalla) {
-        String sql = "INSERT INTO atleta_competencia (idAtleta, idCompetencia, marca, lugar, medalla) "
-                + "VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO atleta_competencia (idAtleta, idCompetencia, marca, lugar, medalla) VALUES (?, ?, ?, ?, ?)";
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setInt(1, idAtleta);
             ps.setInt(2, idCompetencia);
-
             if (marca.equals("")) {
                 ps.setNull(3, java.sql.Types.DECIMAL);
             } else {
                 ps.setDouble(3, Double.parseDouble(marca));
             }
-
             if (lugar.equals("")) {
                 ps.setNull(4, java.sql.Types.INTEGER);
             } else {
                 ps.setInt(4, Integer.parseInt(lugar));
             }
-
             if (medalla.equals("") || medalla.equals("Seleccione aquí")) {
                 ps.setNull(5, java.sql.Types.VARCHAR);
             } else {
                 ps.setString(5, medalla);
             }
-
             ps.executeUpdate();
             ps.close();
             JOptionPane.showMessageDialog(null, "Participación registrada correctamente.");
@@ -2457,15 +2196,7 @@ public class Conexion {
     public void mostrarAtletaCompetencias(JTable tabla) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT ac.idCompetencia, CONCAT(pr.nombre, ' (', c.fase, ')') AS prueba, "
-                + "ac.idAtleta, CONCAT(p.primNom, ' ', p.primApe) AS atleta, "
-                + "ac.marca, ac.lugar, ac.medalla "
-                + "FROM atleta_competencia ac "
-                + "INNER JOIN competencia c ON ac.idCompetencia = c.idCompetencia "
-                + "INNER JOIN prueba pr ON c.idDeporte = pr.idDeporte AND c.numPrueba = pr.numPrueba "
-                + "INNER JOIN atleta a ON ac.idAtleta = a.idAtleta "
-                + "INNER JOIN persona p ON a.idPersona = p.idPersona "
-                + "ORDER BY ac.idCompetencia, ac.lugar";
+        String sql = "SELECT ac.idCompetencia, CONCAT(pr.nombre, ' (', c.fase, ')') AS prueba, ac.idAtleta, CONCAT(p.primNom, ' ', p.primApe) AS atleta, ac.marca, ac.lugar, ac.medalla FROM atleta_competencia ac INNER JOIN competencia c ON ac.idCompetencia = c.idCompetencia INNER JOIN prueba pr ON c.idDeporte = pr.idDeporte AND c.numPrueba = pr.numPrueba INNER JOIN atleta a ON ac.idAtleta = a.idAtleta INNER JOIN persona p ON a.idPersona = p.idPersona ORDER BY ac.idCompetencia, ac.lugar";
         try {
             conectar();
             Statement st = conexion.createStatement();
@@ -2494,16 +2225,7 @@ public class Conexion {
     public void mostrarParticipantesPorCompetencia(JTable tabla, int idCompetencia) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
         modelo.setRowCount(0);
-        String sql = "SELECT ac.idCompetencia, CONCAT(pr.nombre, ' (', c.fase, ')') AS prueba, "
-                + "ac.idAtleta, CONCAT(p.primNom, ' ', p.primApe) AS atleta, "
-                + "ac.marca, ac.lugar, ac.medalla "
-                + "FROM atleta_competencia ac "
-                + "INNER JOIN competencia c ON ac.idCompetencia = c.idCompetencia "
-                + "INNER JOIN prueba pr ON c.idDeporte = pr.idDeporte AND c.numPrueba = pr.numPrueba "
-                + "INNER JOIN atleta a ON ac.idAtleta = a.idAtleta "
-                + "INNER JOIN persona p ON a.idPersona = p.idPersona "
-                + "WHERE ac.idCompetencia = ? "
-                + "ORDER BY ac.lugar";
+        String sql = "SELECT ac.idCompetencia, CONCAT(pr.nombre, ' (', c.fase, ')') AS prueba, ac.idAtleta, CONCAT(p.primNom, ' ', p.primApe) AS atleta, ac.marca, ac.lugar, ac.medalla FROM atleta_competencia ac INNER JOIN competencia c ON ac.idCompetencia = c.idCompetencia INNER JOIN prueba pr ON c.idDeporte = pr.idDeporte AND c.numPrueba = pr.numPrueba INNER JOIN atleta a ON ac.idAtleta = a.idAtleta INNER JOIN persona p ON a.idPersona = p.idPersona WHERE ac.idCompetencia = ? ORDER BY ac.lugar";
         try {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
