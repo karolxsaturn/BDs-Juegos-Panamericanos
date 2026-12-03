@@ -37,6 +37,7 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
 
     public FormAtletaCompetencia() {
         initComponents();
+        this.modelo = (DefaultTableModel) this.jTabAtletaCompetencia.getModel();
         this.setLocationRelativeTo(null);
         this.setResizable(false);
 
@@ -49,7 +50,8 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
 
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
-        this.jButAleatorios.setVisible(false);
+        this.jButAleatorios.setVisible(true);
+        this.jButLimpiar.setVisible(true);
 
         this.cnx.cargarCompetenciasCombo(this.jCBIdCompetencia);
         this.cnx.cargarAtletasCombo(this.jCBIdAtleta);

@@ -46,6 +46,7 @@ public class FormAcreditacion extends javax.swing.JFrame {
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
         this.jButAleatorios.setVisible(true);
+        this.jButLimpiar.setVisible(true);
 
         this.cnx.cargarIdsAcreditaciones(this.jCBIdAcreditacion);
         this.cnx.cargarPersonasSinAcreditacion(this.jCBIdPersona);

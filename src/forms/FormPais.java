@@ -54,6 +54,9 @@ public class FormPais extends javax.swing.JFrame {
         this.jCBIdPais.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
+        this.jButAleatorios.setVisible(true);
+        this.jButLimpiar.setVisible(true);
+        
     }
 
     /**

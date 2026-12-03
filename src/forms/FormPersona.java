@@ -45,8 +45,11 @@ public class FormPersona extends javax.swing.JFrame {
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
         this.jTFNacionalidad.setEditable(false);
+        this.jButAleatorios.setVisible(true);
+        this.jButLimpiar.setVisible(true);
+        
 
-        //cargar combo de paises con nombre y sexos al iniciar
+        //carga combo de paises con nombre y sexos al iniciar
         cnx.cargarPaisesConNombre(this.jCBIdPais);
     }
 

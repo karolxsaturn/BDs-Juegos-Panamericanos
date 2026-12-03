@@ -31,23 +31,26 @@ public class FormCompetencia extends javax.swing.JFrame {
 
     //objeto de la clase aleatorios
     private Aleatorios rnd;
-    
+
     //modelo de la tabla
     private DefaultTableModel modelo;
 
     public FormCompetencia() {
         initComponents();
+        this.modelo = (DefaultTableModel) this.jTabCompetencia.getModel();
         this.setLocationRelativeTo(null);
         this.setResizable(false);
-        
+
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
+        
 
         this.jLabIdCompetencia.setVisible(false);
         this.jCBIdCompetencia.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
-        this.jButAleatorios.setVisible(false);
+        this.jButAleatorios.setVisible(true);
+        this.jButLimpiar.setVisible(true);
 
         this.cnx.cargarIdsCompetencias(this.jCBIdCompetencia);
         this.cnx.cargarPruebasCombo(this.jCBPrueba);

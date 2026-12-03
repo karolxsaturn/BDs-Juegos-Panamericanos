@@ -37,6 +37,7 @@ public class FormPrueba extends javax.swing.JFrame {
 
     public FormPrueba() {
         initComponents();
+        this.modelo = (DefaultTableModel) this.jTabPrueba.getModel();
         this.setLocationRelativeTo(null);
         this.setResizable(false);
 
@@ -51,7 +52,8 @@ public class FormPrueba extends javax.swing.JFrame {
         this.jCBNumPrueba.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
-        this.jButAleatorios.setVisible(false);
+        this.jButAleatorios.setVisible(true);
+        this.jButLimpiar.setVisible(true);
 
         this.cnx.cargarDeportesCombo(this.jCBIdDeporte);
         this.cnx.cargarNumsPrueba(this.jCBNumPrueba);

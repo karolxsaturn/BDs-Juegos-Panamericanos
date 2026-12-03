@@ -37,6 +37,7 @@ public class FormInstalacion extends javax.swing.JFrame {
     
     public FormInstalacion() {
         initComponents();
+        this.modelo = (DefaultTableModel) this.jTabInstalacion.getModel();
         this.setLocationRelativeTo(null);
         this.setResizable(false);
         this.cnx = new Conexion();

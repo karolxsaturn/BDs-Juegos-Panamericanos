@@ -48,6 +48,8 @@ public class FormEntrenador extends javax.swing.JFrame {
         this.jTFPersona.setVisible(false);
         this.jButOpciones.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
+        this.jButAleatorios.setVisible(true);
+        this.jButLimpiar.setVisible(true);
         cnx.cargarPersonasSinRol(this.jCBIdPersona);
 
     }

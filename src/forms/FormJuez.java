@@ -47,6 +47,8 @@ public class FormJuez extends javax.swing.JFrame {
         this.jButMostrarPorId.setVisible(false);
         this.jLabPersona.setVisible(false);
         this.jTFPersona.setVisible(false);
+        this.jButAleatorios.setVisible(true);
+        this.jButLimpiar.setVisible(true);
         cnx.cargarPersonasSinRol(jCBIdPersona);
 
     }
@@ -492,7 +494,7 @@ public class FormJuez extends javax.swing.JFrame {
                         return;
                     }
                     cnx.actualizarJuez(idAct, aniosAct, this.jTFCertificacion.getText(), idDepAct);
-                    
+
                     break;
 
                 case "mostrar":
@@ -722,16 +724,17 @@ public class FormJuez extends javax.swing.JFrame {
 
     //si un campo de texto esta vacío o tiene solo espacio
     private boolean vacio(String s) {
-    if (s == null) {
+        if (s == null) {
+            return true;
+        }
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) != ' ') {
+                return false;
+            }
+        }
         return true;
     }
-    for (int i = 0; i < s.length(); i++) {
-        if (s.charAt(i) != ' ') {
-            return false;
-        }
-    }
-    return true;
-}
+
     /**
      * @param args the command line arguments
      */

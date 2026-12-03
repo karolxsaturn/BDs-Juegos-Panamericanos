@@ -31,7 +31,7 @@ public class FormSede extends javax.swing.JFrame {
 
     //objeto de la clase aleatorios
     private Aleatorios rnd;
-    
+
     //modelo de la tabla
     private DefaultTableModel modelo;
 
@@ -44,6 +44,8 @@ public class FormSede extends javax.swing.JFrame {
         this.jCBIdSede.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
+        this.jButAleatorios.setVisible(true);
+        this.jButLimpiar.setVisible(true);
     }
 
     /**

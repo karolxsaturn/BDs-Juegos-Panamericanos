@@ -31,7 +31,7 @@ public class FormAtleta extends javax.swing.JFrame {
 
     //objeto de la clase aleatorios
     private Aleatorios rnd;
-    
+
     //modelo de la tabla
     private DefaultTableModel modelo;
 
@@ -40,12 +40,15 @@ public class FormAtleta extends javax.swing.JFrame {
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
         this.modelo = (DefaultTableModel) this.jTableAtletas.getModel();
+        
         this.jLabelAlt.setVisible(false);
         this.jCBIdAtleta.setVisible(false);
         this.jLabel8.setVisible(false);
         this.jTFPersona.setVisible(false);
         this.jButOpciones.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
+        this.jButAleatorios.setVisible(true);
+        this.jButLimpiar.setVisible(true);
         cnx.cargarPersonasSinRol(jCBIdPersona);
 
     }
@@ -501,7 +504,7 @@ public class FormAtleta extends javax.swing.JFrame {
         this.jTFEstatura.setEditable(false);
         this.jTFPeso.setEditable(false);
         this.jLabel11.setVisible(false);
-        this.jLabelAlt.setVisible(true); 
+        this.jLabelAlt.setVisible(true);
         cnx.cargarIdsAtletas(this.jCBIdAtleta);
         this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItMostrarActionPerformed
@@ -518,7 +521,7 @@ public class FormAtleta extends javax.swing.JFrame {
         this.jLabel8.setVisible(true);
         this.jCBIdAtleta.setEnabled(true);
         this.jCBIdPersona.setVisible(true);
-        this.jTFPersona.setVisible(true);        
+        this.jTFPersona.setVisible(true);
         this.jTFPersona.setEditable(false);
         this.jCBIdPersona.setEnabled(false);
         this.jTFEstatura.setEditable(false);
@@ -579,7 +582,7 @@ public class FormAtleta extends javax.swing.JFrame {
     }//GEN-LAST:event_jButMostrarPorIdActionPerformed
 
     private void jCBIdAtletaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBIdAtletaActionPerformed
-        if (!opc.equals("actualizar")&&!opc.equals("eliminar")) {
+        if (!opc.equals("actualizar") && !opc.equals("eliminar")) {
             return;
         }
 
@@ -631,7 +634,6 @@ public class FormAtleta extends javax.swing.JFrame {
         }
         return extraerId(jCBIdPersona.getSelectedItem() + "");
     }
-
 
     /**
      * @param args the command line arguments
