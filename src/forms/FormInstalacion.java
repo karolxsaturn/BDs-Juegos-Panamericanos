@@ -7,6 +7,7 @@ package forms;
 import classes.Aleatorios;
 import classes.Conexion;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -30,6 +31,9 @@ public class FormInstalacion extends javax.swing.JFrame {
 
     //objeto de la clase aleatorios
     private Aleatorios rnd;
+
+    //modelo de la tabla
+    private DefaultTableModel modelo;
 
     public FormInstalacion() {
         initComponents();
@@ -514,6 +518,8 @@ public class FormInstalacion extends javax.swing.JFrame {
         this.cnx.cargarSedesCombo(this.jCBIdSede);
         this.limpiarCampos();
         this.habilitarCampos(true);
+        this.jButLimpiar.doClick();
+
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
     private void jMenItRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItRegresarActionPerformed
@@ -611,6 +617,8 @@ public class FormInstalacion extends javax.swing.JFrame {
         this.jCBNumInstalacion.setVisible(true);
         cnx.cargarIdsPersonas(this.jCBNumInstalacion);
         habilitarCampos(false);
+        this.jButLimpiar.doClick();
+
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
@@ -619,7 +627,6 @@ public class FormInstalacion extends javax.swing.JFrame {
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
         //limpia los componentes donde el usuario ingresa los datos
-
         this.jTFNombreInstalacion.setText("");
         this.jTFCapacidad.setText("");
         this.jTFCiudad.setText("");
@@ -634,6 +641,7 @@ public class FormInstalacion extends javax.swing.JFrame {
         this.jTFNumero.setText("");
         this.jTFServicio1.setText("");
         this.jTFServicio2.setText("");
+        modelo.setRowCount(0);
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
@@ -643,7 +651,6 @@ public class FormInstalacion extends javax.swing.JFrame {
         }
         rnd.seleccionarAleatorio(this.jCBIdSede, 1);
 
-        
         String[] datos = rnd.instalacionAleatoria();
         this.jTFNombreInstalacion.setText(datos[0]);
         this.jCBTipoInstalacion.setSelectedItem(datos[1]);
