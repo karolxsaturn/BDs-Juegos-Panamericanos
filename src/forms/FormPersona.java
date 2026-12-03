@@ -698,7 +698,7 @@ public class FormPersona extends javax.swing.JFrame {
         this.jCBIdPersona.setVisible(true);
         cnx.cargarIdsPersonas(this.jCBIdPersona);
         this.habilitarCampos(false);
-        
+
 
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
@@ -739,7 +739,7 @@ public class FormPersona extends javax.swing.JFrame {
 
         int id = idSeleccionado();
         if (id == -1) {
-            this.jButLimpiar.doClick();
+            this.limpiarCampos();
             return;
         }
 
