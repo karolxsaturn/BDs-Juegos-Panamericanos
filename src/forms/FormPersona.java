@@ -31,7 +31,7 @@ public class FormPersona extends javax.swing.JFrame {
 
     //objeto de la clase aleatorios
     private Aleatorios rnd;
-    
+
     //modelo de la tabla
     private DefaultTableModel modelo;
 
@@ -47,10 +47,31 @@ public class FormPersona extends javax.swing.JFrame {
         this.jTFNacionalidad.setEditable(false);
         this.jButAleatorios.setVisible(true);
         this.jButLimpiar.setVisible(true);
-        
 
         //carga combo de paises con nombre y sexos al iniciar
         cnx.cargarPaisesConNombre(this.jCBIdPais);
+    }
+
+    private void limpiarCampos() {
+        if (this.jCBIdPersona.getItemCount() > 0) {
+            this.jCBIdPersona.setSelectedIndex(0);
+        }
+        this.jTFPrimNombPersona.setText("");
+        this.jTFSegNombrePersona.setText("");
+        this.jTFPrimApePersona.setText("");
+        this.jTFSegApePersona.setText("");
+        this.jTFFechaNacPersona.setText("");
+        if (this.jCBIdPais.getItemCount() > 0) {
+            this.jCBIdPais.setSelectedIndex(0);
+        }
+        if (this.jCBSexo.getItemCount() > 0) {
+            this.jCBSexo.setSelectedIndex(0);
+        }
+        this.jTFNacionalidad.setText("");
+        this.jTFTelefono1.setText("");
+        this.jTFTelefono2.setText("");
+        this.jTFIdioma1.setText("");
+        this.jTFIdioma2.setText("");
     }
 
     //metodo auxiliar para habilitar y deshabilitar los campos de captura
@@ -620,12 +641,12 @@ public class FormPersona extends javax.swing.JFrame {
                         cnx.eliminarPersona(idEliminar);
                         cnx.mostrarPersonas(jTablePersona);
                         cnx.cargarIdsPersonas(jCBIdPersona);
-                        this.jButLimpiar.doClick();
+                        this.limpiarCampos();
                     }
                     break;
 
                 default:
-                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
+                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar");
                     return;
             }
         } catch (Exception ex) {
@@ -676,30 +697,15 @@ public class FormPersona extends javax.swing.JFrame {
         this.jLabIdPersona.setVisible(true);
         this.jCBIdPersona.setVisible(true);
         cnx.cargarIdsPersonas(this.jCBIdPersona);
-        habilitarCampos(false);
-        this.jButLimpiar.doClick();
+        this.habilitarCampos(false);
+        
+
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
         //limpia los componentes donde el usuario ingresa los datos
-        this.jTFPrimNombPersona.setText("");
-        this.jTFSegNombrePersona.setText("");
-        this.jTFPrimApePersona.setText("");
-        this.jTFSegApePersona.setText("");
-        this.jTFFechaNacPersona.setText("");
-        if (this.jCBIdPais.getItemCount() > 0) {
-            this.jCBIdPais.setSelectedIndex(0);
-        }
-        if (this.jCBSexo.getItemCount() > 0) {
-            this.jCBSexo.setSelectedIndex(0);
-        }
-        this.jTFNacionalidad.setText("");
-        this.jTFTelefono1.setText("");
-        this.jTFTelefono2.setText("");
-        this.jTFIdioma1.setText("");
-        this.jTFIdioma2.setText("");
-        this.jCBIdPersona.setSelectedIndex(0);
-        modelo.setRowCount(0);
+        this.limpiarCampos();
+        this.modelo.setRowCount(0);
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed

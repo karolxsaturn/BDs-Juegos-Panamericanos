@@ -402,7 +402,6 @@ public class FormDeporte extends javax.swing.JFrame {
                             this.cnx.mostrarDeportes(this.jTabDeporte);
                             this.cnx.llenarComboDeportes(this.jCBIdDeporte);
                             this.limpiarCampos();
-
                         }
                     } else {
                         JOptionPane.showMessageDialog(null, "Seleccione un ID de deporte primero.");

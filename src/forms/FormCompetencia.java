@@ -629,6 +629,7 @@ public class FormCompetencia extends javax.swing.JFrame {
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
+        opc = "eliminar";
         this.jButOpciones.setVisible(true);
         this.jButOpciones.setText("Eliminar");
         this.jButAleatorios.setVisible(false);
