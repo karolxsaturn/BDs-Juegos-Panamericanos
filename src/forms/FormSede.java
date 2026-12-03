@@ -462,8 +462,15 @@ public class FormSede extends javax.swing.JFrame {
                     cnx.cargarIdsSedes(this.jCBIdSede);
                     break;
                 case "mostrar":
+                    if (this.jCBIdSede.getItemCount() <= 1 && this.jCBIdSede.getItemCount() <= 1) {
+                        JOptionPane.showMessageDialog(rootPane, "No hay sedes registradas todavía");
+                        return;
+                    }
                     cnx.mostrarSede(jTableSedes);
                     cnx.cargarIdsSedes(this.jCBIdSede);
+                    if (this.jTableSedes.getRowCount() == 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Aún no hay sedes registradas.");
+                    }
                     break;
                 case "eliminar":
                     int idEli = this.idSeleccionado();

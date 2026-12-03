@@ -539,11 +539,7 @@ public class FormPersona extends javax.swing.JFrame {
         this.jButMostrarPorId.setVisible(false);
         cnx.cargarPaisesConNombre(this.jCBIdPais);
         habilitarCampos(true);
-
-        this.limpiarCampos();
-        if (this.jTablePersona.getRowCount() > 0) {
-            cnx.mostrarPersonas(this.jTablePersona);
-        }
+        this.jButLimpiar.doClick();
 
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
@@ -684,10 +680,7 @@ public class FormPersona extends javax.swing.JFrame {
         cnx.cargarIdsPersonas(this.jCBIdPersona);
         cnx.cargarPaisesConNombre(this.jCBIdPais);
         habilitarCampos(true);
-        this.limpiarCampos();
-        if (this.jTablePersona.getRowCount() > 0) {
-            this.cnx.mostrarPersonas(this.jTablePersona);
-        }
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
@@ -702,10 +695,7 @@ public class FormPersona extends javax.swing.JFrame {
         this.jCBIdPersona.setVisible(true);
         cnx.cargarIdsPersonas(this.jCBIdPersona);
         habilitarCampos(false);
-
-        if (this.jTablePersona.getRowCount() > 0) {
-            cnx.mostrarPersonas(this.jTablePersona);
-        }
+        this.jButLimpiar.doClick();
 
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 

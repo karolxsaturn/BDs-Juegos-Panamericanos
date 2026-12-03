@@ -392,6 +392,10 @@ public class FormDeporte extends javax.swing.JFrame {
 
                 case "mostrar":
                     cnx.mostrarDeportes(this.jTabDeporte);
+                    cnx.llenarComboDeportes(this.jCBIdDeporte);
+                    if (this.jTabDeporte.getRowCount() == 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Aún no hay deportes registrados.");
+                    }
                     break;
 
                 case "eliminar":

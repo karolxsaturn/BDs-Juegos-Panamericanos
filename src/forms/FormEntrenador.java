@@ -31,7 +31,7 @@ public class FormEntrenador extends javax.swing.JFrame {
 
     //objeto de la clase aleatorios
     private Aleatorios rnd;
-    
+
     //modelo de la tabla
     private DefaultTableModel modelo;
 
@@ -415,7 +415,7 @@ public class FormEntrenador extends javax.swing.JFrame {
                         JOptionPane.showMessageDialog(this, "Ingrese el nivel de certificación");
                         return;
                     }
-                    
+
                     cnx.actualizarEntrenador(idAct, this.jCBNivCert.getSelectedItem() + "", this.idJefeSeleccionado());
                     cnx.cargarIdsEntrenadores(jCBIdEntrenador);
                     cnx.mostrarEntrenadores(jTabEntrenador);
@@ -424,7 +424,7 @@ public class FormEntrenador extends javax.swing.JFrame {
 
                 case "mostrar":
                     if (this.jCBIdEntrenador.getItemCount() <= 1 && this.jCBIdPersona.getItemCount() <= 1) {
-                        JOptionPane.showMessageDialog(rootPane, "No hay entrenadores ni personas disponibles registrados todavía");
+                        JOptionPane.showMessageDialog(rootPane, "No hay entrenadores registrados todavía");
                         return;
                     }
                     cnx.mostrarEntrenadores(jTabEntrenador);
@@ -476,7 +476,7 @@ public class FormEntrenador extends javax.swing.JFrame {
         this.jCBIdEntrenador.setEnabled(true);
         this.jLabPersona.setVisible(true);
         this.jTFPersona.setVisible(true);
-        this.jCBNivCert.setEnabled(true); 
+        this.jCBNivCert.setEnabled(true);
         this.jTFPersona.setEditable(false);
         this.jCBNivCert.setEditable(true);
         this.jButLimpiar.doClick();

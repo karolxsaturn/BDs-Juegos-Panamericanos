@@ -35,7 +35,6 @@ public class FormPais extends javax.swing.JFrame {
     //modelo de la tabla
     private DefaultTableModel modelo;
 
-
     public FormPais() {
         initComponents();
         this.cnx = new Conexion();
@@ -56,7 +55,7 @@ public class FormPais extends javax.swing.JFrame {
         this.jButOpciones.setVisible(false);
         this.jButAleatorios.setVisible(true);
         this.jButLimpiar.setVisible(true);
-        
+
     }
 
     /**
@@ -397,6 +396,9 @@ public class FormPais extends javax.swing.JFrame {
                 case "mostrar":
                     cnx.mostrarPaises(jTablePais);
                     cnx.cargarIdsPaises(jCBIdPais);
+                    if (this.jTablePais.getRowCount() == 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Aún no hay países registrados");
+                    }
                     break;
 
                 case "eliminar":
