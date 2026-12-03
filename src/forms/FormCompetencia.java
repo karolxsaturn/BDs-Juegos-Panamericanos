@@ -7,6 +7,7 @@ package forms;
 import classes.Aleatorios;
 import classes.Conexion;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -30,12 +31,15 @@ public class FormCompetencia extends javax.swing.JFrame {
 
     //objeto de la clase aleatorios
     private Aleatorios rnd;
+    
+    //modelo de la tabla
+    private DefaultTableModel modelo;
 
     public FormCompetencia() {
         initComponents();
         this.setLocationRelativeTo(null);
         this.setResizable(false);
-
+        
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
 
@@ -451,6 +455,7 @@ public class FormCompetencia extends javax.swing.JFrame {
         this.cnx.cargarJuecesCombo(this.jCBIdJuez);
         this.limpiarCampos();
         this.habilitarCampos(true);
+        this.jButLimpiar.doClick();
 
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
@@ -587,6 +592,7 @@ public class FormCompetencia extends javax.swing.JFrame {
         this.cnx.cargarJuecesCombo(this.jCBIdJuez);
         this.limpiarCampos();
         this.habilitarCampos(true);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItActualizarActionPerformed
 
     private void jMenItMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItMostrarActionPerformed
@@ -604,6 +610,7 @@ public class FormCompetencia extends javax.swing.JFrame {
         this.cnx.cargarIdsCompetencias(this.jCBIdCompetencia);
         this.limpiarCampos();
         this.habilitarCampos(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
@@ -618,10 +625,12 @@ public class FormCompetencia extends javax.swing.JFrame {
         this.cnx.cargarIdsCompetencias(this.jCBIdCompetencia);
         this.limpiarCampos();
         this.habilitarCampos(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
         this.limpiarCampos();
+        modelo.setRowCount(0);
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
