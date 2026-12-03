@@ -7,6 +7,7 @@ package forms;
 import classes.Aleatorios;
 import classes.Conexion;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -30,6 +31,9 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
 
     //objeto de la clase aleatorios
     private Aleatorios rnd;
+
+    //modelo de la tabla
+    private DefaultTableModel modelo;
 
     public FormAtletaCompetencia() {
         initComponents();
@@ -396,6 +400,7 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
         this.cnx.cargarAtletasCombo(this.jCBIdAtleta);
         this.limpiarCampos();
         this.habilitarCampos(true);
+        this.jButLimpiar.doClick();
 
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
@@ -449,8 +454,19 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
                     break;
 
                 case "mostrar":
-                    this.cnx.mostrarAtletaCompetencias(this.jTabAtletaCompetencia);
                     this.cnx.cargarCompetenciasCombo(this.jCBIdCompetencia);
+                    this.cnx.cargarAtletasCombo(this.jCBIdAtleta);
+
+                    if (this.jCBIdCompetencia.getItemCount() <= 1 || this.jCBIdAtleta.getItemCount() <= 1) {
+                        JOptionPane.showMessageDialog(rootPane, "No hay atletas ni competencias registrados todavía.");
+                        return;
+                    }
+
+                    this.cnx.mostrarAtletaCompetencias(this.jTabAtletaCompetencia);
+
+                    if (this.jTabAtletaCompetencia.getRowCount() == 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Aún no hay participaciones de atletas en competencias registradas.");
+                    }
                     break;
 
                 default:
@@ -479,6 +495,7 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
         this.cnx.cargarCompetenciasCombo(this.jCBIdCompetencia);
         this.limpiarCampos();
         this.habilitarCampos(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
@@ -487,6 +504,7 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
         this.limpiarCampos();
+        modelo.setRowCount(0);
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed

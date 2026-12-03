@@ -429,48 +429,7 @@ public class Aleatorios {
         return elegir(idiomas);
     }
 
-    //prueba rápida sin base de datos BORRARLA AL FINAL
-    private void mostrar(String titulo, String[] datos) {
-        String linea = titulo + ": ";
-        for (int i = 0; i < datos.length; i++) {
-            linea = linea + datos[i];
-            if (i < datos.length - 1) {
-                linea = linea + " | ";
-            }
-        }
-        System.out.println(linea);
-    }
-
     public void main(String[] args) {
 
-        //PRUEBA QUE NO DEPENDE DEL MENU BORRRAR AL FINAL
-        mostrar("Pais", paisAleatorio());
-        mostrar("Deporte", deporteAleatorio());
-        mostrar("Sede", sedeAleatoria());
-        String[] per = personaAleatoria();
-        mostrar("Persona", per);
-        System.out.println("Nacionalidad: " + nacionalidad("México", per[5]));
-        mostrar("Atleta", atletaAleatorio());
-        System.out.println("Entrenador: " + nivelCertificacion());
-        mostrar("Juez", juezAleatorio());
-        mostrar("Acreditacion", acreditacionAleatoria());
-        mostrar("Prueba", pruebaAleatoria());
-        mostrar("Instalacion", instalacionAleatoria());
-        System.out.println("Servicio: " + servicio());
-        mostrar("Competencia", competenciaAleatoria());
-        mostrar("Resultado", resultadoAleatorio());
-        System.out.println("Telefono: " + telefono());
-        System.out.println("Idioma: " + idioma());
-
-        //Prueba de exclusión: con estos países ya registrados nunca debe salir ninguno de los dos
-        String[] usados = {"México", "Canadá"};
-        boolean repetido = false;
-        for (int i = 0; i < 2000; i++) {
-            String[] p = paisAleatorio(usados);
-            if (p[0].equals("México") || p[0].equals("Canadá")) {
-                repetido = true;
-            }
-        }
-        System.out.println("Se repitió un país excluido: " + repetido);
     }
 }

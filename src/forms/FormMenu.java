@@ -20,7 +20,8 @@ public class FormMenu extends javax.swing.JFrame {
      */
     public FormMenu() {
         initComponents();
-
+        this.setLocationRelativeTo(null);
+        this.setResizable(false);
     }
 
     /**
