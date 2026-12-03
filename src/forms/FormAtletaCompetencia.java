@@ -449,8 +449,19 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
                     break;
 
                 case "mostrar":
-                    this.cnx.mostrarAtletaCompetencias(this.jTabAtletaCompetencia);
                     this.cnx.cargarCompetenciasCombo(this.jCBIdCompetencia);
+                    this.cnx.cargarAtletasCombo(this.jCBIdAtleta);
+
+                    if (this.jCBIdCompetencia.getItemCount() <= 1 || this.jCBIdAtleta.getItemCount() <= 1) {
+                        JOptionPane.showMessageDialog(rootPane, "No hay atletas ni competencias registrados todavía.");
+                        return;
+                    }
+
+                    this.cnx.mostrarAtletaCompetencias(this.jTabAtletaCompetencia);
+
+                    if (this.jTabAtletaCompetencia.getRowCount() == 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Aún no hay participaciones de atletas en competencias registradas.");
+                    }
                     break;
 
                 default:
