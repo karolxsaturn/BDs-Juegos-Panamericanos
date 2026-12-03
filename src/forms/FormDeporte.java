@@ -52,6 +52,17 @@ public class FormDeporte extends javax.swing.JFrame {
         this.jButLimpiar.setVisible(true);
     }
 
+    private void limpiarCampos() {
+        if (this.jCBIdDeporte.getItemCount() > 0) {
+            this.jCBIdDeporte.setSelectedIndex(0);
+        }
+        this.jTFNombreDeporte.setText("");
+        if (this.jCBTipoDeporte.getItemCount() > 0) {
+            this.jCBTipoDeporte.setSelectedIndex(0);
+        }
+        this.jTFDescripcionDeporte.setText("");
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -386,7 +397,15 @@ public class FormDeporte extends javax.swing.JFrame {
                 case "eliminar":
                     if (idx > 0) {
                         int idElim = Integer.parseInt(this.jTabDeporte.getValueAt(idx - 1, 0) + "");
-                        cnx.eliminarDeporte(idElim);
+                        if (JOptionPane.showConfirmDialog(null, "¿Está seguro de eliminar este deporte?", "Eliminar", JOptionPane.YES_NO_OPTION) == 0) {
+                            this.cnx.eliminarDeporte(idElim);
+                            this.cnx.mostrarDeportes(this.jTabDeporte);
+                            this.cnx.llenarComboDeportes(this.jCBIdDeporte);
+                            this.limpiarCampos();
+
+                        }
+                    } else {
+                        JOptionPane.showMessageDialog(null, "Seleccione un ID de deporte primero.");
                     }
                     break;
 
@@ -438,20 +457,20 @@ public class FormDeporte extends javax.swing.JFrame {
         opc = "eliminar";
         this.jButOpciones.setVisible(true);
         this.jButOpciones.setText("Eliminar");
+        this.jCBIdDeporte.setEnabled(true);
+        this.cnx.llenarComboDeportes(this.jCBIdDeporte);
         this.jButAleatorios.setVisible(false);
-        this.jButMostrarPorId.setVisible(false);
         this.jLabIDeporte.setVisible(true);
         this.jCBIdDeporte.setVisible(true);
-        this.jCBIdDeporte.setEnabled(true);
-        this.jButLimpiar.doClick();
+        this.jTFNombreDeporte.setEditable(false);
+        this.jTFDescripcionDeporte.setEditable(false);
+        this.jCBTipoDeporte.setEnabled(false);
+        this.jButMostrarPorId.setVisible(false);
     }//GEN-LAST:event_jMenItEliminarActionPerformed
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
         //limpia los componentes donde el usuario ingresa los datos
-        this.jTFNombreDeporte.setText("");
-        this.jTFDescripcionDeporte.setText("");
-        this.jCBTipoDeporte.setSelectedIndex(0);
-        this.jCBIdDeporte.setSelectedIndex(0);
+        this.limpiarCampos();
         this.modelo.setRowCount(0);
     }//GEN-LAST:event_jButLimpiarActionPerformed
 

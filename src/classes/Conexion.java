@@ -150,14 +150,14 @@ public class Conexion {
             ps.setInt(1, idPais);
             int filas = ps.executeUpdate();
             if (filas > 0) {
-                JOptionPane.showMessageDialog(null, "País eliminado exitosamente.");
+                JOptionPane.showMessageDialog(null, "País eliminado exitosamente");
             } else {
-                JOptionPane.showMessageDialog(null, "No se encontró el país.");
+                JOptionPane.showMessageDialog(null, "No se encontró el país");
             }
             ps.close();
         } catch (SQLException ex) {
             if (ex.getErrorCode() == 1451) {
-                JOptionPane.showMessageDialog(null, "No se puede eliminar: hay personas registradas con este país.");
+                JOptionPane.showMessageDialog(null, "No se puede eliminar: hay personas registradas con este país");
             } else {
                 JOptionPane.showMessageDialog(null, "Error al eliminar el país: " + ex.getMessage());
             }
@@ -266,7 +266,7 @@ public class Conexion {
             ps.setString(2, tipo);
             ps.setString(3, descripcion);
             ps.executeUpdate();
-            JOptionPane.showMessageDialog(null, "Deporte insertado correctamente.");
+            JOptionPane.showMessageDialog(null, "Deporte insertado correctamente");
             ps.close();
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Error al insertar deporte: " + e.getMessage());
@@ -286,7 +286,7 @@ public class Conexion {
             ps.setString(3, descripcion);
             ps.setInt(4, idDeporte);
             ps.executeUpdate();
-            JOptionPane.showMessageDialog(null, "Deporte actualizado correctamente.");
+            JOptionPane.showMessageDialog(null, "Deporte actualizado correctamente");
             ps.close();
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Error al actualizar deporte: " + e.getMessage());
@@ -302,11 +302,19 @@ public class Conexion {
             conectar();
             PreparedStatement ps = conexion.prepareStatement(sql);
             ps.setInt(1, idDeporte);
-            ps.executeUpdate();
-            JOptionPane.showMessageDialog(null, "Deporte eliminado correctamente.");
+            int filas = ps.executeUpdate();
+            if (filas > 0) {
+                JOptionPane.showMessageDialog(null, "Deporte eliminado correctamente.");
+            } else {
+                JOptionPane.showMessageDialog(null, "No se encontró el deporte.");
+            }
             ps.close();
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(null, "No se puede eliminar el deporte: " + e.getMessage());
+            if (e.getErrorCode() == 1451) {
+                JOptionPane.showMessageDialog(null, "No se puede eliminar: hay jueces o pruebas registrados con este deporte.");
+            } else {
+                JOptionPane.showMessageDialog(null, "Error al eliminar el deporte: " + e.getMessage());
+            }
         } finally {
             desconectar();
         }
@@ -640,7 +648,7 @@ public class Conexion {
     }
 
     //metodo para actualizar persona
-    public void actualizarPersona(int idPersona, String primNom, String segNom, String primApe, String segApe,String fechaNac, String sexo, int idPais, String nacionalidad,String tel1, String tel2, String idioma1, String idioma2) {
+    public void actualizarPersona(int idPersona, String primNom, String segNom, String primApe, String segApe, String fechaNac, String sexo, int idPais, String nacionalidad, String tel1, String tel2, String idioma1, String idioma2) {
         String sql = "UPDATE persona SET primNom=?, segNom=?, primApe=?, segApe=?, fechaNac=?, sexo=?, idPais=?, nacionalidad=? WHERE idPersona=?";
 
         try {
@@ -837,7 +845,7 @@ public class Conexion {
                     segA = "";
                 }
                 datos = new String[]{
-                    rs.getString("primNom"),segN,rs.getString("primApe"),segA,rs.getString("fechaNac"),rs.getString("sexo"),rs.getInt("idPais") + "",rs.getString("nacionalidad"),"", "", "", ""};
+                    rs.getString("primNom"), segN, rs.getString("primApe"), segA, rs.getString("fechaNac"), rs.getString("sexo"), rs.getInt("idPais") + "", rs.getString("nacionalidad"), "", "", "", ""};
             }
             rs.close();
             ps.close();
@@ -992,7 +1000,7 @@ public class Conexion {
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
-                modelo.addRow(new Object[]{rs.getInt("idAtleta"), rs.getString("nombre"), rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"),rs.getString("pais"), rs.getBigDecimal("estatura"), rs.getBigDecimal("peso")});
+                modelo.addRow(new Object[]{rs.getInt("idAtleta"), rs.getString("nombre"), rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"), rs.getString("pais"), rs.getBigDecimal("estatura"), rs.getBigDecimal("peso")});
             }
             rs.close();
             ps.close();
@@ -1014,7 +1022,7 @@ public class Conexion {
             ps.setInt(1, idAtleta);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
-                modelo.addRow(new Object[]{rs.getInt("idAtleta"), rs.getString("nombre"), rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"),rs.getString("pais"), rs.getBigDecimal("estatura"), rs.getBigDecimal("peso")});
+                modelo.addRow(new Object[]{rs.getInt("idAtleta"), rs.getString("nombre"), rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"), rs.getString("pais"), rs.getBigDecimal("estatura"), rs.getBigDecimal("peso")});
             } else {
                 JOptionPane.showMessageDialog(null, "No existe un atleta con ese ID.");
             }
@@ -1099,7 +1107,7 @@ public class Conexion {
             ps.setInt(1, idJuez);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
-                datos = new String[]{rs.getString("nombre"), rs.getString("aniosExperiencia"),rs.getString("certificacion"), rs.getString("idDeporte")};
+                datos = new String[]{rs.getString("nombre"), rs.getString("aniosExperiencia"), rs.getString("certificacion"), rs.getString("idDeporte")};
             }
             rs.close();
             ps.close();
@@ -1145,7 +1153,7 @@ public class Conexion {
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
-                modelo.addRow(new Object[]{rs.getInt("idJuez"), rs.getString("nombre"), rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"),rs.getString("pais"), rs.getInt("aniosExperiencia"), rs.getString("certificacion"),rs.getString("deporte")});
+                modelo.addRow(new Object[]{rs.getInt("idJuez"), rs.getString("nombre"), rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"), rs.getString("pais"), rs.getInt("aniosExperiencia"), rs.getString("certificacion"), rs.getString("deporte")});
             }
             rs.close();
             ps.close();
@@ -1167,7 +1175,7 @@ public class Conexion {
             ps.setInt(1, idJuez);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
-                modelo.addRow(new Object[]{rs.getInt("idJuez"), rs.getString("nombre"), rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"),rs.getString("pais"), rs.getInt("aniosExperiencia"), rs.getString("certificacion"),rs.getString("deporte")});
+                modelo.addRow(new Object[]{rs.getInt("idJuez"), rs.getString("nombre"), rs.getDate("fechaNac"), rs.getString("sexo"), rs.getString("nacionalidad"), rs.getString("pais"), rs.getInt("aniosExperiencia"), rs.getString("certificacion"), rs.getString("deporte")});
             } else {
                 JOptionPane.showMessageDialog(null, "No existe un juez con ese ID.");
             }
@@ -1283,7 +1291,7 @@ public class Conexion {
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
                 //getString regresa null si el valor en la BD es NULL (getInt regresaría 0)
-                datos = new String[]{rs.getString("nombre"), rs.getString("nvlCertificacion"),rs.getString("esEntrenadorJefe")};
+                datos = new String[]{rs.getString("nombre"), rs.getString("nvlCertificacion"), rs.getString("esEntrenadorJefe")};
             }
             rs.close();
             ps.close();
@@ -1297,57 +1305,58 @@ public class Conexion {
 
     //actualizar un entrenador (idJefe = -1 significa que no tiene jefe)
     public void actualizarEntrenador(int idEntrenador, String nvlCertificacion, int idJefe) {
-    if (idJefe == idEntrenador) {
-        JOptionPane.showMessageDialog(null, "Un entrenador no puede ser su propio jefe.");
-        return;
-    }
-    String sql = "update entrenador set nvlCertificacion = ?, esEntrenadorJefe = ? where idEntrenador = ?";
-    try {
-        conectar();
-        // recorre la cadena de jefes hacia arriba para detectar ciclos
-        int actual = idJefe;
-        int pasos = 0;
-        while (actual != -1 && pasos < 1000) {
-            if (actual == idEntrenador) {
-                JOptionPane.showMessageDialog(null, "No se puede: se formaría un ciclo de jefes.");
-                return;
-            }
-            PreparedStatement psJ = conexion.prepareStatement("select esEntrenadorJefe from entrenador where idEntrenador = ?");
-            psJ.setInt(1, actual);
-            ResultSet rsJ = psJ.executeQuery();
-            actual = -1;
-            if (rsJ.next()) {
-                int sig = rsJ.getInt("esEntrenadorJefe");
-                if (!rsJ.wasNull()) {
-                    actual = sig;
+        if (idJefe == idEntrenador) {
+            JOptionPane.showMessageDialog(null, "Un entrenador no puede ser su propio jefe.");
+            return;
+        }
+        String sql = "update entrenador set nvlCertificacion = ?, esEntrenadorJefe = ? where idEntrenador = ?";
+        try {
+            conectar();
+            // recorre la cadena de jefes hacia arriba para detectar ciclos
+            int actual = idJefe;
+            int pasos = 0;
+            while (actual != -1 && pasos < 1000) {
+                if (actual == idEntrenador) {
+                    JOptionPane.showMessageDialog(null, "No se puede: se formaría un ciclo de jefes.");
+                    return;
                 }
+                PreparedStatement psJ = conexion.prepareStatement("select esEntrenadorJefe from entrenador where idEntrenador = ?");
+                psJ.setInt(1, actual);
+                ResultSet rsJ = psJ.executeQuery();
+                actual = -1;
+                if (rsJ.next()) {
+                    int sig = rsJ.getInt("esEntrenadorJefe");
+                    if (!rsJ.wasNull()) {
+                        actual = sig;
+                    }
+                }
+                rsJ.close();
+                psJ.close();
+                pasos++;
             }
-            rsJ.close();
-            psJ.close();
-            pasos++;
-        }
 
-        PreparedStatement ps = conexion.prepareStatement(sql);
-        ps.setString(1, nvlCertificacion);
-        if (idJefe == -1) {
-            ps.setNull(2, java.sql.Types.INTEGER);
-        } else {
-            ps.setInt(2, idJefe);
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setString(1, nvlCertificacion);
+            if (idJefe == -1) {
+                ps.setNull(2, java.sql.Types.INTEGER);
+            } else {
+                ps.setInt(2, idJefe);
+            }
+            ps.setInt(3, idEntrenador);
+            int filas = ps.executeUpdate();
+            if (filas > 0) {
+                JOptionPane.showMessageDialog(null, "Entrenador actualizado exitosamente.");
+            } else {
+                JOptionPane.showMessageDialog(null, "No se encontró el entrenador.");
+            }
+            ps.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, "Error al actualizar el entrenador: " + ex.getMessage());
+        } finally {
+            desconectar();
         }
-        ps.setInt(3, idEntrenador);
-        int filas = ps.executeUpdate();
-        if (filas > 0) {
-            JOptionPane.showMessageDialog(null, "Entrenador actualizado exitosamente.");
-        } else {
-            JOptionPane.showMessageDialog(null, "No se encontró el entrenador.");
-        }
-        ps.close();
-    } catch (SQLException ex) {
-        JOptionPane.showMessageDialog(null, "Error al actualizar el entrenador: " + ex.getMessage());
-    } finally {
-        desconectar();
     }
-}
+
     //metodo para mostrar todos los entrenadores con su persona y su jefe
     public void mostrarEntrenadores(JTable tabla) {
         DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
@@ -1911,7 +1920,7 @@ public class Conexion {
             Statement st = conexion.createStatement();
             ResultSet rs = st.executeQuery(sql);
             while (rs.next()) {
-                combo.addItem(rs.getInt("idDeporte") + " - " + rs.getInt("numPrueba") + " - "+rs.getString("nombre") + " (" + rs.getString("categoria") + ")");
+                combo.addItem(rs.getInt("idDeporte") + " - " + rs.getInt("numPrueba") + " - " + rs.getString("nombre") + " (" + rs.getString("categoria") + ")");
             }
             rs.close();
             st.close();
@@ -2097,7 +2106,7 @@ public class Conexion {
             ps.setInt(1, idCompetencia);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
-                String pruebaTexto = rs.getInt("idDeporte") + " - " + rs.getInt("numPrueba") + " - "+ rs.getString("nomPrueba") + " (" + rs.getString("categoria") + ")";
+                String pruebaTexto = rs.getInt("idDeporte") + " - " + rs.getInt("numPrueba") + " - " + rs.getString("nomPrueba") + " (" + rs.getString("categoria") + ")";
                 String instTexto = rs.getInt("idSede") + " - " + rs.getInt("numInstalacion") + " - " + rs.getString("nomInst");
                 String juezTexto = rs.getInt("idJuez") + " - " + rs.getString("primNom") + " " + rs.getString("primApe");
                 datos = new String[]{
@@ -2129,7 +2138,7 @@ public class Conexion {
             Statement st = conexion.createStatement();
             ResultSet rs = st.executeQuery(sql);
             while (rs.next()) {
-                combo.addItem(rs.getInt("idCompetencia") + " - " + rs.getString("nombre")+ " (" + rs.getString("categoria") + " - " + rs.getString("fase") + ")");
+                combo.addItem(rs.getInt("idCompetencia") + " - " + rs.getString("nombre") + " (" + rs.getString("categoria") + " - " + rs.getString("fase") + ")");
             }
             rs.close();
             st.close();

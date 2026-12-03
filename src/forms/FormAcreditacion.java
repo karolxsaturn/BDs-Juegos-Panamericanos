@@ -484,6 +484,7 @@ public class FormAcreditacion extends javax.swing.JFrame {
                     int idElim = Integer.parseInt(this.jCBIdAcreditacion.getSelectedItem() + "");
                     if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de eliminar esta acreditación?", "Eliminar", JOptionPane.YES_NO_OPTION) == 0) {
                         this.cnx.eliminarAcreditacion(idElim);
+                        this.cnx.mostrarAcreditaciones(this.jTabAcreditacion);
                         this.cnx.cargarIdsAcreditaciones(this.jCBIdAcreditacion);
                         this.cnx.cargarPersonasSinAcreditacion(this.jCBIdPersona);
                         this.limpiarCampos();

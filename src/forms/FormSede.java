@@ -468,7 +468,7 @@ public class FormSede extends javax.swing.JFrame {
                 case "eliminar":
                     int idEli = this.idSeleccionado();
                     if (idEli == -1) {
-                        JOptionPane.showMessageDialog(this, "Seleccione una sede.");
+                        JOptionPane.showMessageDialog(this, "Seleccione una sede");
                         return;
                     }
                     if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de querer eliminar la sede seleccionada?", "Eliminar", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
