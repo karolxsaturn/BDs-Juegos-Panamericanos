@@ -7,6 +7,7 @@ package forms;
 import classes.Aleatorios;
 import classes.Conexion;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -30,6 +31,9 @@ public class FormPrueba extends javax.swing.JFrame {
 
     //objeto de la clase aleatorios
     private Aleatorios rnd;
+
+    //modelo de la tabla
+    private DefaultTableModel modelo;
 
     public FormPrueba() {
         initComponents();
@@ -411,6 +415,7 @@ public class FormPrueba extends javax.swing.JFrame {
         this.cnx.cargarDeportesCombo(this.jCBIdDeporte);
         this.limpiarCampos();
         this.habilitarCampos(true);
+        this.jButLimpiar.doClick();
 
     }//GEN-LAST:event_jMenItCrearActionPerformed
 
@@ -493,6 +498,7 @@ public class FormPrueba extends javax.swing.JFrame {
         this.cnx.cargarNumsPrueba(this.jCBNumPrueba);
         this.limpiarCampos();
         this.habilitarCampos(false);
+        this.jButLimpiar.doClick();
     }//GEN-LAST:event_jMenItMostrarActionPerformed
 
     private void jMenItEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenItEliminarActionPerformed
@@ -501,6 +507,7 @@ public class FormPrueba extends javax.swing.JFrame {
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
         this.limpiarCampos();
+        modelo.setRowCount(0);
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed

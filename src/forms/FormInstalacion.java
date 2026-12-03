@@ -14,7 +14,7 @@ import javax.swing.table.DefaultTableModel;
  * @author Andre
  */
 public class FormInstalacion extends javax.swing.JFrame {
-
+    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormInstalacion.class.getName());
 
     /**
@@ -34,27 +34,28 @@ public class FormInstalacion extends javax.swing.JFrame {
 
     //modelo de la tabla
     private DefaultTableModel modelo;
-
+    
     public FormInstalacion() {
         initComponents();
         this.setLocationRelativeTo(null);
         this.setResizable(false);
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
-
+        
         this.jMenItActualizar.setEnabled(false);
         this.jMenItEliminar.setEnabled(false);
-
+        
         this.jLabNumInstalacion.setVisible(false);
         this.jCBNumInstalacion.setVisible(false);
         this.jButMostrarPorId.setVisible(false);
         this.jButOpciones.setVisible(false);
-        this.jButAleatorios.setVisible(false);
-
+        this.jButAleatorios.setVisible(true);
+        this.jButLimpiar.setVisible(true);
+        
         this.cnx.cargarSedesCombo(this.jCBIdSede);
         this.cnx.cargarNumsInstalacion(this.jCBNumInstalacion);
     }
-
+    
     private int obtenerIdSedeSeleccionada() {
         String item = this.jCBIdSede.getSelectedItem() + "";
         String num = "";
@@ -88,7 +89,7 @@ public class FormInstalacion extends javax.swing.JFrame {
         this.jTFServicio1.setText("");
         this.jTFServicio2.setText("");
     }
-
+    
     private void habilitarCampos(boolean estado) {
         this.jCBIdSede.setEnabled(estado);
         this.jTFNombreInstalacion.setEditable(estado);
@@ -514,7 +515,7 @@ public class FormInstalacion extends javax.swing.JFrame {
         this.jButMostrarPorId.setVisible(false);
         this.jLabNumInstalacion.setVisible(false);
         this.jCBNumInstalacion.setVisible(false);
-
+        
         this.cnx.cargarSedesCombo(this.jCBIdSede);
         this.limpiarCampos();
         this.habilitarCampos(true);
@@ -538,7 +539,7 @@ public class FormInstalacion extends javax.swing.JFrame {
         //aqui se evalua el valor de la variable opc, para mandar llamar el metodo correspondiente
         try {
             switch (opc) {
-
+                
                 case "crear":
                     if (this.jCBIdSede.getSelectedIndex() <= 0) {
                         JOptionPane.showMessageDialog(rootPane, "Seleccione una sede");
@@ -564,7 +565,7 @@ public class FormInstalacion extends javax.swing.JFrame {
                         JOptionPane.showMessageDialog(rootPane, "El código postal debe tener exactamente 5 dígitos");
                         return;
                     }
-
+                    
                     int idSede = this.obtenerIdSedeSeleccionada();
                     this.cnx.insertarInstalacion(
                             idSede,
@@ -583,17 +584,17 @@ public class FormInstalacion extends javax.swing.JFrame {
                     this.cnx.cargarNumsInstalacion(this.jCBNumInstalacion);
                     this.limpiarCampos();
                     break;
-
+                
                 case "mostrar":
                     this.cnx.mostrarInstalaciones(this.jTabInstalacion);
                     this.cnx.cargarNumsInstalacion(this.jCBNumInstalacion);
                     break;
-
+                
                 default:
                     JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar");
                     return;
             }
-
+            
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(rootPane, "La capacidad debe ser un número entero válido");
         } catch (Exception ex) {
@@ -650,7 +651,7 @@ public class FormInstalacion extends javax.swing.JFrame {
             return;
         }
         rnd.seleccionarAleatorio(this.jCBIdSede, 1);
-
+        
         String[] datos = rnd.instalacionAleatoria();
         this.jTFNombreInstalacion.setText(datos[0]);
         this.jCBTipoInstalacion.setSelectedItem(datos[1]);
@@ -673,17 +674,17 @@ public class FormInstalacion extends javax.swing.JFrame {
     }//GEN-LAST:event_jButAleatoriosActionPerformed
 
     private void jCBNumInstalacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCBNumInstalacionActionPerformed
-
+        
         if (!opc.equals("actualizar") && !opc.equals("eliminar")) {
             return;
         }
-
+        
         int id = idSeleccionado();
         if (id == -1) {
             this.jButLimpiar.doClick();
             return;
         }
-
+        
         String[] p = cnx.obtenerPersona(id);
         if (p != null) {
             this.jTFNombreInstalacion.setText(p[0]);
@@ -691,12 +692,12 @@ public class FormInstalacion extends javax.swing.JFrame {
             this.jTFCiudad.setText(p[2]);
             this.jTFCalle.setText(p[3]);
             this.jTFCP.setText(p[4]);
-
+            
             String[] datosPais = cnx.obtenerPais(Integer.parseInt(p[6]));
             if (datosPais != null) {
                 this.jCBIdSede.setSelectedItem(datosPais[0]);
             }
-
+            
             this.jCBTipoInstalacion.setSelectedItem(p[5]);
             this.jTFNumero.setText(p[7]);
             this.jTFServicio1.setText(p[8]);
@@ -706,7 +707,7 @@ public class FormInstalacion extends javax.swing.JFrame {
     }//GEN-LAST:event_jCBNumInstalacionActionPerformed
 
     private void jButMostrarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButMostrarPorIdActionPerformed
-
+        
         if (this.jCBNumInstalacion.getSelectedIndex() <= 0) {
             JOptionPane.showMessageDialog(rootPane, "Seleccione un número de instalación.");
             return;
