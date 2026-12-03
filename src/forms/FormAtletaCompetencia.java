@@ -458,14 +458,14 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
                     this.cnx.cargarAtletasCombo(this.jCBIdAtleta);
 
                     if (this.jCBIdCompetencia.getItemCount() <= 1 || this.jCBIdAtleta.getItemCount() <= 1) {
-                        JOptionPane.showMessageDialog(rootPane, "No hay atletas ni competencias registrados todavía.");
+                        JOptionPane.showMessageDialog(rootPane, "No hay atletas ni competencias registrados todavía");
                         return;
                     }
 
                     this.cnx.mostrarAtletaCompetencias(this.jTabAtletaCompetencia);
 
                     if (this.jTabAtletaCompetencia.getRowCount() == 0) {
-                        JOptionPane.showMessageDialog(rootPane, "Aún no hay participaciones de atletas en competencias registradas.");
+                        JOptionPane.showMessageDialog(rootPane, "Aún no hay participaciones de atletas en competencias registradas");
                     }
                     break;
 
@@ -509,7 +509,7 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
         if (this.jCBIdCompetencia.getItemCount() <= 1 || this.jCBIdAtleta.getItemCount() <= 1) {
-            JOptionPane.showMessageDialog(rootPane, "Asegúrate de tener registradas al menos una competencia y un atleta.");
+            JOptionPane.showMessageDialog(rootPane, "Asegúrate de tener registradas al menos una competencia y un atleta");
             return;
         }
         rnd.seleccionarAleatorio(this.jCBIdCompetencia, 1);
@@ -532,7 +532,7 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
             int idComp = this.obtenerIdDeCombo(this.jCBIdCompetencia.getSelectedItem() + "");
             this.cnx.mostrarParticipantesPorCompetencia(this.jTabAtletaCompetencia, idComp);
         } else {
-            JOptionPane.showMessageDialog(rootPane, "Seleccione una competencia para filtrar sus participantes.");
+            JOptionPane.showMessageDialog(rootPane, "Seleccione una competencia para filtrar sus participantes");
         }
     }//GEN-LAST:event_jButMostrarPorIdActionPerformed
 

@@ -417,18 +417,18 @@ public class FormEntrenador extends javax.swing.JFrame {
                     cnx.actualizarEntrenador(idAct, this.jCBNivCert.getSelectedItem() + "", this.idJefeSeleccionado());
                     cnx.cargarIdsEntrenadores(jCBIdEntrenador);
                     cnx.mostrarEntrenadores(jTabEntrenador);
-                    JOptionPane.showMessageDialog(this, "Guardado exitosamente.");
+                    JOptionPane.showMessageDialog(this, "Guardado exitosamente");
                     break;
 
                 case "mostrar":
                     if (this.jCBIdEntrenador.getItemCount() <= 1 && this.jCBIdPersona.getItemCount() <= 1) {
-                        JOptionPane.showMessageDialog(rootPane, "No hay entrenadores ni personas disponibles registrados todavía.");
+                        JOptionPane.showMessageDialog(rootPane, "No hay entrenadores ni personas disponibles registrados todavía");
                         return;
                     }
                     cnx.mostrarEntrenadores(jTabEntrenador);
                     cnx.cargarIdsEntrenadores(jCBIdEntrenador);
                     if (this.jTabEntrenador.getRowCount() == 0) {
-                        JOptionPane.showMessageDialog(rootPane, "Aún no hay entrenadores registrados.");
+                        JOptionPane.showMessageDialog(rootPane, "Aún no hay entrenadores registrados");
                     }
                     break;
 
@@ -446,7 +446,7 @@ public class FormEntrenador extends javax.swing.JFrame {
                     }
                     break;
                 default:
-                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
+                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar");
                     return;
             }
         } catch (Exception ex) {

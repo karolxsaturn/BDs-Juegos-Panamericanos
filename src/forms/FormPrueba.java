@@ -441,15 +441,15 @@ public class FormPrueba extends javax.swing.JFrame {
                         return;
                     }
                     if (this.jCBCategoria.getSelectedIndex() <= 0) {
-                        JOptionPane.showMessageDialog(rootPane, "Ingrese el nombre de la prueba.");
+                        JOptionPane.showMessageDialog(rootPane, "Ingrese el nombre de la prueba");
                         return;
                     }
                     if (this.jTFNombrePrueba.getText().trim().isEmpty()) {
-                        JOptionPane.showMessageDialog(rootPane, "Ingrese el nombre de la prueba.");
+                        JOptionPane.showMessageDialog(rootPane, "Ingrese el nombre de la prueba");
                         return;
                     }
                     if (this.jCBUnidad.getSelectedIndex() <= 0) {
-                        JOptionPane.showMessageDialog(rootPane, "Seleccione una unidad.");
+                        JOptionPane.showMessageDialog(rootPane, "Seleccione una unidad");
                         return;
                     }
 
@@ -471,7 +471,7 @@ public class FormPrueba extends javax.swing.JFrame {
                     break;
 
                 default:
-                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
+                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar");
                     return;
             }
         } catch (Exception ex) {
@@ -512,7 +512,7 @@ public class FormPrueba extends javax.swing.JFrame {
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
         if (this.jCBIdDeporte.getItemCount() <= 1) {
-            JOptionPane.showMessageDialog(rootPane, "Primero registra al menos un deporte.");
+            JOptionPane.showMessageDialog(rootPane, "Primero registra al menos un deporte");
             return;
         }
         rnd.seleccionarAleatorio(this.jCBIdDeporte, 1);
@@ -526,7 +526,7 @@ public class FormPrueba extends javax.swing.JFrame {
     private void jButMostrarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButMostrarPorIdActionPerformed
         int id = this.idSeleccionado();
         if (id == -1) {
-            JOptionPane.showMessageDialog(rootPane, "Seleccione un número de prueba.");
+            JOptionPane.showMessageDialog(rootPane, "Seleccione un número de prueba");
             return;
         }
         this.cnx.mostrarPruebaPorId(this.jTabPrueba, id);

@@ -424,28 +424,28 @@ public class FormAtleta extends javax.swing.JFrame {
                 case "actualizar":
                     int idAct = this.idSeleccionado();
                     if (idAct == -1) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un atleta.");
+                        JOptionPane.showMessageDialog(this, "Seleccione un atleta");
                         return;
                     }
                     cnx.actualizarAtleta(idAct, this.jTFEstatura.getText(), this.jTFPeso.getText());
                     cnx.cargarIdsAtletas(this.jCBIdAtleta);
-                    JOptionPane.showMessageDialog(this, "Guardado exitosamente.");
+                    JOptionPane.showMessageDialog(this, "Guardado exitosamente");
                     break;
                 case "mostrar":
                     if (this.jCBIdAtleta.getItemCount() <= 1 && this.jCBIdPersona.getItemCount() <= 1) {
-                        JOptionPane.showMessageDialog(rootPane, "No hay atletas ni personas disponibles registrados todavía.");
+                        JOptionPane.showMessageDialog(rootPane, "No hay atletas ni personas disponibles registrados todavía");
                         return;
                     }
                     cnx.mostrarAtletas(jTableAtletas);
                     cnx.cargarIdsAtletas(jCBIdAtleta);
                     if (this.jTableAtletas.getRowCount() == 0) {
-                        JOptionPane.showMessageDialog(rootPane, "Aún no hay atletas registrados.");
+                        JOptionPane.showMessageDialog(rootPane, "Aún no hay atletas registrados");
                     }
                     break;
                 case "eliminar":
                     int idEli = this.idSeleccionado();
                     if (idEli == -1) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un atleta.");
+                        JOptionPane.showMessageDialog(this, "Seleccione un atleta");
                         return;
                     }
                     if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de querer eliminar al atleta seleccionado?", "Eliminar", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
@@ -455,7 +455,7 @@ public class FormAtleta extends javax.swing.JFrame {
                     }
                     break;
                 default:
-                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
+                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar");
                     return;
             }
         } catch (Exception ex) {
@@ -572,7 +572,7 @@ public class FormAtleta extends javax.swing.JFrame {
     private void jButMostrarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButMostrarPorIdActionPerformed
         int id = this.idSeleccionado();
         if (id == -1) {
-            JOptionPane.showMessageDialog(rootPane, "Para continuar seleccione un atleta.");
+            JOptionPane.showMessageDialog(rootPane, "Para continuar seleccione un atleta");
             return;
         }
         cnx.mostrarAtletaPorId(jTableAtletas, id);

@@ -439,26 +439,26 @@ public class FormJuez extends javax.swing.JFrame {
                     int idP = this.idPersonaSeleccionada();
                     int idDep = this.idDeporteSeleccionado();
                     if (idP == -1) {
-                        JOptionPane.showMessageDialog(this, "Seleccione una persona.");
+                        JOptionPane.showMessageDialog(this, "Seleccione una persona");
                         return;
                     }
                     if (idDep == -1) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un deporte.");
+                        JOptionPane.showMessageDialog(this, "Seleccione un deporte");
                         return;
                     }
                     int anios;
                     try {
                         anios = Integer.parseInt(this.jTFAniosExp.getText());
                     } catch (NumberFormatException ex) {
-                        JOptionPane.showMessageDialog(this, "Los años de experiencia deben ser un número entero.");
+                        JOptionPane.showMessageDialog(this, "Los años de experiencia deben ser un número entero");
                         return;
                     }
                     if (anios < 0) {
-                        JOptionPane.showMessageDialog(this, "Los años de experiencia no pueden ser negativos.");
+                        JOptionPane.showMessageDialog(this, "Los años de experiencia no pueden ser negativos");
                         return;
                     }
                     if (vacio(this.jTFCertificacion.getText())) {
-                        JOptionPane.showMessageDialog(this, "Ingrese la certificación.");
+                        JOptionPane.showMessageDialog(this, "Ingrese la certificación");
                         return;
                     }
                     cnx.insertarJuez(idP, anios, this.jTFCertificacion.getText(), idDep);
@@ -469,26 +469,26 @@ public class FormJuez extends javax.swing.JFrame {
                     int idAct = this.idSeleccionado();
                     int idDepAct = this.idDeporteSeleccionado();
                     if (idAct == -1) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un juez.");
+                        JOptionPane.showMessageDialog(this, "Seleccione un juez");
                         return;
                     }
                     if (idDepAct == -1) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un deporte.");
+                        JOptionPane.showMessageDialog(this, "Seleccione un deporte");
                         return;
                     }
                     int aniosAct;
                     try {
                         aniosAct = Integer.parseInt(this.jTFAniosExp.getText());
                     } catch (NumberFormatException ex) {
-                        JOptionPane.showMessageDialog(this, "Los años de experiencia deben ser un número entero.");
+                        JOptionPane.showMessageDialog(this, "Los años de experiencia deben ser un número entero");
                         return;
                     }
                     if (aniosAct < 0) {
-                        JOptionPane.showMessageDialog(this, "Los años de experiencia no pueden ser negativos.");
+                        JOptionPane.showMessageDialog(this, "Los años de experiencia no pueden ser negativos");
                         return;
                     }
                     if (vacio(this.jTFCertificacion.getText())) {
-                        JOptionPane.showMessageDialog(this, "Ingrese la certificación.");
+                        JOptionPane.showMessageDialog(this, "Ingrese la certificación");
                         return;
                     }
                     cnx.actualizarJuez(idAct, aniosAct, this.jTFCertificacion.getText(), idDepAct);
@@ -497,18 +497,18 @@ public class FormJuez extends javax.swing.JFrame {
 
                 case "mostrar":
                     if (this.jCBIdJuez.getItemCount() <= 1 && this.jCBIdPersona.getItemCount() <= 1) {
-                        JOptionPane.showMessageDialog(rootPane, "No hay jueces ni personas disponibles registrados todavía.");
+                        JOptionPane.showMessageDialog(rootPane, "No hay jueces ni personas disponibles registrados todavía");
                         return;
                     }
                     cnx.mostrarJueces(jTabJuez);
                     if (this.jTabJuez.getRowCount() == 0) {
-                        JOptionPane.showMessageDialog(rootPane, "Aún no hay jueces registrados.");
+                        JOptionPane.showMessageDialog(rootPane, "Aún no hay jueces registrados");
                     }
                     break;
                 case "eliminar":
                     int idEli = this.idSeleccionado();
                     if (idEli == -1) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un juez.");
+                        JOptionPane.showMessageDialog(this, "Seleccione un juez");
                         return;
                     }
                     if (JOptionPane.showConfirmDialog(rootPane, "¿Está seguro de querer eliminar al juez seleccionado?", "Eliminar", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
@@ -519,7 +519,7 @@ public class FormJuez extends javax.swing.JFrame {
                     break;
 
                 default:
-                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
+                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar");
                     return;
             }
         } catch (Exception ex) {
@@ -633,7 +633,7 @@ public class FormJuez extends javax.swing.JFrame {
     private void jButMostrarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButMostrarPorIdActionPerformed
         int id = this.idSeleccionado();
         if (id == -1) {
-            JOptionPane.showMessageDialog(rootPane, "Para continuar seleccione un Juez.");
+            JOptionPane.showMessageDialog(rootPane, "Para continuar seleccione un Juez");
             return;
         }
         cnx.mostrarAtletaPorId(jTabJuez, id);

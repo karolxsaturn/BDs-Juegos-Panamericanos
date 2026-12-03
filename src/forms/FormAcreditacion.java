@@ -427,7 +427,7 @@ public class FormAcreditacion extends javax.swing.JFrame {
                         return;
                     }
                     if (this.jCBNivelAcceso.getSelectedIndex() <= 0) {
-                        JOptionPane.showMessageDialog(rootPane, "Seleccione un nivel de acceso.");
+                        JOptionPane.showMessageDialog(rootPane, "Seleccione un nivel de acceso");
                         return;
                     }
                     if (this.jTFFechaEmision.getText().equals("") || this.jTFFechaVencimiento.getText().equals("")) {
@@ -490,7 +490,7 @@ public class FormAcreditacion extends javax.swing.JFrame {
                     break;
 
                 default:
-                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
+                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar");
                     return;
             }
         } catch (Exception ex) {
@@ -560,7 +560,7 @@ public class FormAcreditacion extends javax.swing.JFrame {
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
         if (this.jCBIdPersona.getItemCount() <= 1) {
-            JOptionPane.showMessageDialog(rootPane, "Todas las personas registradas ya tienen acreditación.");
+            JOptionPane.showMessageDialog(rootPane, "Todas las personas registradas ya tienen acreditación");
             return;
         }
         rnd.seleccionarAleatorio(this.jCBIdPersona, 1);
@@ -578,7 +578,7 @@ public class FormAcreditacion extends javax.swing.JFrame {
             int id = Integer.parseInt(this.jCBIdAcreditacion.getSelectedItem() + "");
             this.cnx.mostrarAcreditacionPorId(this.jTabAcreditacion, id);
         } else {
-            JOptionPane.showMessageDialog(rootPane, "Seleccione un ID de acreditación.");
+            JOptionPane.showMessageDialog(rootPane, "Seleccione un ID de acreditación");
         }
     }//GEN-LAST:event_jButMostrarPorIdActionPerformed
 

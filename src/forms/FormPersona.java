@@ -534,7 +534,7 @@ public class FormPersona extends javax.swing.JFrame {
 
                 case "crear":
                     if (this.jCBIdPais.getSelectedIndex() <= 0 || this.jCBSexo.getSelectedIndex() <= 0) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un país y un sexo.");
+                        JOptionPane.showMessageDialog(this, "Seleccione un país y un sexo");
                         return;
                     }
 
@@ -542,7 +542,7 @@ public class FormPersona extends javax.swing.JFrame {
                     try {
                         java.sql.Date.valueOf(this.jTFFechaNacPersona.getText());
                     } catch (Exception e) {
-                        JOptionPane.showMessageDialog(rootPane, "Formato de fecha inválido. Use AAAA-MM-DD (ej. 2002-05-14).");
+                        JOptionPane.showMessageDialog(rootPane, "Formato de fecha inválido. Use AAAA-MM-DD (ej. 2002-05-14)");
                         return;
                     }
 
@@ -572,14 +572,14 @@ public class FormPersona extends javax.swing.JFrame {
                     }
 
                     if (this.jCBIdPais.getSelectedIndex() <= 0 || this.jCBSexo.getSelectedIndex() <= 0) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un país y un sexo.");
+                        JOptionPane.showMessageDialog(this, "Seleccione un país y un sexo");
                         return;
                     }
 
                     try {
                         java.sql.Date.valueOf(this.jTFFechaNacPersona.getText());
                     } catch (Exception e) {
-                        JOptionPane.showMessageDialog(rootPane, "Formato de fecha inválido. Use AAAA-MM-DD (ej. 2002-05-14).");
+                        JOptionPane.showMessageDialog(rootPane, "Formato de fecha inválido. Use AAAA-MM-DD (ej. 2002-05-14)");
                         return;
                     }
 

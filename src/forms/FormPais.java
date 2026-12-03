@@ -393,7 +393,7 @@ public class FormPais extends javax.swing.JFrame {
             switch (opc) {
                 case "crear":
                     if (this.jCBNombrePais.getSelectedIndex() <= 0) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un país.");
+                        JOptionPane.showMessageDialog(this, "Seleccione un país");
                         return;
                     }
                     cnx.insertarPais(this.jCBNombrePais.getSelectedItem() + "", this.jTFAbreviatura.getText(), this.jTFSubregion.getText());
@@ -402,12 +402,12 @@ public class FormPais extends javax.swing.JFrame {
                     break;
                 case "actualizar":
                     if (this.idSeleccionado() == -1) {
-                        JOptionPane.showMessageDialog(this, "Seleccione un país.");
+                        JOptionPane.showMessageDialog(this, "Seleccione un país");
                         return;
                     }
                     cnx.actualizarPais(Integer.parseInt(this.jCBIdPais.getSelectedItem() + ""), this.jCBNombrePais.getSelectedItem() + "", this.jTFAbreviatura.getText(), this.jTFSubregion.getText());
                     cnx.cargarIdsPaises(jCBIdPais);
-                    JOptionPane.showMessageDialog(this, "Guardado exitosamente.");
+                    JOptionPane.showMessageDialog(this, "Guardado exitosamente");
 
                     break;
                 case "mostrar":
@@ -429,7 +429,7 @@ public class FormPais extends javax.swing.JFrame {
                     break;
 
                 default:
-                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar.");
+                    JOptionPane.showMessageDialog(rootPane, "Seleccione una opcion para continuar");
                     return;
             }
         } catch (Exception ex) {
@@ -516,7 +516,7 @@ public class FormPais extends javax.swing.JFrame {
     private void jButMostrarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButMostrarPorIdActionPerformed
         int id = this.idSeleccionado();
         if (id == -1) {
-            JOptionPane.showMessageDialog(rootPane, "Para continuar seleccione un país.");
+            JOptionPane.showMessageDialog(rootPane, "Para continuar seleccione un país");
             return;
         }
         this.jCBIdPais.setEnabled(true);
