@@ -203,9 +203,9 @@ public class FormInstalacion extends javax.swing.JFrame {
             jTabInstalacion.getColumnModel().getColumn(5).setMinWidth(500);
             jTabInstalacion.getColumnModel().getColumn(5).setPreferredWidth(500);
             jTabInstalacion.getColumnModel().getColumn(5).setMaxWidth(500);
-            jTabInstalacion.getColumnModel().getColumn(6).setMinWidth(250);
-            jTabInstalacion.getColumnModel().getColumn(6).setPreferredWidth(250);
-            jTabInstalacion.getColumnModel().getColumn(6).setMaxWidth(250);
+            jTabInstalacion.getColumnModel().getColumn(6).setMinWidth(350);
+            jTabInstalacion.getColumnModel().getColumn(6).setPreferredWidth(350);
+            jTabInstalacion.getColumnModel().getColumn(6).setMaxWidth(350);
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N

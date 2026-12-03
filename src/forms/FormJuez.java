@@ -100,54 +100,42 @@ public class FormJuez extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("Juez");
 
         jLabel2.setFont(new java.awt.Font("Comic Sans MS", 0, 24)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Seleccione un apartado del menú Opciones para comenzar.");
 
         jLabel3.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(0, 0, 0));
         jLabel3.setText("Años de Experiencia:");
 
         jTFAniosExp.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jTFAniosExp.setForeground(new java.awt.Color(0, 0, 0));
 
         jButAleatorios.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jButAleatorios.setForeground(new java.awt.Color(0, 0, 0));
         jButAleatorios.setText("Aleatorios");
         jButAleatorios.addActionListener(this::jButAleatoriosActionPerformed);
 
         jButOpciones.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jButOpciones.setForeground(new java.awt.Color(0, 0, 0));
         jButOpciones.setText("Eliga una opción");
         jButOpciones.addActionListener(this::jButOpcionesActionPerformed);
 
         jButLimpiar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jButLimpiar.setForeground(new java.awt.Color(0, 0, 0));
         jButLimpiar.setText("Limpiar");
         jButLimpiar.addActionListener(this::jButLimpiarActionPerformed);
 
         jLabel7.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(0, 0, 0));
         jLabel7.setText("Certificación:");
 
         jTFCertificacion.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jTFCertificacion.setForeground(new java.awt.Color(0, 0, 0));
 
         jCBIdPersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jCBIdPersona.setForeground(new java.awt.Color(0, 0, 0));
         jCBIdPersona.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
         jCBIdPersona.addActionListener(this::jCBIdPersonaActionPerformed);
 
         jButMostrarPorId.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jButMostrarPorId.setForeground(new java.awt.Color(0, 0, 0));
         jButMostrarPorId.setText("Mostrar por ID");
         jButMostrarPorId.addActionListener(this::jButMostrarPorIdActionPerformed);
 
         jLabelSelePersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabelSelePersona.setForeground(new java.awt.Color(0, 0, 0));
         jLabelSelePersona.setText("Seleccione una Persona: ");
 
         jTabJuez.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
@@ -160,7 +148,7 @@ public class FormJuez extends javax.swing.JFrame {
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, false, true
+                false, false, false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -173,47 +161,50 @@ public class FormJuez extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jTabJuez);
         if (jTabJuez.getColumnModel().getColumnCount() > 0) {
             jTabJuez.getColumnModel().getColumn(0).setMinWidth(40);
+            jTabJuez.getColumnModel().getColumn(0).setPreferredWidth(40);
             jTabJuez.getColumnModel().getColumn(0).setMaxWidth(40);
             jTabJuez.getColumnModel().getColumn(1).setMinWidth(200);
+            jTabJuez.getColumnModel().getColumn(1).setPreferredWidth(200);
             jTabJuez.getColumnModel().getColumn(1).setMaxWidth(200);
             jTabJuez.getColumnModel().getColumn(2).setMinWidth(90);
+            jTabJuez.getColumnModel().getColumn(2).setPreferredWidth(90);
             jTabJuez.getColumnModel().getColumn(2).setMaxWidth(90);
             jTabJuez.getColumnModel().getColumn(3).setMinWidth(40);
+            jTabJuez.getColumnModel().getColumn(3).setPreferredWidth(40);
             jTabJuez.getColumnModel().getColumn(3).setMaxWidth(40);
             jTabJuez.getColumnModel().getColumn(4).setMinWidth(150);
+            jTabJuez.getColumnModel().getColumn(4).setPreferredWidth(150);
             jTabJuez.getColumnModel().getColumn(4).setMaxWidth(150);
-            jTabJuez.getColumnModel().getColumn(5).setMinWidth(131);
-            jTabJuez.getColumnModel().getColumn(5).setMaxWidth(131);
+            jTabJuez.getColumnModel().getColumn(5).setMinWidth(200);
+            jTabJuez.getColumnModel().getColumn(5).setPreferredWidth(200);
+            jTabJuez.getColumnModel().getColumn(5).setMaxWidth(200);
             jTabJuez.getColumnModel().getColumn(6).setMinWidth(40);
+            jTabJuez.getColumnModel().getColumn(6).setPreferredWidth(40);
             jTabJuez.getColumnModel().getColumn(6).setMaxWidth(40);
-            jTabJuez.getColumnModel().getColumn(7).setMinWidth(90);
-            jTabJuez.getColumnModel().getColumn(7).setMaxWidth(90);
-            jTabJuez.getColumnModel().getColumn(8).setMinWidth(120);
-            jTabJuez.getColumnModel().getColumn(8).setMaxWidth(120);
+            jTabJuez.getColumnModel().getColumn(7).setMinWidth(175);
+            jTabJuez.getColumnModel().getColumn(7).setPreferredWidth(175);
+            jTabJuez.getColumnModel().getColumn(7).setMaxWidth(175);
+            jTabJuez.getColumnModel().getColumn(8).setMinWidth(180);
+            jTabJuez.getColumnModel().getColumn(8).setPreferredWidth(180);
+            jTabJuez.getColumnModel().getColumn(8).setMaxWidth(180);
         }
 
         jLabelDep.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabelDep.setForeground(new java.awt.Color(0, 0, 0));
         jLabelDep.setText("Seleccione un Deporte: ");
 
         jCBIdDeporte.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jCBIdDeporte.setForeground(new java.awt.Color(0, 0, 0));
         jCBIdDeporte.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
         jCBIdDeporte.addActionListener(this::jCBIdDeporteActionPerformed);
 
         jLabPersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabPersona.setForeground(new java.awt.Color(0, 0, 0));
         jLabPersona.setText("Persona:");
 
         jTFPersona.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jTFPersona.setForeground(new java.awt.Color(0, 0, 0));
 
         jLabelJuez.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabelJuez.setForeground(new java.awt.Color(0, 0, 0));
         jLabelJuez.setText("Seleccione un Juez: ");
 
         jCBIdJuez.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jCBIdJuez.setForeground(new java.awt.Color(0, 0, 0));
         jCBIdJuez.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
         jCBIdJuez.addActionListener(this::jCBIdJuezActionPerformed);
 
@@ -318,13 +309,11 @@ public class FormJuez extends javax.swing.JFrame {
         jMenuBar1.setToolTipText("");
 
         jMenu1.setBackground(new java.awt.Color(181, 199, 223));
-        jMenu1.setForeground(new java.awt.Color(0, 0, 0));
         jMenu1.setText("Menú");
         jMenu1.setFont(new java.awt.Font("Comic Sans MS", 0, 18)); // NOI18N
 
         jMenItRegresar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItRegresar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItRegresar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItRegresar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/menu.png"))); // NOI18N
         jMenItRegresar.setText("Regresar al menú");
         jMenItRegresar.addActionListener(this::jMenItRegresarActionPerformed);
@@ -332,7 +321,6 @@ public class FormJuez extends javax.swing.JFrame {
 
         jMenItSalir.setBackground(new java.awt.Color(204, 204, 255));
         jMenItSalir.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItSalir.setForeground(new java.awt.Color(0, 0, 0));
         jMenItSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/salir.png"))); // NOI18N
         jMenItSalir.setText("Salir del programa");
         jMenItSalir.addActionListener(this::jMenItSalirActionPerformed);
@@ -341,13 +329,11 @@ public class FormJuez extends javax.swing.JFrame {
         jMenuBar1.add(jMenu1);
 
         jMenu2.setBackground(new java.awt.Color(181, 199, 223));
-        jMenu2.setForeground(new java.awt.Color(0, 0, 0));
         jMenu2.setText("Opciones");
         jMenu2.setFont(new java.awt.Font("Comic Sans MS", 0, 18)); // NOI18N
 
         jMenItCrear.setBackground(new java.awt.Color(204, 204, 255));
         jMenItCrear.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItCrear.setForeground(new java.awt.Color(0, 0, 0));
         jMenItCrear.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/usuario.png"))); // NOI18N
         jMenItCrear.setText("Crear");
         jMenItCrear.addActionListener(this::jMenItCrearActionPerformed);
@@ -355,7 +341,6 @@ public class FormJuez extends javax.swing.JFrame {
 
         jMenItActualizar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItActualizar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItActualizar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/actualizar.png"))); // NOI18N
         jMenItActualizar.setText("Actualizar");
         jMenItActualizar.addActionListener(this::jMenItActualizarActionPerformed);
@@ -363,7 +348,6 @@ public class FormJuez extends javax.swing.JFrame {
 
         jMenItMostrar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItMostrar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItMostrar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItMostrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/visualizar.png"))); // NOI18N
         jMenItMostrar.setText("Mostrar");
         jMenItMostrar.addActionListener(this::jMenItMostrarActionPerformed);
@@ -371,7 +355,6 @@ public class FormJuez extends javax.swing.JFrame {
 
         jMenItEliminar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItEliminar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItEliminar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/eliminar.png"))); // NOI18N
         jMenItEliminar.setText("Eliminar");
         jMenItEliminar.addActionListener(this::jMenItEliminarActionPerformed);
@@ -463,8 +446,11 @@ public class FormJuez extends javax.swing.JFrame {
                         JOptionPane.showMessageDialog(this, "Ingrese la certificación");
                         return;
                     }
+
                     cnx.insertarJuez(idP, anios, this.jTFCertificacion.getText(), idDep);
                     cnx.cargarPersonasSinRol(jCBIdPersona);
+                    cnx.cargarIdsJueces(jCBIdJuez);
+                    cnx.mostrarJueces(jTabJuez);
                     break;
 
                 case "actualizar":

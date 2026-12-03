@@ -102,13 +102,12 @@ public class FormPais extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(204, 204, 255));
 
         jTablePais.setFont(new java.awt.Font("Comic Sans MS", 0, 14)); // NOI18N
-        jTablePais.setForeground(new java.awt.Color(0, 0, 0));
         jTablePais.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
             new String [] {
-                "ID", "Nombre Del Pais", "Abreviatura", "SubRegion"
+                "ID", "Pais", "Abreviatura", "SubRegion"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -123,74 +122,64 @@ public class FormPais extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jTablePais);
         if (jTablePais.getColumnModel().getColumnCount() > 0) {
             jTablePais.getColumnModel().getColumn(0).setMinWidth(100);
+            jTablePais.getColumnModel().getColumn(0).setPreferredWidth(100);
             jTablePais.getColumnModel().getColumn(0).setMaxWidth(100);
             jTablePais.getColumnModel().getColumn(1).setMinWidth(280);
+            jTablePais.getColumnModel().getColumn(1).setPreferredWidth(280);
             jTablePais.getColumnModel().getColumn(1).setMaxWidth(280);
             jTablePais.getColumnModel().getColumn(2).setMinWidth(180);
+            jTablePais.getColumnModel().getColumn(2).setPreferredWidth(180);
             jTablePais.getColumnModel().getColumn(2).setMaxWidth(180);
             jTablePais.getColumnModel().getColumn(3).setMinWidth(260);
+            jTablePais.getColumnModel().getColumn(3).setPreferredWidth(260);
             jTablePais.getColumnModel().getColumn(3).setMaxWidth(260);
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("País");
 
         jLabel2.setFont(new java.awt.Font("Comic Sans MS", 0, 24)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Seleccione un apartado del menú Opciones para comenzar.");
 
         jLabel3.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(0, 0, 0));
         jLabel3.setText("Nombre del Pais: ");
 
         jLabel5.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
         jLabel5.setText("Abreviatura del País:");
 
         jTFAbreviatura.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jTFAbreviatura.setForeground(new java.awt.Color(0, 0, 0));
 
         jLabel6.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(0, 0, 0));
         jLabel6.setText("Subregión:");
 
         jButAleatorios.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jButAleatorios.setForeground(new java.awt.Color(0, 0, 0));
         jButAleatorios.setText("Aleatorios");
         jButAleatorios.addActionListener(this::jButAleatoriosActionPerformed);
 
         jButOpciones.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jButOpciones.setForeground(new java.awt.Color(0, 0, 0));
         jButOpciones.setText("Eliga una opción");
         jButOpciones.addActionListener(this::jButOpcionesActionPerformed);
 
         jButLimpiar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jButLimpiar.setForeground(new java.awt.Color(0, 0, 0));
         jButLimpiar.setText("Limpiar");
         jButLimpiar.addActionListener(this::jButLimpiarActionPerformed);
 
         jLabelSeleccionar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jLabelSeleccionar.setForeground(new java.awt.Color(0, 0, 0));
         jLabelSeleccionar.setText("Seleccione un Pais: ");
 
         jCBIdPais.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jCBIdPais.setForeground(new java.awt.Color(0, 0, 0));
         jCBIdPais.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
         jCBIdPais.addActionListener(this::jCBIdPaisActionPerformed);
 
         jButMostrarPorId.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jButMostrarPorId.setForeground(new java.awt.Color(0, 0, 0));
         jButMostrarPorId.setText("Mostrar por ID");
         jButMostrarPorId.addActionListener(this::jButMostrarPorIdActionPerformed);
 
         jCBNombrePais.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jCBNombrePais.setForeground(new java.awt.Color(0, 0, 0));
         jCBNombrePais.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí" }));
         jCBNombrePais.addActionListener(this::jCBNombrePaisActionPerformed);
 
         jTFSubregion.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jTFSubregion.setForeground(new java.awt.Color(0, 0, 0));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -284,13 +273,11 @@ public class FormPais extends javax.swing.JFrame {
         jMenuBar1.setToolTipText("");
 
         jMenu1.setBackground(new java.awt.Color(181, 199, 223));
-        jMenu1.setForeground(new java.awt.Color(0, 0, 0));
         jMenu1.setText("Menú");
         jMenu1.setFont(new java.awt.Font("Comic Sans MS", 0, 18)); // NOI18N
 
         jMenItRegresar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItRegresar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItRegresar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItRegresar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/menu.png"))); // NOI18N
         jMenItRegresar.setText("Regresar al menú");
         jMenItRegresar.addActionListener(this::jMenItRegresarActionPerformed);
@@ -298,7 +285,6 @@ public class FormPais extends javax.swing.JFrame {
 
         jMenItSalir.setBackground(new java.awt.Color(204, 204, 255));
         jMenItSalir.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItSalir.setForeground(new java.awt.Color(0, 0, 0));
         jMenItSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/salir.png"))); // NOI18N
         jMenItSalir.setText("Salir del programa");
         jMenItSalir.addActionListener(this::jMenItSalirActionPerformed);
@@ -307,13 +293,11 @@ public class FormPais extends javax.swing.JFrame {
         jMenuBar1.add(jMenu1);
 
         jMenu2.setBackground(new java.awt.Color(181, 199, 223));
-        jMenu2.setForeground(new java.awt.Color(0, 0, 0));
         jMenu2.setText("Opciones");
         jMenu2.setFont(new java.awt.Font("Comic Sans MS", 0, 18)); // NOI18N
 
         jMenItCrear.setBackground(new java.awt.Color(204, 204, 255));
         jMenItCrear.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItCrear.setForeground(new java.awt.Color(0, 0, 0));
         jMenItCrear.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/usuario.png"))); // NOI18N
         jMenItCrear.setText("Crear");
         jMenItCrear.addActionListener(this::jMenItCrearActionPerformed);
@@ -321,7 +305,6 @@ public class FormPais extends javax.swing.JFrame {
 
         jMenItActualizar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItActualizar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItActualizar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/actualizar.png"))); // NOI18N
         jMenItActualizar.setText("Actualizar");
         jMenItActualizar.addActionListener(this::jMenItActualizarActionPerformed);
@@ -329,7 +312,6 @@ public class FormPais extends javax.swing.JFrame {
 
         jMenItMostrar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItMostrar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItMostrar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItMostrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/visualizar.png"))); // NOI18N
         jMenItMostrar.setText("Mostrar");
         jMenItMostrar.addActionListener(this::jMenItMostrarActionPerformed);
@@ -337,7 +319,6 @@ public class FormPais extends javax.swing.JFrame {
 
         jMenItEliminar.setBackground(new java.awt.Color(204, 204, 255));
         jMenItEliminar.setFont(new java.awt.Font("Comic Sans MS", 0, 15)); // NOI18N
-        jMenItEliminar.setForeground(new java.awt.Color(0, 0, 0));
         jMenItEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/eliminar.png"))); // NOI18N
         jMenItEliminar.setText("Eliminar");
         jMenItEliminar.addActionListener(this::jMenItEliminarActionPerformed);

@@ -153,21 +153,27 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
         jTabAtletaCompetencia.setShowGrid(true);
         jScrollPane1.setViewportView(jTabAtletaCompetencia);
         if (jTabAtletaCompetencia.getColumnModel().getColumnCount() > 0) {
-            jTabAtletaCompetencia.getColumnModel().getColumn(0).setMinWidth(75);
-            jTabAtletaCompetencia.getColumnModel().getColumn(0).setPreferredWidth(75);
-            jTabAtletaCompetencia.getColumnModel().getColumn(0).setMaxWidth(75);
-            jTabAtletaCompetencia.getColumnModel().getColumn(1).setMinWidth(75);
-            jTabAtletaCompetencia.getColumnModel().getColumn(1).setPreferredWidth(75);
-            jTabAtletaCompetencia.getColumnModel().getColumn(1).setMaxWidth(75);
-            jTabAtletaCompetencia.getColumnModel().getColumn(2).setMinWidth(115);
-            jTabAtletaCompetencia.getColumnModel().getColumn(2).setPreferredWidth(115);
-            jTabAtletaCompetencia.getColumnModel().getColumn(2).setMaxWidth(135);
-            jTabAtletaCompetencia.getColumnModel().getColumn(3).setMinWidth(275);
-            jTabAtletaCompetencia.getColumnModel().getColumn(3).setPreferredWidth(275);
-            jTabAtletaCompetencia.getColumnModel().getColumn(3).setMaxWidth(310);
-            jTabAtletaCompetencia.getColumnModel().getColumn(4).setMinWidth(95);
-            jTabAtletaCompetencia.getColumnModel().getColumn(4).setPreferredWidth(95);
-            jTabAtletaCompetencia.getColumnModel().getColumn(4).setMaxWidth(110);
+            jTabAtletaCompetencia.getColumnModel().getColumn(0).setMinWidth(65);
+            jTabAtletaCompetencia.getColumnModel().getColumn(0).setPreferredWidth(65);
+            jTabAtletaCompetencia.getColumnModel().getColumn(0).setMaxWidth(65);
+            jTabAtletaCompetencia.getColumnModel().getColumn(1).setMinWidth(300);
+            jTabAtletaCompetencia.getColumnModel().getColumn(1).setPreferredWidth(300);
+            jTabAtletaCompetencia.getColumnModel().getColumn(1).setMaxWidth(300);
+            jTabAtletaCompetencia.getColumnModel().getColumn(2).setMinWidth(65);
+            jTabAtletaCompetencia.getColumnModel().getColumn(2).setPreferredWidth(65);
+            jTabAtletaCompetencia.getColumnModel().getColumn(2).setMaxWidth(65);
+            jTabAtletaCompetencia.getColumnModel().getColumn(3).setMinWidth(175);
+            jTabAtletaCompetencia.getColumnModel().getColumn(3).setPreferredWidth(175);
+            jTabAtletaCompetencia.getColumnModel().getColumn(3).setMaxWidth(175);
+            jTabAtletaCompetencia.getColumnModel().getColumn(4).setMinWidth(75);
+            jTabAtletaCompetencia.getColumnModel().getColumn(4).setPreferredWidth(75);
+            jTabAtletaCompetencia.getColumnModel().getColumn(4).setMaxWidth(75);
+            jTabAtletaCompetencia.getColumnModel().getColumn(5).setMinWidth(50);
+            jTabAtletaCompetencia.getColumnModel().getColumn(5).setPreferredWidth(50);
+            jTabAtletaCompetencia.getColumnModel().getColumn(5).setMaxWidth(50);
+            jTabAtletaCompetencia.getColumnModel().getColumn(6).setMinWidth(100);
+            jTabAtletaCompetencia.getColumnModel().getColumn(6).setPreferredWidth(100);
+            jTabAtletaCompetencia.getColumnModel().getColumn(6).setMaxWidth(100);
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
@@ -264,8 +270,7 @@ public class FormAtletaCompetencia extends javax.swing.JFrame {
                                     .addComponent(jTFMarca)
                                     .addComponent(jTFLugar))))))
                 .addGap(28, 28, 28)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 775, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(50, 50, 50))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 825, javax.swing.GroupLayout.PREFERRED_SIZE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel2)

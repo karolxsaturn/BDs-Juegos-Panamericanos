@@ -415,7 +415,7 @@
                       <Editor/>
                       <Renderer/>
                     </Column>
-                    <Column maxWidth="250" minWidth="250" prefWidth="250" resizable="true">
+                    <Column maxWidth="350" minWidth="350" prefWidth="350" resizable="true">
                       <Title/>
                       <Editor/>
                       <Renderer/>

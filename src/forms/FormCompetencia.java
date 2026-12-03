@@ -43,7 +43,6 @@ public class FormCompetencia extends javax.swing.JFrame {
 
         this.cnx = new Conexion();
         this.rnd = new Aleatorios();
-        
 
         this.jLabIdCompetencia.setVisible(false);
         this.jCBIdCompetencia.setVisible(false);
@@ -166,11 +165,11 @@ public class FormCompetencia extends javax.swing.JFrame {
 
             },
             new String [] {
-                "ID Comp", "Deporte", "Deporte", "Prueba", "Sede", "Instalación", "Juez", "Fase", "Fecha"
+                "ID Comp", "Deporte", "Prueba", "Sede", "Instalación", "Juez", "Fase", "Fecha"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, false, false
+                false, false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -184,21 +183,27 @@ public class FormCompetencia extends javax.swing.JFrame {
             jTabCompetencia.getColumnModel().getColumn(0).setMinWidth(75);
             jTabCompetencia.getColumnModel().getColumn(0).setPreferredWidth(75);
             jTabCompetencia.getColumnModel().getColumn(0).setMaxWidth(75);
-            jTabCompetencia.getColumnModel().getColumn(1).setMinWidth(75);
-            jTabCompetencia.getColumnModel().getColumn(1).setPreferredWidth(75);
-            jTabCompetencia.getColumnModel().getColumn(1).setMaxWidth(75);
-            jTabCompetencia.getColumnModel().getColumn(2).setMinWidth(115);
-            jTabCompetencia.getColumnModel().getColumn(2).setPreferredWidth(115);
-            jTabCompetencia.getColumnModel().getColumn(2).setMaxWidth(135);
-            jTabCompetencia.getColumnModel().getColumn(3).setMinWidth(275);
-            jTabCompetencia.getColumnModel().getColumn(3).setPreferredWidth(275);
-            jTabCompetencia.getColumnModel().getColumn(3).setMaxWidth(310);
-            jTabCompetencia.getColumnModel().getColumn(4).setMinWidth(95);
-            jTabCompetencia.getColumnModel().getColumn(4).setPreferredWidth(95);
-            jTabCompetencia.getColumnModel().getColumn(4).setMaxWidth(110);
-            jTabCompetencia.getColumnModel().getColumn(5).setMinWidth(95);
-            jTabCompetencia.getColumnModel().getColumn(5).setPreferredWidth(95);
-            jTabCompetencia.getColumnModel().getColumn(5).setMaxWidth(110);
+            jTabCompetencia.getColumnModel().getColumn(1).setMinWidth(150);
+            jTabCompetencia.getColumnModel().getColumn(1).setPreferredWidth(150);
+            jTabCompetencia.getColumnModel().getColumn(1).setMaxWidth(150);
+            jTabCompetencia.getColumnModel().getColumn(2).setMinWidth(300);
+            jTabCompetencia.getColumnModel().getColumn(2).setPreferredWidth(300);
+            jTabCompetencia.getColumnModel().getColumn(2).setMaxWidth(300);
+            jTabCompetencia.getColumnModel().getColumn(3).setMinWidth(150);
+            jTabCompetencia.getColumnModel().getColumn(3).setPreferredWidth(150);
+            jTabCompetencia.getColumnModel().getColumn(3).setMaxWidth(150);
+            jTabCompetencia.getColumnModel().getColumn(4).setMinWidth(280);
+            jTabCompetencia.getColumnModel().getColumn(4).setPreferredWidth(280);
+            jTabCompetencia.getColumnModel().getColumn(4).setMaxWidth(280);
+            jTabCompetencia.getColumnModel().getColumn(5).setMinWidth(150);
+            jTabCompetencia.getColumnModel().getColumn(5).setPreferredWidth(150);
+            jTabCompetencia.getColumnModel().getColumn(5).setMaxWidth(150);
+            jTabCompetencia.getColumnModel().getColumn(6).setMinWidth(150);
+            jTabCompetencia.getColumnModel().getColumn(6).setPreferredWidth(150);
+            jTabCompetencia.getColumnModel().getColumn(6).setMaxWidth(150);
+            jTabCompetencia.getColumnModel().getColumn(7).setMinWidth(120);
+            jTabCompetencia.getColumnModel().getColumn(7).setPreferredWidth(120);
+            jTabCompetencia.getColumnModel().getColumn(7).setMaxWidth(120);
         }
 
         jLabel1.setFont(new java.awt.Font("Comic Sans MS", 0, 36)); // NOI18N
@@ -552,13 +557,20 @@ public class FormCompetencia extends javax.swing.JFrame {
                     break;
 
                 case "mostrar":
+                    if (this.jCBPrueba.getItemCount() <= 1 || this.jCBInstalacion.getItemCount() <= 1 || this.jCBIdJuez.getItemCount() <= 1) {
+                        JOptionPane.showMessageDialog(rootPane, "Faltan pruebas, instalaciones o jueces registrados todavía");
+                        return;
+                    }
                     this.cnx.mostrarCompetencias(this.jTabCompetencia);
                     this.cnx.cargarIdsCompetencias(this.jCBIdCompetencia);
+                    if (this.jTabCompetencia.getRowCount() == 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Aún no hay competencias registradas");
+                    }
                     break;
 
                 case "eliminar":
                     if (this.jCBIdCompetencia.getSelectedIndex() <= 0) {
-                        JOptionPane.showMessageDialog(rootPane, "Seleccione un ID de competencia.");
+                        JOptionPane.showMessageDialog(rootPane, "Seleccione un ID de competencia");
                         return;
                     }
                     int idElim = Integer.parseInt(this.jCBIdCompetencia.getSelectedItem() + "");
