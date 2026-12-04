@@ -11,6 +11,8 @@ import javax.swing.JComboBox;
  *
  * @author Andre
  */
+
+//HOLA BOBA
 public class Aleatorios {
 
     private final Random rdm = new Random();
